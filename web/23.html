@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="C++ 学习手册在线阅读版：按顺序整理的语言基础、面向对象、泛型编程与标准库、语言机制及进阶主题。">
+<title>23 现代工具类型：optional、variant、any、filesystem · C++ 学习手册</title>
+<link rel="stylesheet" href="assets/style.css">
+<script>try{var t=localStorage.getItem('cpp-theme');document.documentElement.dataset.theme=t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(e){document.documentElement.dataset.theme='light'}</script>
+<script>try{if(localStorage.getItem('cpp-sidebar-hidden')==='1')document.documentElement.classList.add('sidebar-hidden')}catch(e){}</script>
+<script async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@latest/lib/analytics.global.js"></script>
+</head>
+<body>
+<div class="progress" id="progress"></div>
+<header class="topbar">
+  <div class="topbar-inner">
+    <button class="icon-btn menu-btn" id="menuBtn" aria-label="打开目录">☰</button>
+    <a class="brand" href="index.html"><span class="brand-mark">C++</span><span>学习手册</span></a>
+    <div class="search-wrap">
+      <span class="search-icon">⌕</span>
+      <input id="searchInput" type="search" placeholder="搜索所有章节内容… 按 / 聚焦" autocomplete="off" spellcheck="false">
+      <kbd>/</kbd>
+      <div class="search-results" id="searchResults" hidden></div>
+    </div>
+    <button class="icon-btn sidebar-toggle" id="sidebarToggle" title="隐藏章节目录" aria-label="隐藏章节目录">隐藏目录</button>
+    <button class="icon-btn theme-btn" id="themeBtn" title="切换明暗主题" aria-label="切换明暗主题">◐</button>
+  </div>
+</header>
+<div class="mobile-overlay" id="mobileOverlay"></div>
+<div class="shell">
+  <aside class="sidebar" id="sidebar"><div class="sidebar-head"><a class="sidebar-home" href="index.html">📚 总览与学习路线</a><button class="sidebar-collapse" id="sidebarCollapse" title="隐藏章节目录" aria-label="隐藏章节目录">«</button></div><nav class="nav-list"><div class="nav-group"><div class="nav-group-title">导览</div><a class="nav-link" href="00.html" data-file="00.html"><span class="nav-num">00</span><span class="nav-title">00 目录与学习路线</span></a></div><div class="nav-group"><div class="nav-group-title">第一部分 · 入门基础</div><a class="nav-link" href="01.html" data-file="01.html"><span class="nav-num">01</span><span class="nav-title">01 C++ 入门：从零写出第一个程序</span></a><a class="nav-link" href="02.html" data-file="02.html"><span class="nav-num">02</span><span class="nav-title">02 基本类型、变量与常量</span></a><a class="nav-link" href="03.html" data-file="03.html"><span class="nav-num">03</span><span class="nav-title">03 运算符与表达式</span></a><a class="nav-link" href="04.html" data-file="04.html"><span class="nav-num">04</span><span class="nav-title">04 语句与控制流</span></a><a class="nav-link" href="05.html" data-file="05.html"><span class="nav-num">05</span><span class="nav-title">05 函数</span></a><a class="nav-link" href="06.html" data-file="06.html"><span class="nav-num">06</span><span class="nav-title">06 数组与 C 风格字符串</span></a><a class="nav-link" href="07.html" data-file="07.html"><span class="nav-num">07</span><span class="nav-title">07 指针与引用</span></a><a class="nav-link" href="08.html" data-file="08.html"><span class="nav-num">08</span><span class="nav-title">08 作用域、存储期与对象生命周期（含静态局部变量与内部链接、作用域枚举 enum class）</span></a></div><div class="nav-group"><div class="nav-group-title">第二部分 · 面向对象</div><a class="nav-link" href="09.html" data-file="09.html"><span class="nav-num">09</span><span class="nav-title">09 类与对象基础（含访问控制、friend 友元、静态成员 static）</span></a><a class="nav-link" href="10.html" data-file="10.html"><span class="nav-num">10</span><span class="nav-title">10 构造函数与析构函数</span></a><a class="nav-link" href="11.html" data-file="11.html"><span class="nav-num">11</span><span class="nav-title">11 拷贝控制、移动语义与 Rule of 3/5/0（含右值引用、std::move / std::forward 完美转发）</span></a><a class="nav-link" href="12.html" data-file="12.html"><span class="nav-num">12</span><span class="nav-title">12 继承与多态（含虚继承解决菱形继承、final / override）</span></a><a class="nav-link" href="13.html" data-file="13.html"><span class="nav-num">13</span><span class="nav-title">13 运算符重载与类型转换（含 explicit 防止隐式转换、转换运算符；friend 作为运算符重载配套写法回指第 09 章）</span></a></div><div class="nav-group"><div class="nav-group-title">第三部分 · 泛型编程与标准库</div><a class="nav-link" href="14.html" data-file="14.html"><span class="nav-num">14</span><span class="nav-title">14 模板基础：函数模板与类模板（static assert 编译期断言从第 02 章直接引用，用于约束模板参数）</span></a><a class="nav-link" href="15.html" data-file="15.html"><span class="nav-num">15</span><span class="nav-title">15 模板进阶：特化、SFINAE、变参模板与 Concepts</span><span class="nav-badge">了</span></a><a class="nav-link" href="16.html" data-file="16.html"><span class="nav-num">16</span><span class="nav-title">16 STL 容器</span></a><a class="nav-link" href="17.html" data-file="17.html"><span class="nav-num">17</span><span class="nav-title">17 迭代器与算法（正式引入 lambda 表达式）</span></a><a class="nav-link" href="18.html" data-file="18.html"><span class="nav-num">18</span><span class="nav-title">18 智能指针与 RAII</span></a></div><div class="nav-group"><div class="nav-group-title">第四部分 · 语言机制</div><a class="nav-link" href="19.html" data-file="19.html"><span class="nav-num">19</span><span class="nav-title">19 异常处理（exception handling）</span></a><a class="nav-link" href="20.html" data-file="20.html"><span class="nav-num">20</span><span class="nav-title">20 文件流与格式化输出（进阶 IO）</span></a><a class="nav-link" href="21.html" data-file="21.html"><span class="nav-num">21</span><span class="nav-title">21 命名空间、预处理与头文件</span></a></div><div class="nav-group"><div class="nav-group-title">第五部分 · 拓展与进阶</div><a class="nav-link" href="22.html" data-file="22.html"><span class="nav-num">22</span><span class="nav-title">22 时间与随机：chrono、random</span><span class="nav-badge">了</span></a><a class="nav-link" href="23.html" data-file="23.html"><span class="nav-num">23</span><span class="nav-title">23 现代工具类型：optional、variant、any、filesystem</span><span class="nav-badge">了</span></a><a class="nav-link" href="24.html" data-file="24.html"><span class="nav-num">24</span><span class="nav-title">24 字符编码、本地化与正则表达式</span><span class="nav-badge">了</span></a><a class="nav-link" href="25.html" data-file="25.html"><span class="nav-num">25</span><span class="nav-title">25 并发与多线程</span><span class="nav-badge">了</span></a><a class="nav-link" href="26.html" data-file="26.html"><span class="nav-num">26</span><span class="nav-title">26 C++14/17/20/23 新特性速览</span><span class="nav-badge">了</span></a><a class="nav-link" href="27.html" data-file="27.html"><span class="nav-num">27</span><span class="nav-title">27 惯用法与设计模式：CRTP、PIMPL</span><span class="nav-badge">了</span></a><a class="nav-link" href="28.html" data-file="28.html"><span class="nav-num">28</span><span class="nav-title">28 语言语义与底层主题：as-if、零开销、UB、对齐、union</span><span class="nav-badge">了</span></a></div><div class="nav-group"><div class="nav-group-title">附录</div><a class="nav-link" href="29.html" data-file="29.html"><span class="nav-num">29</span><span class="nav-title">29 附录：C 与 C++ 差异对照</span><span class="nav-badge">了</span></a></div></nav><div class="sidebar-foot">C++ 学习手册 · 离线可用</div></aside>
+  <main class="content"><article class="article"><div class="article-meta"><a href="index.html">全部章节</a><span>/</span><span>23</span><span class="meta-badge">了解即可</span></div><h1 id="h1">*23 现代工具类型：optional、variant、any、filesystem<a class="heading-anchor" href="#h1" aria-label="锚点">#</a></h1>
+<blockquote>
+<p><strong>本章定位</strong>：了解即可。这些是 C++17 引入的&quot;现代值类型/工具&quot;，知道它们解决什么问题、长什么样即可，用到时回来查。</p>
+</blockquote>
+<blockquote>
+<p><strong>约定</strong>：中文讲解，关键名词首次出现括注英文。代码为<strong>示意片段</strong>（省略 <code>#include</code> 与 <code>main</code> 等外围代码），完整编译需自行补齐；需要编译验证时可用 <code>g++ -std=c++17 -Wall -Wextra -pedantic</code>。</p>
+</blockquote>
+<blockquote>
+<p><strong>前置引用</strong>：<code>std::string</code> 按容器讲（第 16 章）；模板与 <code>auto</code>（第 14、02 章）。异常（第 19 章）用于真正异常的错误，本章的 <code>optional</code> 用于&quot;可能没有值&quot;的常规情况。</p>
+</blockquote>
+<hr>
+<h2 id="h2">23.1 <code>std::optional&lt;T&gt;</code>：可能有、可能没有的值<a class="heading-anchor" href="#h2" aria-label="锚点">#</a></h2>
+<p><code>&lt;optional&gt;</code> 表达&quot;一个值可能存在也可能不存在&quot;，比&quot;用空指针或特殊值表示无&quot;更安全、语义更清晰。</p>
+<pre><code class="language-cpp"><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;optional&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;string&gt;</span></span>
+
+<span class="hljs-function">std::optional&lt;<span class="hljs-type">int</span>&gt; <span class="hljs-title">find</span><span class="hljs-params">(<span class="hljs-type">const</span> std::string&amp; key)</span> </span>{
+    <span class="hljs-keyword">if</span> (key == <span class="hljs-string">&quot;hit&quot;</span>) <span class="hljs-keyword">return</span> <span class="hljs-number">42</span>;      <span class="hljs-comment">// 有值</span>
+    <span class="hljs-keyword">return</span> std::<span class="hljs-literal">nullopt</span>;              <span class="hljs-comment">// 无值</span>
+}
+
+<span class="hljs-keyword">auto</span> v = <span class="hljs-built_in">find</span>(<span class="hljs-string">&quot;hit&quot;</span>);
+<span class="hljs-keyword">if</span> (v)                    <span class="hljs-comment">// 有值检查</span>
+    std::cout &lt;&lt; *v &lt;&lt; <span class="hljs-string">&#x27;\n&#x27;</span>;          <span class="hljs-comment">// 解引用取值：42</span>
+std::cout &lt;&lt; v.<span class="hljs-built_in">value_or</span>(<span class="hljs-number">0</span>) &lt;&lt; <span class="hljs-string">&#x27;\n&#x27;</span>;   <span class="hljs-comment">// 无值时给默认值</span>
+</code></pre><ul>
+<li>构造：<code>std::optional&lt;int&gt; o = 5;</code>、<code>std::nullopt</code>（空）；</li>
+<li>检查：<code>if (o)</code> / <code>o.has_value()</code>；</li>
+<li>取值：<code>*o</code> / <code>o.value()</code>（无值时 <code>value()</code> 抛 <code>std::bad_optional_access</code>）/ <code>o.value_or(default)</code>。</li>
+</ul>
+<blockquote>
+<p><strong>考点 vs 工程</strong>：查找失败、解析可能失败这类&quot;预期内的无结果&quot;用 <code>optional</code>，比返回 <code>-1</code>/<code>nullptr</code> 更清晰；真正异常的错误仍用异常（第 19 章）。C++23 的 <code>std::expected</code> 还能附带错误信息。</p>
+</blockquote>
+<blockquote>
+<p><strong>出处</strong>：<a href="https://zh.cppreference.com/w/cpp/utility/optional" target="_blank" rel="noopener noreferrer">std::optional</a></p>
+</blockquote>
+<hr>
+<h2 id="h3">23.2 <code>std::variant&lt;T...&gt;</code>：类型安全的联合体<a class="heading-anchor" href="#h3" aria-label="锚点">#</a></h2>
+<p><code>&lt;variant&gt;</code> 是&quot;能保存多种类型之一&quot;的类型安全容器，可看作 <code>union</code> 的现代、安全替代（第 18 章 RAII、第 *28 章 <code>union</code>）。</p>
+<pre><code class="language-cpp"><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;variant&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;string&gt;</span></span>
+
+std::variant&lt;<span class="hljs-type">int</span>, std::string&gt; v = <span class="hljs-string">&quot;hello&quot;</span>;   <span class="hljs-comment">// 保存 std::string</span>
+
+<span class="hljs-comment">// std::get 按类型取值（类型不对抛 std::bad_variant_access）</span>
+std::cout &lt;&lt; std::<span class="hljs-built_in">get</span>&lt;std::string&gt;(v) &lt;&lt; <span class="hljs-string">&#x27;\n&#x27;</span>;
+
+<span class="hljs-comment">// std::visit 用访问者统一处理所有可能类型（推荐）</span>
+std::<span class="hljs-built_in">visit</span>([](<span class="hljs-keyword">auto</span>&amp;&amp; x) { std::cout &lt;&lt; x; }, v);
+</code></pre><blockquote>
+<p><strong>出处</strong>：<a href="https://zh.cppreference.com/w/cpp/utility/variant" target="_blank" rel="noopener noreferrer">std::variant</a> · <a href="https://zh.cppreference.com/w/cpp/utility/variant/visit" target="_blank" rel="noopener noreferrer">std::visit</a></p>
+</blockquote>
+<hr>
+<h2 id="h4">23.3 <code>std::any</code>：保存任意类型<a class="heading-anchor" href="#h4" aria-label="锚点">#</a></h2>
+<p><code>&lt;any&gt;</code> 保存任意可拷贝类型的值，是类型擦除（type erasure）的标准工具。用得最少，因为多数场景 <code>variant</code>/模板更合适。</p>
+<pre><code class="language-cpp"><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;any&gt;</span></span>
+
+std::any a = <span class="hljs-number">42</span>;
+a = std::<span class="hljs-built_in">string</span>(<span class="hljs-string">&quot;now string&quot;</span>);
+<span class="hljs-keyword">if</span> (a.<span class="hljs-built_in">type</span>() == <span class="hljs-keyword">typeid</span>(std::string))
+    std::cout &lt;&lt; std::<span class="hljs-built_in">any_cast</span>&lt;std::string&gt;(a) &lt;&lt; <span class="hljs-string">&#x27;\n&#x27;</span>;
+</code></pre><p><code>std::any_cast&lt;T&gt;</code> 类型不对会抛 <code>std::bad_any_cast</code>。</p>
+<blockquote>
+<p><strong>出处</strong>：<a href="https://zh.cppreference.com/w/cpp/utility/any" target="_blank" rel="noopener noreferrer">std::any</a></p>
+</blockquote>
+<hr>
+<h2 id="h5">23.4 <code>std::filesystem</code>：文件系统库<a class="heading-anchor" href="#h5" aria-label="锚点">#</a></h2>
+<p>C++17 的 <code>&lt;filesystem&gt;</code> 统一了跨平台的路径、目录遍历、文件操作，取代各平台各自的 API 与 C 的 <code>&lt;dirent.h&gt;</code>。</p>
+<pre><code class="language-cpp"><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;filesystem&gt;</span></span>
+<span class="hljs-keyword">namespace</span> fs = std::filesystem;
+
+fs::path p = <span class="hljs-string">&quot;data/file.txt&quot;</span>;
+std::cout &lt;&lt; p.<span class="hljs-built_in">filename</span>().<span class="hljs-built_in">string</span>() &lt;&lt; <span class="hljs-string">&#x27;\n&#x27;</span>;   <span class="hljs-comment">// file.txt</span>
+std::cout &lt;&lt; p.<span class="hljs-built_in">extension</span>().<span class="hljs-built_in">string</span>() &lt;&lt; <span class="hljs-string">&#x27;\n&#x27;</span>;  <span class="hljs-comment">// .txt</span>
+
+<span class="hljs-keyword">if</span> (fs::<span class="hljs-built_in">exists</span>(p) &amp;&amp; fs::<span class="hljs-built_in">is_regular_file</span>(p)) {
+    std::cout &lt;&lt; fs::<span class="hljs-built_in">file_size</span>(p) &lt;&lt; <span class="hljs-string">&quot; bytes\n&quot;</span>;
+}
+<span class="hljs-keyword">for</span> (<span class="hljs-type">const</span> <span class="hljs-keyword">auto</span>&amp; entry : fs::<span class="hljs-built_in">directory_iterator</span>(<span class="hljs-string">&quot;.&quot;</span>))
+    std::cout &lt;&lt; entry.<span class="hljs-built_in">path</span>().<span class="hljs-built_in">string</span>() &lt;&lt; <span class="hljs-string">&#x27;\n&#x27;</span>;
+</code></pre><p>常用操作：<code>exists</code> / <code>is_directory</code> / <code>create_directory</code> / <code>copy_file</code> / <code>remove</code> / <code>rename</code> / <code>file_size</code> / <code>last_write_time</code>。路径用 <code>fs::path</code> 而非裸字符串，跨平台分隔符由它处理。</p>
+<blockquote>
+<p><strong>考点 vs 工程</strong>：某些老编译器需链接 <code>-lstdc++fs</code>（GCC 8 之前）；现代工具链已内置。路径拼接用 <code>p / &quot;sub&quot;</code> 运算符，别手动拼 <code>&quot;/&quot;</code>。</p>
+</blockquote>
+<blockquote>
+<p><strong>出处</strong>：<a href="https://zh.cppreference.com/w/cpp/header/filesystem" target="_blank" rel="noopener noreferrer"><code>&lt;filesystem&gt;</code></a> · <a href="https://zh.cppreference.com/w/cpp/filesystem/path" target="_blank" rel="noopener noreferrer">std::filesystem::path</a></p>
+</blockquote>
+<hr>
+<h2 id="h6">23.5 四者对比<a class="heading-anchor" href="#h6" aria-label="锚点">#</a></h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>类型</th>
+<th>用途</th>
+<th>何时用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>optional&lt;T&gt;</code></td>
+<td>一个值可能有/无</td>
+<td>查找、解析可能失败</td>
+</tr>
+<tr>
+<td><code>variant&lt;T...&gt;</code></td>
+<td>多种类型之一，类型受限</td>
+<td>状态机、异构返回值</td>
+</tr>
+<tr>
+<td><code>any</code></td>
+<td>任意类型，运行时才知道</td>
+<td>擦除类型的容器、插件系统</td>
+</tr>
+<tr>
+<td><code>filesystem</code></td>
+<td>路径与文件系统操作</td>
+<td>跨平台文件/目录处理</td>
+</tr>
+</tbody></table></div>
+<blockquote>
+<p><strong>出处</strong>：<a href="https://zh.cppreference.com/w/cpp/utility" target="_blank" rel="noopener noreferrer">Utilities library</a></p>
+</blockquote>
+<hr>
+<h2 id="h7">语法考点 vs 工程实践<a class="heading-anchor" href="#h7" aria-label="锚点">#</a></h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>考点</th>
+<th>工程实践</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>optional::value()</code> 无值会抛异常</td>
+<td>优先用 <code>if (o)</code> 判断或 <code>value_or</code></td>
+</tr>
+<tr>
+<td><code>variant</code> 可用 <code>std::get&lt;类型&gt;</code></td>
+<td>复杂场景用 <code>std::visit</code>，编译期覆盖所有类型</td>
+</tr>
+<tr>
+<td><code>any_cast</code> 类型不对抛异常</td>
+<td>能不用 <code>any</code> 就不用，优先 <code>variant</code>/模板</td>
+</tr>
+<tr>
+<td>路径当字符串拼</td>
+<td>用 <code>fs::path</code> 和 <code>/</code> 运算符，跨平台安全</td>
+</tr>
+</tbody></table></div>
+<hr>
+<h2 id="h8">本章小结<a class="heading-anchor" href="#h8" aria-label="锚点">#</a></h2>
+<ul>
+<li><code>optional&lt;T&gt;</code>：可能有/无的值，替代哨兵值/nullptr。</li>
+<li><code>variant&lt;T...&gt;</code>：类型安全的联合，配 <code>std::visit</code> 使用。</li>
+<li><code>any</code>：任意类型的值擦除，谨慎使用。</li>
+<li><code>filesystem</code>：跨平台路径与文件操作，用 <code>fs::path</code>。</li>
+</ul>
+<hr>
+<h2 id="h9">练习<a class="heading-anchor" href="#h9" aria-label="锚点">#</a></h2>
+<ol>
+<li>用 <code>optional</code> 写一个&quot;安全除法&quot;函数：除数为 0 时返回 <code>nullopt</code>。</li>
+<li>用 <code>variant&lt;int, double, std::string&gt;</code> 保存三种值，用 <code>std::visit</code> 打印每个。</li>
+<li>用 <code>filesystem</code> 写一个统计当前目录下所有 <code>.cpp</code> 文件数量与总字节数的程序。</li>
+</ol>
+<blockquote>
+<p><strong>本节主要出处汇总</strong>：<a href="https://zh.cppreference.com/w/cpp/utility/optional" target="_blank" rel="noopener noreferrer">std::optional</a> · <a href="https://zh.cppreference.com/w/cpp/utility/variant" target="_blank" rel="noopener noreferrer">std::variant</a> · <a href="https://zh.cppreference.com/w/cpp/utility/any" target="_blank" rel="noopener noreferrer">std::any</a> · <a href="https://zh.cppreference.com/w/cpp/header/filesystem" target="_blank" rel="noopener noreferrer"><code>&lt;filesystem&gt;</code></a></p>
+<p>内容依据 CppReference 整理，为便于学习做了顺序重排、删减与中文解释；如需权威完整表述请点击上述链接查阅原文。</p>
+</blockquote>
+</article><nav class="chapter-nav"><a class="chapter-nav-link prev" href="22.html"><span>← 上一篇</span><strong>22 时间与随机：chrono、random</strong></a><a class="chapter-nav-link next" href="24.html"><span>下一篇 →</span><strong>24 字符编码、本地化与正则表达式</strong></a></nav></main>
+  <aside class="toc-panel"><div class="toc-title">本页目录</div><nav class="toc-list"><a href="#h2" class="toc-item toc-depth-2">23.1 std::optional ：可能有、可能没有的值</a><a href="#h3" class="toc-item toc-depth-2">23.2 std::variant ：类型安全的联合体</a><a href="#h4" class="toc-item toc-depth-2">23.3 std::any：保存任意类型</a><a href="#h5" class="toc-item toc-depth-2">23.4 std::filesystem：文件系统库</a><a href="#h6" class="toc-item toc-depth-2">23.5 四者对比</a><a href="#h7" class="toc-item toc-depth-2">语法考点 vs 工程实践</a><a href="#h8" class="toc-item toc-depth-2">本章小结</a><a href="#h9" class="toc-item toc-depth-2">练习</a></nav></aside>
+</div>
+<script src="assets/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="C++ 学习手册在线阅读版：按顺序整理的语言基础、面向对象、泛型编程与标准库、语言机制及进阶主题。">
+<title>27 惯用法与设计模式：CRTP、PIMPL · C++ 学习手册</title>
+<link rel="stylesheet" href="assets/style.css">
+<script>try{var t=localStorage.getItem('cpp-theme');document.documentElement.dataset.theme=t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(e){document.documentElement.dataset.theme='light'}</script>
+<script>try{if(localStorage.getItem('cpp-sidebar-hidden')==='1')document.documentElement.classList.add('sidebar-hidden')}catch(e){}</script>
+<script async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@latest/lib/analytics.global.js"></script>
+</head>
+<body>
+<div class="progress" id="progress"></div>
+<header class="topbar">
+  <div class="topbar-inner">
+    <button class="icon-btn menu-btn" id="menuBtn" aria-label="打开目录">☰</button>
+    <a class="brand" href="index.html"><span class="brand-mark">C++</span><span>学习手册</span></a>
+    <div class="search-wrap">
+      <span class="search-icon">⌕</span>
+      <input id="searchInput" type="search" placeholder="搜索所有章节内容… 按 / 聚焦" autocomplete="off" spellcheck="false">
+      <kbd>/</kbd>
+      <div class="search-results" id="searchResults" hidden></div>
+    </div>
+    <button class="icon-btn sidebar-toggle" id="sidebarToggle" title="隐藏章节目录" aria-label="隐藏章节目录">隐藏目录</button>
+    <button class="icon-btn theme-btn" id="themeBtn" title="切换明暗主题" aria-label="切换明暗主题">◐</button>
+  </div>
+</header>
+<div class="mobile-overlay" id="mobileOverlay"></div>
+<div class="shell">
+  <aside class="sidebar" id="sidebar"><div class="sidebar-head"><a class="sidebar-home" href="index.html">📚 总览与学习路线</a><button class="sidebar-collapse" id="sidebarCollapse" title="隐藏章节目录" aria-label="隐藏章节目录">«</button></div><nav class="nav-list"><div class="nav-group"><div class="nav-group-title">导览</div><a class="nav-link" href="00.html" data-file="00.html"><span class="nav-num">00</span><span class="nav-title">00 目录与学习路线</span></a></div><div class="nav-group"><div class="nav-group-title">第一部分 · 入门基础</div><a class="nav-link" href="01.html" data-file="01.html"><span class="nav-num">01</span><span class="nav-title">01 C++ 入门：从零写出第一个程序</span></a><a class="nav-link" href="02.html" data-file="02.html"><span class="nav-num">02</span><span class="nav-title">02 基本类型、变量与常量</span></a><a class="nav-link" href="03.html" data-file="03.html"><span class="nav-num">03</span><span class="nav-title">03 运算符与表达式</span></a><a class="nav-link" href="04.html" data-file="04.html"><span class="nav-num">04</span><span class="nav-title">04 语句与控制流</span></a><a class="nav-link" href="05.html" data-file="05.html"><span class="nav-num">05</span><span class="nav-title">05 函数</span></a><a class="nav-link" href="06.html" data-file="06.html"><span class="nav-num">06</span><span class="nav-title">06 数组与 C 风格字符串</span></a><a class="nav-link" href="07.html" data-file="07.html"><span class="nav-num">07</span><span class="nav-title">07 指针与引用</span></a><a class="nav-link" href="08.html" data-file="08.html"><span class="nav-num">08</span><span class="nav-title">08 作用域、存储期与对象生命周期（含静态局部变量与内部链接、作用域枚举 enum class）</span></a></div><div class="nav-group"><div class="nav-group-title">第二部分 · 面向对象</div><a class="nav-link" href="09.html" data-file="09.html"><span class="nav-num">09</span><span class="nav-title">09 类与对象基础（含访问控制、friend 友元、静态成员 static）</span></a><a class="nav-link" href="10.html" data-file="10.html"><span class="nav-num">10</span><span class="nav-title">10 构造函数与析构函数</span></a><a class="nav-link" href="11.html" data-file="11.html"><span class="nav-num">11</span><span class="nav-title">11 拷贝控制、移动语义与 Rule of 3/5/0（含右值引用、std::move / std::forward 完美转发）</span></a><a class="nav-link" href="12.html" data-file="12.html"><span class="nav-num">12</span><span class="nav-title">12 继承与多态（含虚继承解决菱形继承、final / override）</span></a><a class="nav-link" href="13.html" data-file="13.html"><span class="nav-num">13</span><span class="nav-title">13 运算符重载与类型转换（含 explicit 防止隐式转换、转换运算符；friend 作为运算符重载配套写法回指第 09 章）</span></a></div><div class="nav-group"><div class="nav-group-title">第三部分 · 泛型编程与标准库</div><a class="nav-link" href="14.html" data-file="14.html"><span class="nav-num">14</span><span class="nav-title">14 模板基础：函数模板与类模板（static assert 编译期断言从第 02 章直接引用，用于约束模板参数）</span></a><a class="nav-link" href="15.html" data-file="15.html"><span class="nav-num">15</span><span class="nav-title">15 模板进阶：特化、SFINAE、变参模板与 Concepts</span><span class="nav-badge">了</span></a><a class="nav-link" href="16.html" data-file="16.html"><span class="nav-num">16</span><span class="nav-title">16 STL 容器</span></a><a class="nav-link" href="17.html" data-file="17.html"><span class="nav-num">17</span><span class="nav-title">17 迭代器与算法（正式引入 lambda 表达式）</span></a><a class="nav-link" href="18.html" data-file="18.html"><span class="nav-num">18</span><span class="nav-title">18 智能指针与 RAII</span></a></div><div class="nav-group"><div class="nav-group-title">第四部分 · 语言机制</div><a class="nav-link" href="19.html" data-file="19.html"><span class="nav-num">19</span><span class="nav-title">19 异常处理（exception handling）</span></a><a class="nav-link" href="20.html" data-file="20.html"><span class="nav-num">20</span><span class="nav-title">20 文件流与格式化输出（进阶 IO）</span></a><a class="nav-link" href="21.html" data-file="21.html"><span class="nav-num">21</span><span class="nav-title">21 命名空间、预处理与头文件</span></a></div><div class="nav-group"><div class="nav-group-title">第五部分 · 拓展与进阶</div><a class="nav-link" href="22.html" data-file="22.html"><span class="nav-num">22</span><span class="nav-title">22 时间与随机：chrono、random</span><span class="nav-badge">了</span></a><a class="nav-link" href="23.html" data-file="23.html"><span class="nav-num">23</span><span class="nav-title">23 现代工具类型：optional、variant、any、filesystem</span><span class="nav-badge">了</span></a><a class="nav-link" href="24.html" data-file="24.html"><span class="nav-num">24</span><span class="nav-title">24 字符编码、本地化与正则表达式</span><span class="nav-badge">了</span></a><a class="nav-link" href="25.html" data-file="25.html"><span class="nav-num">25</span><span class="nav-title">25 并发与多线程</span><span class="nav-badge">了</span></a><a class="nav-link" href="26.html" data-file="26.html"><span class="nav-num">26</span><span class="nav-title">26 C++14/17/20/23 新特性速览</span><span class="nav-badge">了</span></a><a class="nav-link" href="27.html" data-file="27.html"><span class="nav-num">27</span><span class="nav-title">27 惯用法与设计模式：CRTP、PIMPL</span><span class="nav-badge">了</span></a><a class="nav-link" href="28.html" data-file="28.html"><span class="nav-num">28</span><span class="nav-title">28 语言语义与底层主题：as-if、零开销、UB、对齐、union</span><span class="nav-badge">了</span></a></div><div class="nav-group"><div class="nav-group-title">附录</div><a class="nav-link" href="29.html" data-file="29.html"><span class="nav-num">29</span><span class="nav-title">29 附录：C 与 C++ 差异对照</span><span class="nav-badge">了</span></a></div></nav><div class="sidebar-foot">C++ 学习手册 · 离线可用</div></aside>
+  <main class="content"><article class="article"><div class="article-meta"><a href="index.html">全部章节</a><span>/</span><span>27</span><span class="meta-badge">了解即可</span></div><h1 id="h1">*27 惯用法与设计模式：CRTP、PIMPL<a class="heading-anchor" href="#h1" aria-label="锚点">#</a></h1>
+<blockquote>
+<p><strong>本章定位</strong>：了解即可。这些是 C++ 社区沉淀的<strong>惯用法（idiom）</strong>——利用语言特性解决特定工程问题的成熟套路。知道&quot;什么问题用什么套路&quot;即可，用到时回来精读。</p>
+</blockquote>
+<blockquote>
+<p><strong>约定</strong>：中文讲解，关键名词首次出现括注英文。代码为<strong>示意片段</strong>（省略 <code>#include</code> 与 <code>main</code> 等外围代码），完整编译需自行补齐；需要编译验证时可用 <code>g++ -std=c++17 -Wall -Wextra -pedantic</code>。</p>
+</blockquote>
+<blockquote>
+<p><strong>前置引用</strong>：CRTP 建立在模板与继承之上（第 14、12 章）；PIMPL 依赖指针、动态分配与 RAII（第 07、18 章）；第 19 章的异常安全与第 21 章的头文件组织与这些惯用法密切相关。</p>
+</blockquote>
+<hr>
+<h2 id="h2">27.1 什么是惯用法（idiom）<a class="heading-anchor" href="#h2" aria-label="锚点">#</a></h2>
+<p><strong>惯用法</strong>是特定语言里反复出现、被公认的&quot;解决问题的典型写法&quot;。它不是设计模式那种通用思想，而是<strong>贴合 C++ 语言机制</strong>（模板、RAII、指针）的具体套路。本章选两个经典的：CRTP 与 PIMPL。</p>
+<blockquote>
+<p><strong>出处</strong>：<a href="https://zh.cppreference.com/w/cpp/language" target="_blank" rel="noopener noreferrer">C++ idioms</a></p>
+</blockquote>
+<hr>
+<h2 id="h3">27.2 CRTP：奇异递归模板模式<a class="heading-anchor" href="#h3" aria-label="锚点">#</a></h2>
+<p><strong>CRTP（Curiously Recurring Template Pattern）</strong>：基类是模板，派生类把自身作为模板参数传给基类。</p>
+<pre><code class="language-cpp"><span class="hljs-keyword">template</span>&lt;<span class="hljs-keyword">typename</span> Derived&gt;
+<span class="hljs-keyword">struct</span> <span class="hljs-title class_">Base</span> {
+    <span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">interface</span><span class="hljs-params">()</span> </span>{
+        <span class="hljs-keyword">static_cast</span>&lt;Derived*&gt;(<span class="hljs-keyword">this</span>)-&gt;<span class="hljs-built_in">implementation</span>();   <span class="hljs-comment">// 静态多态</span>
+    }
+};
+
+<span class="hljs-keyword">struct</span> <span class="hljs-title class_">Widget</span> : Base&lt;Widget&gt; {
+    <span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">implementation</span><span class="hljs-params">()</span> </span>{ <span class="hljs-comment">/* 具体实现 */</span> }
+};
+
+Widget w;
+w.<span class="hljs-built_in">interface</span>();   <span class="hljs-comment">// 调用 Widget::implementation，无虚表开销</span>
+</code></pre><p><strong>用途</strong>：</p>
+<ul>
+<li><strong>静态多态（static polymorphism）</strong>：编译期决定调用，无虚表/虚调用开销（对比第 12 章的虚函数）；</li>
+<li><strong>混入类（mixin）</strong>：给派生类注入通用能力（如比较运算符、计数器）；</li>
+<li>标准库中：<code>std::enable_shared_from_this</code>（第 18 章）就是 CRTP。</li>
+</ul>
+<blockquote>
+<p><strong>考点 vs 工程</strong>：CRTP 用&quot;编译期多态&quot;换性能，代价是模板代码膨胀与可读性下降。别为了&quot;看起来高级&quot;滥用；虚函数在多数场景够用且更清晰。</p>
+</blockquote>
+<blockquote>
+<p><strong>出处</strong>：<a href="https://en.wikipedia.org/wiki/Curiously_recurring_template_pattern" target="_blank" rel="noopener noreferrer">CRTP</a> · <a href="https://zh.cppreference.com/w/cpp/memory/enable_shared_from_this" target="_blank" rel="noopener noreferrer">std::enable_shared_from_this</a></p>
+</blockquote>
+<hr>
+<h2 id="h4">27.3 PIMPL：指向实现的指针<a class="heading-anchor" href="#h4" aria-label="锚点">#</a></h2>
+<p><strong>PIMPL（Pointer to IMPLementation）</strong>：把类的实现细节隐藏在一个不透明指针背后，头文件只暴露接口。</p>
+<pre><code class="language-cpp"><span class="hljs-comment">// widget.h —— 头文件干净，不暴露内部依赖</span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;memory&gt;</span></span>
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">Widget</span> {
+<span class="hljs-keyword">public</span>:
+    <span class="hljs-built_in">Widget</span>();
+    ~<span class="hljs-built_in">Widget</span>();
+    <span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">doWork</span><span class="hljs-params">()</span></span>;
+<span class="hljs-keyword">private</span>:
+    <span class="hljs-keyword">struct</span> <span class="hljs-title class_">Impl</span>;                       <span class="hljs-comment">// 仅声明，定义藏在 .cpp</span>
+    std::unique_ptr&lt;Impl&gt; pImpl_;      <span class="hljs-comment">// 指向实现的指针</span>
+};
+
+<span class="hljs-comment">// widget.cpp</span>
+<span class="hljs-keyword">struct</span> <span class="hljs-title class_">Widget</span>::Impl {
+    <span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">helper</span><span class="hljs-params">()</span> </span>{ <span class="hljs-comment">/* 真正的实现 */</span> }
+    <span class="hljs-comment">// 这里可以随便 include 内部依赖的头文件</span>
+};
+Widget::<span class="hljs-built_in">Widget</span>() : <span class="hljs-built_in">pImpl_</span>(std::<span class="hljs-built_in">make_unique</span>&lt;Impl&gt;()) {}
+Widget::~<span class="hljs-built_in">Widget</span>() = <span class="hljs-keyword">default</span>;           <span class="hljs-comment">// 必须在 .cpp 定义（Impl 在此完整）</span>
+<span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">Widget::doWork</span><span class="hljs-params">()</span> </span>{ pImpl_-&gt;<span class="hljs-built_in">helper</span>(); }
+</code></pre><p><strong>用途</strong>：</p>
+<ul>
+<li><strong>隐藏实现</strong>：头文件不暴露内部类型与依赖，减少编译依赖；</li>
+<li><strong>加快编译</strong>：改实现不必重编译所有包含该头的文件；</li>
+<li>** ABI 稳定**：库的二进制接口不因内部改动而变。</li>
+</ul>
+<blockquote>
+<p><strong>考点 vs 工程</strong>：PIMPL 有代价——多一次堆分配与指针间接访问。析构函数必须在 <code>.cpp</code> 定义（因为头文件里 <code>Impl</code> 不完整，<code>unique_ptr</code> 析构需要完整类型），这是最常见的坑。</p>
+</blockquote>
+<blockquote>
+<p><strong>出处</strong>：<a href="https://zh.cppreference.com/w/cpp/language/pimpl" target="_blank" rel="noopener noreferrer">Pimpl idiom</a> · <a href="https://zh.cppreference.com/w/cpp/memory/unique_ptr" target="_blank" rel="noopener noreferrer">std::unique_ptr</a></p>
+</blockquote>
+<hr>
+<h2 id="h5">27.4 RAII：贯穿全系列的惯用法<a class="heading-anchor" href="#h5" aria-label="锚点">#</a></h2>
+<p>严格说 RAII（第 18 章）才是 C++ 最重要的惯用法——第 19 章异常安全、第 25 章加锁都建在它之上。这里列出它的典型形态，作为全系列的收束：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>场景</th>
+<th>RAII 封装</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>动态内存</td>
+<td><code>std::unique_ptr</code> / <code>std::shared_ptr</code>（第 18 章）</td>
+</tr>
+<tr>
+<td>锁</td>
+<td><code>std::lock_guard</code> / <code>std::unique_lock</code>（第 25 章）</td>
+</tr>
+<tr>
+<td>文件</td>
+<td><code>std::fstream</code> 析构自动关闭（第 20 章）</td>
+</tr>
+<tr>
+<td>任意资源</td>
+<td>自定义类：构造函数获取、析构函数释放</td>
+</tr>
+</tbody></table></div>
+<blockquote>
+<p><strong>出处</strong>：<a href="https://zh.cppreference.com/w/cpp/language/raii" target="_blank" rel="noopener noreferrer">RAII</a></p>
+</blockquote>
+<hr>
+<h2 id="h6">27.5 copy-and-swap：强异常安全保证<a class="heading-anchor" href="#h6" aria-label="锚点">#</a></h2>
+<p><strong>copy-and-swap</strong>：先复制出一份副本，在副本上修改，成功后与原对象交换（swap）。若修改中抛异常，原对象不受影响——提供<strong>强异常安全保证</strong>（第 19 章）。</p>
+<pre><code class="language-cpp"><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;vector&gt;</span></span>
+
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">Data</span> {
+    std::vector&lt;<span class="hljs-type">int</span>&gt; data_;             <span class="hljs-comment">// 示意成员：实际可换成任意可交换的成员</span>
+<span class="hljs-keyword">public</span>:
+    <span class="hljs-function"><span class="hljs-keyword">friend</span> <span class="hljs-type">void</span> <span class="hljs-title">swap</span><span class="hljs-params">(Data&amp; a, Data&amp; b)</span> <span class="hljs-keyword">noexcept</span> </span>{
+        a.data_.<span class="hljs-built_in">swap</span>(b.data_);         <span class="hljs-comment">// vector::swap 无抛</span>
+    }
+    Data&amp; <span class="hljs-keyword">operator</span>=(Data other) {       <span class="hljs-comment">// 按值传参即完成复制</span>
+        <span class="hljs-built_in">swap</span>(*<span class="hljs-keyword">this</span>, other);             <span class="hljs-comment">// 交换；other 析构时释放旧数据</span>
+        <span class="hljs-keyword">return</span> *<span class="hljs-keyword">this</span>;
+    }
+};
+</code></pre><blockquote>
+<p><strong>出处</strong>：<a href="https://zh.cppreference.com/w/cpp/language/operators#Assignment_operator" target="_blank" rel="noopener noreferrer">Copy-and-swap idiom</a></p>
+</blockquote>
+<hr>
+<h2 id="h7">语法考点 vs 工程实践<a class="heading-anchor" href="#h7" aria-label="锚点">#</a></h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>考点</th>
+<th>工程实践</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>CRTP 的 <code>static_cast&lt;Derived*&gt;(this)</code></td>
+<td>用于静态多态/mixin，权衡代码膨胀与可读性</td>
+</tr>
+<tr>
+<td>PIMPL 头文件只声明 <code>Impl</code></td>
+<td>析构/构造必须在 .cpp 定义，否则 <code>unique_ptr</code> 编译失败</td>
+</tr>
+<tr>
+<td>RAII 构造函数获取/析构释放</td>
+<td>贯穿全系列，是 C++ 资源管理的基石</td>
+</tr>
+<tr>
+<td>copy-and-swap 按值传参</td>
+<td>获得强异常安全，注意 swap 必须 <code>noexcept</code></td>
+</tr>
+</tbody></table></div>
+<hr>
+<h2 id="h8">本章小结<a class="heading-anchor" href="#h8" aria-label="锚点">#</a></h2>
+<ul>
+<li>惯用法是贴合 C++ 机制的成熟套路，非通用设计模式。</li>
+<li>CRTP：派生类作基类模板参数，实现静态多态，无虚表开销。</li>
+<li>PIMPL：不透明指针隐藏实现，减少编译依赖；注意析构定义位置。</li>
+<li>RAII 是最重要的惯用法；copy-and-swap 提供强异常安全。</li>
+</ul>
+<hr>
+<h2 id="h9">练习<a class="heading-anchor" href="#h9" aria-label="锚点">#</a></h2>
+<ol>
+<li>用 CRTP 写一个 <code>Counter&lt;T&gt;</code> 基类，统计某类对象创建了多少个（提示：基类里放静态计数）。</li>
+<li>把一个小类改造成 PIMPL 形式，观察头文件 include 减少了多少。</li>
+<li>解释为什么 PIMPL 中 <code>~Widget() = default;</code> 必须写在 <code>.cpp</code> 而不是头文件。</li>
+</ol>
+<blockquote>
+<p><strong>本节主要出处汇总</strong>：<a href="https://zh.cppreference.com/w/cpp/language/template_parameters" target="_blank" rel="noopener noreferrer">CRTP</a> · <a href="https://zh.cppreference.com/w/cpp/language/pimpl" target="_blank" rel="noopener noreferrer">Pimpl idiom</a> · <a href="https://zh.cppreference.com/w/cpp/language/raii" target="_blank" rel="noopener noreferrer">RAII</a> · <a href="https://zh.cppreference.com/w/cpp/language/operators" target="_blank" rel="noopener noreferrer">Copy-and-swap</a></p>
+<p>内容依据 CppReference 整理，为便于学习做了顺序重排、删减与中文解释；如需权威完整表述请点击上述链接查阅原文。</p>
+</blockquote>
+</article><nav class="chapter-nav"><a class="chapter-nav-link prev" href="26.html"><span>← 上一篇</span><strong>26 C++14/17/20/23 新特性速览</strong></a><a class="chapter-nav-link next" href="28.html"><span>下一篇 →</span><strong>28 语言语义与底层主题：as-if、零开销、UB、对齐、union</strong></a></nav></main>
+  <aside class="toc-panel"><div class="toc-title">本页目录</div><nav class="toc-list"><a href="#h2" class="toc-item toc-depth-2">27.1 什么是惯用法（idiom）</a><a href="#h3" class="toc-item toc-depth-2">27.2 CRTP：奇异递归模板模式</a><a href="#h4" class="toc-item toc-depth-2">27.3 PIMPL：指向实现的指针</a><a href="#h5" class="toc-item toc-depth-2">27.4 RAII：贯穿全系列的惯用法</a><a href="#h6" class="toc-item toc-depth-2">27.5 copy-and-swap：强异常安全保证</a><a href="#h7" class="toc-item toc-depth-2">语法考点 vs 工程实践</a><a href="#h8" class="toc-item toc-depth-2">本章小结</a><a href="#h9" class="toc-item toc-depth-2">练习</a></nav></aside>
+</div>
+<script src="assets/app.js"></script>
+</body>
+</html>

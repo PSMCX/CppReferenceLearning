@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="C++ 学习手册在线阅读版：按顺序整理的语言基础、面向对象、泛型编程与标准库、语言机制及进阶主题。">
+<title>06 数组与 C 风格字符串 · C++ 学习手册</title>
+<link rel="stylesheet" href="assets/style.css">
+<script>try{var t=localStorage.getItem('cpp-theme');document.documentElement.dataset.theme=t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(e){document.documentElement.dataset.theme='light'}</script>
+<script>try{if(localStorage.getItem('cpp-sidebar-hidden')==='1')document.documentElement.classList.add('sidebar-hidden')}catch(e){}</script>
+<script async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@latest/lib/analytics.global.js"></script>
+</head>
+<body>
+<div class="progress" id="progress"></div>
+<header class="topbar">
+  <div class="topbar-inner">
+    <button class="icon-btn menu-btn" id="menuBtn" aria-label="打开目录">☰</button>
+    <a class="brand" href="index.html"><span class="brand-mark">C++</span><span>学习手册</span></a>
+    <div class="search-wrap">
+      <span class="search-icon">⌕</span>
+      <input id="searchInput" type="search" placeholder="搜索所有章节内容… 按 / 聚焦" autocomplete="off" spellcheck="false">
+      <kbd>/</kbd>
+      <div class="search-results" id="searchResults" hidden></div>
+    </div>
+    <button class="icon-btn sidebar-toggle" id="sidebarToggle" title="隐藏章节目录" aria-label="隐藏章节目录">隐藏目录</button>
+    <button class="icon-btn theme-btn" id="themeBtn" title="切换明暗主题" aria-label="切换明暗主题">◐</button>
+  </div>
+</header>
+<div class="mobile-overlay" id="mobileOverlay"></div>
+<div class="shell">
+  <aside class="sidebar" id="sidebar"><div class="sidebar-head"><a class="sidebar-home" href="index.html">📚 总览与学习路线</a><button class="sidebar-collapse" id="sidebarCollapse" title="隐藏章节目录" aria-label="隐藏章节目录">«</button></div><nav class="nav-list"><div class="nav-group"><div class="nav-group-title">导览</div><a class="nav-link" href="00.html" data-file="00.html"><span class="nav-num">00</span><span class="nav-title">00 目录与学习路线</span></a></div><div class="nav-group"><div class="nav-group-title">第一部分 · 入门基础</div><a class="nav-link" href="01.html" data-file="01.html"><span class="nav-num">01</span><span class="nav-title">01 C++ 入门：从零写出第一个程序</span></a><a class="nav-link" href="02.html" data-file="02.html"><span class="nav-num">02</span><span class="nav-title">02 基本类型、变量与常量</span></a><a class="nav-link" href="03.html" data-file="03.html"><span class="nav-num">03</span><span class="nav-title">03 运算符与表达式</span></a><a class="nav-link" href="04.html" data-file="04.html"><span class="nav-num">04</span><span class="nav-title">04 语句与控制流</span></a><a class="nav-link" href="05.html" data-file="05.html"><span class="nav-num">05</span><span class="nav-title">05 函数</span></a><a class="nav-link" href="06.html" data-file="06.html"><span class="nav-num">06</span><span class="nav-title">06 数组与 C 风格字符串</span></a><a class="nav-link" href="07.html" data-file="07.html"><span class="nav-num">07</span><span class="nav-title">07 指针与引用</span></a><a class="nav-link" href="08.html" data-file="08.html"><span class="nav-num">08</span><span class="nav-title">08 作用域、存储期与对象生命周期（含静态局部变量与内部链接、作用域枚举 enum class）</span></a></div><div class="nav-group"><div class="nav-group-title">第二部分 · 面向对象</div><a class="nav-link" href="09.html" data-file="09.html"><span class="nav-num">09</span><span class="nav-title">09 类与对象基础（含访问控制、friend 友元、静态成员 static）</span></a><a class="nav-link" href="10.html" data-file="10.html"><span class="nav-num">10</span><span class="nav-title">10 构造函数与析构函数</span></a><a class="nav-link" href="11.html" data-file="11.html"><span class="nav-num">11</span><span class="nav-title">11 拷贝控制、移动语义与 Rule of 3/5/0（含右值引用、std::move / std::forward 完美转发）</span></a><a class="nav-link" href="12.html" data-file="12.html"><span class="nav-num">12</span><span class="nav-title">12 继承与多态（含虚继承解决菱形继承、final / override）</span></a><a class="nav-link" href="13.html" data-file="13.html"><span class="nav-num">13</span><span class="nav-title">13 运算符重载与类型转换（含 explicit 防止隐式转换、转换运算符；friend 作为运算符重载配套写法回指第 09 章）</span></a></div><div class="nav-group"><div class="nav-group-title">第三部分 · 泛型编程与标准库</div><a class="nav-link" href="14.html" data-file="14.html"><span class="nav-num">14</span><span class="nav-title">14 模板基础：函数模板与类模板（static assert 编译期断言从第 02 章直接引用，用于约束模板参数）</span></a><a class="nav-link" href="15.html" data-file="15.html"><span class="nav-num">15</span><span class="nav-title">15 模板进阶：特化、SFINAE、变参模板与 Concepts</span><span class="nav-badge">了</span></a><a class="nav-link" href="16.html" data-file="16.html"><span class="nav-num">16</span><span class="nav-title">16 STL 容器</span></a><a class="nav-link" href="17.html" data-file="17.html"><span class="nav-num">17</span><span class="nav-title">17 迭代器与算法（正式引入 lambda 表达式）</span></a><a class="nav-link" href="18.html" data-file="18.html"><span class="nav-num">18</span><span class="nav-title">18 智能指针与 RAII</span></a></div><div class="nav-group"><div class="nav-group-title">第四部分 · 语言机制</div><a class="nav-link" href="19.html" data-file="19.html"><span class="nav-num">19</span><span class="nav-title">19 异常处理（exception handling）</span></a><a class="nav-link" href="20.html" data-file="20.html"><span class="nav-num">20</span><span class="nav-title">20 文件流与格式化输出（进阶 IO）</span></a><a class="nav-link" href="21.html" data-file="21.html"><span class="nav-num">21</span><span class="nav-title">21 命名空间、预处理与头文件</span></a></div><div class="nav-group"><div class="nav-group-title">第五部分 · 拓展与进阶</div><a class="nav-link" href="22.html" data-file="22.html"><span class="nav-num">22</span><span class="nav-title">22 时间与随机：chrono、random</span><span class="nav-badge">了</span></a><a class="nav-link" href="23.html" data-file="23.html"><span class="nav-num">23</span><span class="nav-title">23 现代工具类型：optional、variant、any、filesystem</span><span class="nav-badge">了</span></a><a class="nav-link" href="24.html" data-file="24.html"><span class="nav-num">24</span><span class="nav-title">24 字符编码、本地化与正则表达式</span><span class="nav-badge">了</span></a><a class="nav-link" href="25.html" data-file="25.html"><span class="nav-num">25</span><span class="nav-title">25 并发与多线程</span><span class="nav-badge">了</span></a><a class="nav-link" href="26.html" data-file="26.html"><span class="nav-num">26</span><span class="nav-title">26 C++14/17/20/23 新特性速览</span><span class="nav-badge">了</span></a><a class="nav-link" href="27.html" data-file="27.html"><span class="nav-num">27</span><span class="nav-title">27 惯用法与设计模式：CRTP、PIMPL</span><span class="nav-badge">了</span></a><a class="nav-link" href="28.html" data-file="28.html"><span class="nav-num">28</span><span class="nav-title">28 语言语义与底层主题：as-if、零开销、UB、对齐、union</span><span class="nav-badge">了</span></a></div><div class="nav-group"><div class="nav-group-title">附录</div><a class="nav-link" href="29.html" data-file="29.html"><span class="nav-num">29</span><span class="nav-title">29 附录：C 与 C++ 差异对照</span><span class="nav-badge">了</span></a></div></nav><div class="sidebar-foot">C++ 学习手册 · 离线可用</div></aside>
+  <main class="content"><article class="article"><div class="article-meta"><a href="index.html">全部章节</a><span>/</span><span>06</span><span class="meta-badge core">核心章节</span></div><h1 id="h1">06 数组与 C 风格字符串<a class="heading-anchor" href="#h1" aria-label="锚点">#</a></h1>
+<blockquote>
+<p><strong>学习目标</strong></p>
+<ul>
+<li>掌握一维/多维数组的定义、初始化与访问，理解数组的内存布局；</li>
+<li>理解数组到指针的衰退（array-to-pointer decay）这一核心概念；</li>
+<li>理解 C 风格字符串的表示、<code>&#39;\0&#39;</code> 结束符与常用操作；</li>
+<li>正式掌握范围 <code>for</code> 的展开规则与 <code>auto&amp;</code> / <code>auto&amp;&amp;</code> 的正确用法；</li>
+<li>会用文件流 <code>fstream</code> 做基本的文件读写（快速上手，够做练习和小工具）。</li>
+</ul>
+</blockquote>
+<blockquote>
+<p><strong>约定</strong>：本文用中文讲解，关键术语首次出现时用括号标注英文。所有代码均可直接编译运行；&quot;考点&quot;表示考试常考但工程中未必推荐。</p>
+</blockquote>
+<blockquote>
+<p><strong>前置引用</strong>：本章讲的是 C 风格字符串（<code>char[]</code>），它是&quot;C 遗留 + 内存布局&quot;话题，为第 07 章指针做铺垫。<strong><code>std::string</code> 不在此章</strong>——它是标准库容器，在第 16 章与 <code>vector</code> 一起按&quot;容器&quot;正式引入。<code>fstream</code> 在这里只给&quot;快速上手&quot;小节，完整体系（流状态、二进制模式、随机访问、<code>rdbuf</code> 等）见第 20 章「文件流与格式化输出」。引用（<code>&amp;</code>）的完整讲解在第 07 章，本章范围 <code>for</code> 里的 <code>auto&amp;</code> 只讲用法。</p>
+</blockquote>
+<hr>
+<h2 id="h2">6.1 数组（array）基础<a class="heading-anchor" href="#h2" aria-label="锚点">#</a></h2>
+<p>**数组（array）**是一段连续的、存放同类型元素的存储区域：</p>
+<pre><code class="language-cpp"><span class="hljs-type">int</span> a[<span class="hljs-number">5</span>];                       <span class="hljs-comment">// 5 个 int，未初始化（值未定）</span>
+<span class="hljs-type">int</span> b[<span class="hljs-number">5</span>] = {<span class="hljs-number">1</span>, <span class="hljs-number">2</span>, <span class="hljs-number">3</span>, <span class="hljs-number">4</span>, <span class="hljs-number">5</span>};    <span class="hljs-comment">// 聚合初始化</span>
+<span class="hljs-type">int</span> c[] = {<span class="hljs-number">1</span>, <span class="hljs-number">2</span>, <span class="hljs-number">3</span>};            <span class="hljs-comment">// 元素个数由初始化列表推断为 3</span>
+<span class="hljs-type">int</span> d[<span class="hljs-number">5</span>]{};                     <span class="hljs-comment">// 值初始化，全部为 0</span>
+</code></pre><p>关键点：</p>
+<ol>
+<li><strong>数组大小必须是编译期常量</strong>（标准 C++ 中，如 <code>const int n = 5; int a[n];</code> 可以，但 <code>int n = 5; int a[n];</code> 是不合规的变长数组，某些编译器作为扩展支持）。需要运行时长度请用 <code>std::vector</code>（第 16 章）。</li>
+<li><strong>下标从 0 开始</strong>：<code>a[0]</code> 到 <code>a[4]</code>。越界访问（<code>a[5]</code>）是未定义行为（UB），C++ <strong>不检查</strong>数组边界——这是安全的责任在程序员身上。</li>
+<li>数组<strong>不能整体赋值或复制</strong>：<code>int e[5] = b;</code> 非法。要复制得逐个元素或用 <code>std::array</code> / <code>std::vector</code>。</li>
+</ol>
+<blockquote>
+<p><strong>出处</strong>：<a href="https://zh.cppreference.com/w/cpp/language/array" target="_blank" rel="noopener noreferrer">Array declaration</a></p>
+</blockquote>
+<hr>
+<h2 id="h3">6.2 数组的内存布局与 <code>sizeof</code><a class="heading-anchor" href="#h3" aria-label="锚点">#</a></h2>
+<p>数组元素在内存中<strong>连续排列</strong>，<code>a[i]</code> 的地址是 <code>a</code> 起始地址加 <code>i * sizeof(int)</code>。</p>
+<pre><code class="language-cpp"><span class="hljs-type">int</span> a[<span class="hljs-number">5</span>]{};
+std::cout &lt;&lt; <span class="hljs-keyword">sizeof</span>(a) &lt;&lt; <span class="hljs-string">&#x27;\n&#x27;</span>;       <span class="hljs-comment">// 整个数组字节数：5 * sizeof(int)</span>
+std::cout &lt;&lt; <span class="hljs-keyword">sizeof</span>(a[<span class="hljs-number">0</span>]) &lt;&lt; <span class="hljs-string">&#x27;\n&#x27;</span>;    <span class="hljs-comment">// 单个元素字节数</span>
+std::cout &lt;&lt; <span class="hljs-keyword">sizeof</span>(a) / <span class="hljs-keyword">sizeof</span>(a[<span class="hljs-number">0</span>]) &lt;&lt; <span class="hljs-string">&#x27;\n&#x27;</span>;   <span class="hljs-comment">// 元素个数（常见写法）</span>
+</code></pre><p>这个 <code>sizeof(array) / sizeof(array[0])</code> 求元素个数的写法很常用，但<strong>只对真正的数组有效</strong>——一旦数组衰退成指针（6.4 节），<code>sizeof</code> 得到的是指针大小，公式就失效了。这是高频考点。</p>
+<blockquote>
+<p><strong>出处</strong>：<a href="https://zh.cppreference.com/w/cpp/language/array" target="_blank" rel="noopener noreferrer">Array declaration</a>、<a href="https://zh.cppreference.com/w/cpp/language/sizeof" target="_blank" rel="noopener noreferrer">sizeof</a></p>
+</blockquote>
+<hr>
+<h2 id="h4">6.3 多维数组<a class="heading-anchor" href="#h4" aria-label="锚点">#</a></h2>
+<pre><code class="language-cpp"><span class="hljs-type">int</span> m[<span class="hljs-number">2</span>][<span class="hljs-number">3</span>] = {{<span class="hljs-number">1</span>, <span class="hljs-number">2</span>, <span class="hljs-number">3</span>}, {<span class="hljs-number">4</span>, <span class="hljs-number">5</span>, <span class="hljs-number">6</span>}};
+std::cout &lt;&lt; m[<span class="hljs-number">1</span>][<span class="hljs-number">2</span>] &lt;&lt; <span class="hljs-string">&#x27;\n&#x27;</span>;         <span class="hljs-comment">// 6</span>
+</code></pre><p>多维数组本质是&quot;数组的数组&quot;：<code>m</code> 是含 2 个元素的数组，每个元素是含 3 个 <code>int</code> 的数组。内存里仍是连续的，按行优先（row-major）排列。遍历常用嵌套循环：</p>
+<pre><code class="language-cpp"><span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">0</span>; i &lt; <span class="hljs-number">2</span>; ++i)
+    <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> j = <span class="hljs-number">0</span>; j &lt; <span class="hljs-number">3</span>; ++j)
+        std::cout &lt;&lt; m[i][j] &lt;&lt; <span class="hljs-string">&#x27; &#x27;</span>;
+</code></pre><blockquote>
+<p><strong>出处</strong>：<a href="https://zh.cppreference.com/w/cpp/language/array" target="_blank" rel="noopener noreferrer">Array declaration</a></p>
+</blockquote>
+<hr>
+<h2 id="h5">6.4 数组到指针的衰退（array-to-pointer decay）⭐<a class="heading-anchor" href="#h5" aria-label="锚点">#</a></h2>
+<p>这是理解数组与指针关系的核心，也是本章为第 07 章铺的垫。</p>
+<p><strong>除少数情形外，数组名在表达式中会自动转换为&quot;指向首元素的指针&quot;</strong>，这叫衰退（decay）：</p>
+<pre><code class="language-cpp"><span class="hljs-type">int</span> a[<span class="hljs-number">5</span>] = {<span class="hljs-number">1</span>, <span class="hljs-number">2</span>, <span class="hljs-number">3</span>, <span class="hljs-number">4</span>, <span class="hljs-number">5</span>};
+<span class="hljs-type">int</span>* p = a;              <span class="hljs-comment">// a 衰退为 &amp;a[0]</span>
+<span class="hljs-comment">// p 与 a 现在&quot;值&quot;相同，但类型不同：p 是指针，a 是数组</span>
+</code></pre><p>衰退不发生的三种情形（考点）：</p>
+<ol>
+<li><code>sizeof(a)</code> —— 得到整个数组大小；</li>
+<li><code>&amp;a</code> —— 取整个数组的地址（类型是 <code>int (*)[5]</code>，不是 <code>int*</code>）；</li>
+<li>数组作为字符串字面量初始化字符数组时（见 6.5）。</li>
+</ol>
+<p>衰退的直接后果：把数组传给函数时，函数收到的是指针，<strong>丢失了长度信息</strong>：</p>
+<pre><code class="language-cpp"><span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">f</span><span class="hljs-params">(<span class="hljs-type">int</span>* p, std::<span class="hljs-type">size_t</span> n)</span> </span>{ <span class="hljs-comment">/* 必须显式传长度 */</span> }
+<span class="hljs-built_in">f</span>(a, <span class="hljs-number">5</span>);
+</code></pre><p><code>void f(int a[5])</code> 里的参数 <code>a</code> 其实也是 <code>int*</code>，<code>5</code> 只是&quot;提示&quot;，编译器不检查。因此数组作参数几乎总是要额外传递长度。</p>
+<blockquote>
+<p><strong>出处</strong>：<a href="https://zh.cppreference.com/w/cpp/language/array#Array-to-pointer_conversion" target="_blank" rel="noopener noreferrer">Array declaration — Array-to-pointer conversion</a></p>
+</blockquote>
+<hr>
+<h2 id="h6">6.5 C 风格字符串<a class="heading-anchor" href="#h6" aria-label="锚点">#</a></h2>
+<p>C 风格字符串（C-style string）不是独立类型，而是<strong>以空字符 <code>&#39;\0&#39;</code> 结尾的 <code>char</code> 数组</strong>：</p>
+<pre><code class="language-cpp"><span class="hljs-type">char</span> s[] = <span class="hljs-string">&quot;hello&quot;</span>;     <span class="hljs-comment">// 6 个元素：&#x27;h&#x27;,&#x27;e&#x27;,&#x27;l&#x27;,&#x27;l&#x27;,&#x27;o&#x27;,&#x27;\0&#x27;</span>
+<span class="hljs-type">char</span> t[<span class="hljs-number">10</span>] = <span class="hljs-string">&quot;hi&quot;</span>;      <span class="hljs-comment">// 前 3 个是 &#x27;h&#x27;,&#x27;i&#x27;,&#x27;\0&#x27;，其余补 0</span>
+</code></pre><p>要点：</p>
+<ul>
+<li>字符串字面量 <code>&quot;hello&quot;</code> 的类型是 <code>const char[6]</code>（含结尾 <code>&#39;\0&#39;</code>）。</li>
+<li>处理字符串的函数（如 <code>&lt;cstring&gt;</code> 的 <code>std::strlen</code>、<code>std::strcpy</code>）靠寻找 <code>&#39;\0&#39;</code> 判断结尾。若 <code>char</code> 数组里没有 <code>&#39;\0&#39;</code>，<code>strlen</code> 会一直读越界——UB，非常危险。</li>
+<li>缓冲区要留够 <code>&#39;\0&#39;</code> 的空间：<code>char buf[5]</code> 最多存 4 个字符 + 结束符。</li>
+</ul>
+<p>常用 C 风格字符串函数（<code>&lt;cstring&gt;</code>）：<code>std::strlen</code>（长度，不含 <code>&#39;\0&#39;</code>）、<code>std::strcmp</code>（比较）、<code>std::strcpy</code> / <code>std::strncpy</code>（复制）、<code>std::strcat</code>（拼接）。其中 <code>strcpy</code>、<code>strcat</code> 不检查目标缓冲区大小，是臭名昭著的安全隐患——<strong>工程中几乎总该用 <code>std::string</code></strong>（第 16 章）。</p>
+<pre><code class="language-cpp"><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;iostream&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;cstring&gt;</span></span>
+
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span>
+</span>{
+    <span class="hljs-type">char</span> s[] = <span class="hljs-string">&quot;hello&quot;</span>;
+    std::cout &lt;&lt; std::<span class="hljs-built_in">strlen</span>(s) &lt;&lt; <span class="hljs-string">&#x27;\n&#x27;</span>;   <span class="hljs-comment">// 5</span>
+    std::cout &lt;&lt; s &lt;&lt; <span class="hljs-string">&#x27;\n&#x27;</span>;                <span class="hljs-comment">// hello</span>
+}
+</code></pre><blockquote>
+<p><strong>考点</strong>：<code>&quot;hello&quot;</code> 的长度（<code>strlen</code>）是 5，但占用 6 字节（含 <code>&#39;\0&#39;</code>）。<code>sizeof(s)</code> 在 <code>s</code> 未衰退时得到 6。</p>
+</blockquote>
+<blockquote>
+<p><strong>出处</strong>：<a href="https://zh.cppreference.com/w/cpp/language/string_literal" target="_blank" rel="noopener noreferrer">String literal</a>、<a href="https://zh.cppreference.com/w/c/string/byte" target="_blank" rel="noopener noreferrer">C-style strings</a></p>
+</blockquote>
+<hr>
+<h2 id="h7">6.6 范围 <code>for</code> 正式讲解<a class="heading-anchor" href="#h7" aria-label="锚点">#</a></h2>
+<p>第 04 章已给出范围 <code>for</code> 的初步形式，这里补全写法选择。</p>
+<p>只需记住一条结论：范围 <code>for</code> 依赖 <code>begin()</code> / <code>end()</code> 接口——对内置数组用指针，对标准库容器用成员函数或 <code>std::begin</code> / <code>std::end</code>。因此<strong>任何提供了 <code>begin</code>/<code>end</code> 的类型都能被范围 <code>for</code> 遍历</strong>。它的底层展开规则（涉及迭代器）在第 17 章讲迭代器时自然理解，这里不必深究。</p>
+<p>四种写法的区别：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>写法</th>
+<th>含义</th>
+<th>适用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>for (auto x : range)</code></td>
+<td>复制每个元素</td>
+<td>只需读值、元素小</td>
+</tr>
+<tr>
+<td><code>for (auto&amp; x : range)</code></td>
+<td>引用，可修改原元素</td>
+<td>需要修改、避免复制</td>
+</tr>
+<tr>
+<td><code>for (const auto&amp; x : range)</code></td>
+<td>只读引用</td>
+<td>读大元素、避免复制（<strong>读场景默认选它</strong>）</td>
+</tr>
+<tr>
+<td><code>for (auto&amp;&amp; x : range)</code></td>
+<td>转发引用，万能绑定</td>
+<td>泛型代码（第 14、17 章）</td>
+</tr>
+</tbody></table></div>
+<pre><code class="language-cpp"><span class="hljs-type">int</span> arr[] = {<span class="hljs-number">1</span>, <span class="hljs-number">2</span>, <span class="hljs-number">3</span>};
+<span class="hljs-keyword">for</span> (<span class="hljs-type">const</span> <span class="hljs-keyword">auto</span>&amp; x : arr) std::cout &lt;&lt; x &lt;&lt; <span class="hljs-string">&#x27; &#x27;</span>;   <span class="hljs-comment">// 只读</span>
+<span class="hljs-keyword">for</span> (<span class="hljs-keyword">auto</span>&amp; x : arr) x *= <span class="hljs-number">2</span>;                        <span class="hljs-comment">// 修改原数组</span>
+</code></pre><p><strong>常见陷阱</strong>：</p>
+<ol>
+<li>写 <code>for (auto x : arr)</code> 却想修改元素——改的是副本，原数组不变。</li>
+<li>遍历 <code>map</code>（第 16 章）时元素是 <code>pair&lt;const K, V&gt;</code>，用 <code>auto&amp;</code> 能改值但不能改键；C++17 用结构化绑定 <code>for (auto&amp; [k, v] : m)</code> 更清晰（第 16 章）。</li>
+<li>遍历中修改容器本身（增删元素）可能导致迭代器失效——避免，或遵循容器的具体规则。</li>
+</ol>
+<blockquote>
+<p><strong>出处</strong>：<a href="https://zh.cppreference.com/w/cpp/language/range-for" target="_blank" rel="noopener noreferrer">Range-based for loop</a></p>
+</blockquote>
+<hr>
+<h2 id="h8">6.7 文件流 <code>fstream</code> 快速上手<a class="heading-anchor" href="#h8" aria-label="锚点">#</a></h2>
+<p>做练习或小工具时经常要读写文本文件。C++ 用 <code>&lt;fstream&gt;</code> 提供的文件流：</p>
+<ul>
+<li><code>std::ofstream</code>：输出文件流（写文件）；</li>
+<li><code>std::ifstream</code>：输入文件流（读文件）；</li>
+<li><code>std::fstream</code>：读写皆可。</li>
+</ul>
+<p><strong>写文件：</strong></p>
+<pre><code class="language-cpp"><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;fstream&gt;</span></span>
+
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span>
+</span>{
+    <span class="hljs-function">std::ofstream <span class="hljs-title">out</span><span class="hljs-params">(<span class="hljs-string">&quot;data.txt&quot;</span>)</span></span>;        <span class="hljs-comment">// 默认以写模式打开（覆盖）</span>
+    <span class="hljs-keyword">if</span> (!out) <span class="hljs-keyword">return</span> <span class="hljs-number">1</span>;                   <span class="hljs-comment">// 打开失败检查</span>
+    out &lt;&lt; <span class="hljs-string">&quot;Hello\n&quot;</span> &lt;&lt; <span class="hljs-number">42</span> &lt;&lt; <span class="hljs-string">&#x27;\n&#x27;</span>;       <span class="hljs-comment">// 像 cout 一样用 &lt;&lt;</span>
+}                                          <span class="hljs-comment">// 析构时自动关闭</span>
+</code></pre><p><strong>读文件：</strong></p>
+<pre><code class="language-cpp"><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;fstream&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;iostream&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;string&gt;</span></span>
+
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span>
+</span>{
+    <span class="hljs-function">std::ifstream <span class="hljs-title">in</span><span class="hljs-params">(<span class="hljs-string">&quot;data.txt&quot;</span>)</span></span>;
+    <span class="hljs-keyword">if</span> (!in) <span class="hljs-keyword">return</span> <span class="hljs-number">1</span>;
+    std::string line;
+    <span class="hljs-keyword">while</span> (std::<span class="hljs-built_in">getline</span>(in, line)) {      <span class="hljs-comment">// 逐行读取</span>
+        std::cout &lt;&lt; line &lt;&lt; <span class="hljs-string">&#x27;\n&#x27;</span>;
+    }
+}
+</code></pre><p>要点：</p>
+<ul>
+<li>用 <code>if (!out)</code> 检查文件是否成功打开，这是良好习惯；</li>
+<li><code>&lt;&lt;</code> / <code>&gt;&gt;</code> / <code>std::getline</code> 与控制台流用法一致；</li>
+<li>流对象析构时自动关闭文件，也可显式调用 <code>.close()</code>；</li>
+<li>默认文本模式（text mode）；二进制模式、随机访问、流状态等完整内容见第 20 章。</li>
+</ul>
+<blockquote>
+<p><strong>出处</strong>：<a href="https://zh.cppreference.com/w/cpp/io/basic_ofstream" target="_blank" rel="noopener noreferrer">std::ofstream</a>、<a href="https://zh.cppreference.com/w/cpp/io/basic_ifstream" target="_blank" rel="noopener noreferrer">std::ifstream</a>、<a href="https://zh.cppreference.com/w/cpp/io/basic_string/getline" target="_blank" rel="noopener noreferrer">std::getline</a></p>
+</blockquote>
+<hr>
+<h2 id="h9">语法考点 vs 工程实践<a class="heading-anchor" href="#h9" aria-label="锚点">#</a></h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>议题</th>
+<th>语法上</th>
+<th>工程中</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>数组名当指针用</td>
+<td>会衰退</td>
+<td>明白长度信息会丢失，显式传长度</td>
+</tr>
+<tr>
+<td><code>int a[n]</code>（运行时 n）</td>
+<td>部分编译器扩展支持</td>
+<td>标准 C++ 不允许，用 <code>std::vector</code></td>
+</tr>
+<tr>
+<td><code>strcpy</code> / <code>strcat</code></td>
+<td>合法</td>
+<td>不用，改用 <code>std::string</code> 避免缓冲区溢出</td>
+</tr>
+<tr>
+<td><code>for (auto x : range)</code> 读大对象</td>
+<td>合法但复制</td>
+<td>用 <code>const auto&amp;</code></td>
+</tr>
+<tr>
+<td><code>char s[5] = &quot;hello&quot;</code></td>
+<td>合法但危险（无 <code>&#39;\0&#39;</code> 空间）</td>
+<td>留足结束符空间或改用 <code>std::string</code></td>
+</tr>
+<tr>
+<td>依赖数组下标越界&quot;能跑&quot;</td>
+<td>UB</td>
+<td>用范围 <code>for</code> 或容器，杜绝越界</td>
+</tr>
+</tbody></table></div>
+<hr>
+<h2 id="h10">本章小结<a class="heading-anchor" href="#h10" aria-label="锚点">#</a></h2>
+<ul>
+<li>数组是连续的同类型元素序列；大小须为编译期常量，下标从 0 开始，越界是 UB。</li>
+<li><code>sizeof(arr) / sizeof(arr[0])</code> 求元素个数，仅对未衰退的真数组有效。</li>
+<li>数组名在多数表达式中衰退为指向首元素的指针；<code>sizeof</code>、<code>&amp;a</code>、字符串初始化数组是例外。</li>
+<li>C 风格字符串是以 <code>&#39;\0&#39;</code> 结尾的 <code>char</code> 数组，<code>strlen</code> 不含结束符，<code>sizeof</code> 含。</li>
+<li>范围 <code>for</code> 依赖 <code>begin</code>/<code>end</code>；读元素默认用 <code>const auto&amp;</code>，要修改用 <code>auto&amp;</code>。</li>
+<li><code>fstream</code> 可做基本文件读写，<code>&lt;&lt;</code> / <code>&gt;&gt;</code> / <code>getline</code> 与控制台一致；完整体系见第 20 章。</li>
+<li><code>std::string</code> 作为容器在第 16 章正式引入，本章只讲 C 风格字符串。</li>
+</ul>
+<hr>
+<h2 id="h11">练习<a class="heading-anchor" href="#h11" aria-label="锚点">#</a></h2>
+<ol>
+<li>定义 <code>int a[5]{1,2,3,4,5}</code>，用 <code>sizeof</code> 求元素个数；再把 <code>a</code> 传给一个函数，在函数内用 <code>sizeof</code> 求&quot;元素个数&quot;，观察结果为何错误。</li>
+<li>写一个函数求 C 风格字符串长度（不用 <code>std::strlen</code>，自己循环找 <code>&#39;\0&#39;</code>），并与 <code>std::strlen</code> 结果对照。</li>
+<li>用范围 <code>for</code> 遍历 <code>int arr[] = {1,2,3}</code>，分别用 <code>auto x</code> 和 <code>auto&amp; x</code> 尝试把元素翻倍，说明为什么前者无效。</li>
+<li>用 <code>std::ofstream</code> 写入几行文本到文件，再用 <code>std::ifstream</code> 配合 <code>std::getline</code> 读回并打印。</li>
+<li>分析 <code>char s[5] = &quot;hello&quot;;</code> 有什么问题（提示：<code>&quot;hello&quot;</code> 需要 6 字节），改正它。</li>
+</ol>
+<hr>
+<blockquote>
+<p><strong>本节主要出处汇总</strong>：<a href="https://zh.cppreference.com/w/cpp/language/array" target="_blank" rel="noopener noreferrer">Array declaration</a> · <a href="https://zh.cppreference.com/w/cpp/language/sizeof" target="_blank" rel="noopener noreferrer">sizeof</a> · <a href="https://zh.cppreference.com/w/cpp/language/string_literal" target="_blank" rel="noopener noreferrer">String literal</a> · <a href="https://zh.cppreference.com/w/cpp/language/range-for" target="_blank" rel="noopener noreferrer">Range-based for</a> · <a href="https://zh.cppreference.com/w/cpp/io/basic_ofstream" target="_blank" rel="noopener noreferrer">std::ofstream</a> · <a href="https://zh.cppreference.com/w/cpp/io/basic_ifstream" target="_blank" rel="noopener noreferrer">std::ifstream</a> · <a href="https://zh.cppreference.com/w/cpp/io/basic_string/getline" target="_blank" rel="noopener noreferrer">std::getline</a></p>
+<p>内容依据 CppReference 整理，为便于学习做了顺序重排、删减与中文解释；如需权威完整表述请点击上述链接查阅原文。</p>
+</blockquote>
+</article><nav class="chapter-nav"><a class="chapter-nav-link prev" href="05.html"><span>← 上一篇</span><strong>05 函数</strong></a><a class="chapter-nav-link next" href="07.html"><span>下一篇 →</span><strong>07 指针与引用</strong></a></nav></main>
+  <aside class="toc-panel"><div class="toc-title">本页目录</div><nav class="toc-list"><a href="#h2" class="toc-item toc-depth-2">6.1 数组（array）基础</a><a href="#h3" class="toc-item toc-depth-2">6.2 数组的内存布局与 sizeof</a><a href="#h4" class="toc-item toc-depth-2">6.3 多维数组</a><a href="#h5" class="toc-item toc-depth-2">6.4 数组到指针的衰退（array-to-pointer decay）⭐</a><a href="#h6" class="toc-item toc-depth-2">6.5 C 风格字符串</a><a href="#h7" class="toc-item toc-depth-2">6.6 范围 for 正式讲解</a><a href="#h8" class="toc-item toc-depth-2">6.7 文件流 fstream 快速上手</a><a href="#h9" class="toc-item toc-depth-2">语法考点 vs 工程实践</a><a href="#h10" class="toc-item toc-depth-2">本章小结</a><a href="#h11" class="toc-item toc-depth-2">练习</a></nav></aside>
+</div>
+<script src="assets/app.js"></script>
+</body>
+</html>

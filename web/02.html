@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="C++ 学习手册在线阅读版：按顺序整理的语言基础、面向对象、泛型编程与标准库、语言机制及进阶主题。">
+<title>02 基本类型、变量与常量 · C++ 学习手册</title>
+<link rel="stylesheet" href="assets/style.css">
+<script>try{var t=localStorage.getItem('cpp-theme');document.documentElement.dataset.theme=t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(e){document.documentElement.dataset.theme='light'}</script>
+<script>try{if(localStorage.getItem('cpp-sidebar-hidden')==='1')document.documentElement.classList.add('sidebar-hidden')}catch(e){}</script>
+<script async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@latest/lib/analytics.global.js"></script>
+</head>
+<body>
+<div class="progress" id="progress"></div>
+<header class="topbar">
+  <div class="topbar-inner">
+    <button class="icon-btn menu-btn" id="menuBtn" aria-label="打开目录">☰</button>
+    <a class="brand" href="index.html"><span class="brand-mark">C++</span><span>学习手册</span></a>
+    <div class="search-wrap">
+      <span class="search-icon">⌕</span>
+      <input id="searchInput" type="search" placeholder="搜索所有章节内容… 按 / 聚焦" autocomplete="off" spellcheck="false">
+      <kbd>/</kbd>
+      <div class="search-results" id="searchResults" hidden></div>
+    </div>
+    <button class="icon-btn sidebar-toggle" id="sidebarToggle" title="隐藏章节目录" aria-label="隐藏章节目录">隐藏目录</button>
+    <button class="icon-btn theme-btn" id="themeBtn" title="切换明暗主题" aria-label="切换明暗主题">◐</button>
+  </div>
+</header>
+<div class="mobile-overlay" id="mobileOverlay"></div>
+<div class="shell">
+  <aside class="sidebar" id="sidebar"><div class="sidebar-head"><a class="sidebar-home" href="index.html">📚 总览与学习路线</a><button class="sidebar-collapse" id="sidebarCollapse" title="隐藏章节目录" aria-label="隐藏章节目录">«</button></div><nav class="nav-list"><div class="nav-group"><div class="nav-group-title">导览</div><a class="nav-link" href="00.html" data-file="00.html"><span class="nav-num">00</span><span class="nav-title">00 目录与学习路线</span></a></div><div class="nav-group"><div class="nav-group-title">第一部分 · 入门基础</div><a class="nav-link" href="01.html" data-file="01.html"><span class="nav-num">01</span><span class="nav-title">01 C++ 入门：从零写出第一个程序</span></a><a class="nav-link" href="02.html" data-file="02.html"><span class="nav-num">02</span><span class="nav-title">02 基本类型、变量与常量</span></a><a class="nav-link" href="03.html" data-file="03.html"><span class="nav-num">03</span><span class="nav-title">03 运算符与表达式</span></a><a class="nav-link" href="04.html" data-file="04.html"><span class="nav-num">04</span><span class="nav-title">04 语句与控制流</span></a><a class="nav-link" href="05.html" data-file="05.html"><span class="nav-num">05</span><span class="nav-title">05 函数</span></a><a class="nav-link" href="06.html" data-file="06.html"><span class="nav-num">06</span><span class="nav-title">06 数组与 C 风格字符串</span></a><a class="nav-link" href="07.html" data-file="07.html"><span class="nav-num">07</span><span class="nav-title">07 指针与引用</span></a><a class="nav-link" href="08.html" data-file="08.html"><span class="nav-num">08</span><span class="nav-title">08 作用域、存储期与对象生命周期（含静态局部变量与内部链接、作用域枚举 enum class）</span></a></div><div class="nav-group"><div class="nav-group-title">第二部分 · 面向对象</div><a class="nav-link" href="09.html" data-file="09.html"><span class="nav-num">09</span><span class="nav-title">09 类与对象基础（含访问控制、friend 友元、静态成员 static）</span></a><a class="nav-link" href="10.html" data-file="10.html"><span class="nav-num">10</span><span class="nav-title">10 构造函数与析构函数</span></a><a class="nav-link" href="11.html" data-file="11.html"><span class="nav-num">11</span><span class="nav-title">11 拷贝控制、移动语义与 Rule of 3/5/0（含右值引用、std::move / std::forward 完美转发）</span></a><a class="nav-link" href="12.html" data-file="12.html"><span class="nav-num">12</span><span class="nav-title">12 继承与多态（含虚继承解决菱形继承、final / override）</span></a><a class="nav-link" href="13.html" data-file="13.html"><span class="nav-num">13</span><span class="nav-title">13 运算符重载与类型转换（含 explicit 防止隐式转换、转换运算符；friend 作为运算符重载配套写法回指第 09 章）</span></a></div><div class="nav-group"><div class="nav-group-title">第三部分 · 泛型编程与标准库</div><a class="nav-link" href="14.html" data-file="14.html"><span class="nav-num">14</span><span class="nav-title">14 模板基础：函数模板与类模板（static assert 编译期断言从第 02 章直接引用，用于约束模板参数）</span></a><a class="nav-link" href="15.html" data-file="15.html"><span class="nav-num">15</span><span class="nav-title">15 模板进阶：特化、SFINAE、变参模板与 Concepts</span><span class="nav-badge">了</span></a><a class="nav-link" href="16.html" data-file="16.html"><span class="nav-num">16</span><span class="nav-title">16 STL 容器</span></a><a class="nav-link" href="17.html" data-file="17.html"><span class="nav-num">17</span><span class="nav-title">17 迭代器与算法（正式引入 lambda 表达式）</span></a><a class="nav-link" href="18.html" data-file="18.html"><span class="nav-num">18</span><span class="nav-title">18 智能指针与 RAII</span></a></div><div class="nav-group"><div class="nav-group-title">第四部分 · 语言机制</div><a class="nav-link" href="19.html" data-file="19.html"><span class="nav-num">19</span><span class="nav-title">19 异常处理（exception handling）</span></a><a class="nav-link" href="20.html" data-file="20.html"><span class="nav-num">20</span><span class="nav-title">20 文件流与格式化输出（进阶 IO）</span></a><a class="nav-link" href="21.html" data-file="21.html"><span class="nav-num">21</span><span class="nav-title">21 命名空间、预处理与头文件</span></a></div><div class="nav-group"><div class="nav-group-title">第五部分 · 拓展与进阶</div><a class="nav-link" href="22.html" data-file="22.html"><span class="nav-num">22</span><span class="nav-title">22 时间与随机：chrono、random</span><span class="nav-badge">了</span></a><a class="nav-link" href="23.html" data-file="23.html"><span class="nav-num">23</span><span class="nav-title">23 现代工具类型：optional、variant、any、filesystem</span><span class="nav-badge">了</span></a><a class="nav-link" href="24.html" data-file="24.html"><span class="nav-num">24</span><span class="nav-title">24 字符编码、本地化与正则表达式</span><span class="nav-badge">了</span></a><a class="nav-link" href="25.html" data-file="25.html"><span class="nav-num">25</span><span class="nav-title">25 并发与多线程</span><span class="nav-badge">了</span></a><a class="nav-link" href="26.html" data-file="26.html"><span class="nav-num">26</span><span class="nav-title">26 C++14/17/20/23 新特性速览</span><span class="nav-badge">了</span></a><a class="nav-link" href="27.html" data-file="27.html"><span class="nav-num">27</span><span class="nav-title">27 惯用法与设计模式：CRTP、PIMPL</span><span class="nav-badge">了</span></a><a class="nav-link" href="28.html" data-file="28.html"><span class="nav-num">28</span><span class="nav-title">28 语言语义与底层主题：as-if、零开销、UB、对齐、union</span><span class="nav-badge">了</span></a></div><div class="nav-group"><div class="nav-group-title">附录</div><a class="nav-link" href="29.html" data-file="29.html"><span class="nav-num">29</span><span class="nav-title">29 附录：C 与 C++ 差异对照</span><span class="nav-badge">了</span></a></div></nav><div class="sidebar-foot">C++ 学习手册 · 离线可用</div></aside>
+  <main class="content"><article class="article"><div class="article-meta"><a href="index.html">全部章节</a><span>/</span><span>02</span><span class="meta-badge core">核心章节</span></div><h1 id="h1">02 基本类型、变量与常量<a class="heading-anchor" href="#h1" aria-label="锚点">#</a></h1>
+<blockquote>
+<p><strong>学习目标</strong></p>
+<ul>
+<li>理解类型（type）在 C++ 中的核心地位：它决定数据如何存储、能取什么值、能做哪些运算；</li>
+<li>掌握整数、浮点、<code>bool</code> 等基本类型（fundamental types）及 <code>sizeof</code> 的用法；</li>
+<li>理解变量（variable）的声明（declaration）与定义（definition）的区别；</li>
+<li>掌握 <code>const</code>、<code>constexpr</code>、<code>static_assert</code> 三个编译期相关机制；</li>
+<li>掌握 <code>auto</code> / <code>decltype</code> 类型推导与类型别名 <code>using</code>；</li>
+<li>理清六种初始化方式，并了解列表初始化的窄化转换陷阱与 most vexing parse。</li>
+</ul>
+</blockquote>
+<blockquote>
+<p><strong>约定</strong>：本文用中文讲解，关键术语在首次出现时用括号标注英文，例如：类型（type）、常量（constant）。文中所有代码均可直接编译运行；标注&quot;考点&quot;的地方表示考试常考但工程中未必推荐。</p>
+</blockquote>
+<blockquote>
+<p><strong>前置引用</strong>：本章会用到少量后续章节才系统展开的概念——<code>const</code> 全局变量的链接属性见<strong>第 08 章</strong>；<code>constexpr</code> 函数与引用参数见<strong>第 05 章</strong>、<strong>第 07 章</strong>；别名模板（alias template）见<strong>第 14 章</strong>；作用域枚举 <code>enum class</code>（scoped enumeration）的完整版见<strong>第 08 章</strong>。以上均只作一句话指引，不在本章展开。你有 C 语言基础，遇到&quot;这在 C 里是什么样&quot;的疑问，可随时查阅附录 29「C 与 C++ 差异对照」。</p>
+</blockquote>
+<hr>
+<h2 id="h2">2.1 为什么需要类型<a class="heading-anchor" href="#h2" aria-label="锚点">#</a></h2>
+<p>程序处理的每一份数据都依附于一个<strong>类型（type）</strong>。类型决定三件事：</p>
+<ol>
+<li><strong>存储大小与布局</strong>：<code>int</code> 占几个字节、浮点数如何编码；</li>
+<li><strong>取值范围</strong>：<code>unsigned char</code> 只能存 <code>0~255</code>（常见实现）；</li>
+<li><strong>可执行的操作</strong>：<code>int</code> 能做 <code>%</code> 取模，<code>double</code> 不能；指针能解引用，整数不能。</li>
+</ol>
+<p>C++ 是**静态类型（statically typed）**语言：每个表达式的类型在编译期确定，类型错误在编译期就能发现。这是它与 Python 等动态类型语言最根本的区别之一。</p>
+<p>C++ 的类型体系可以粗略分成：</p>
+<ul>
+<li><strong>基本类型（fundamental types）</strong>：算术类型（arithmetic types，即整数与浮点）、<code>void</code>、<code>std::nullptr_t</code>；本章讲前两类；</li>
+<li><strong>复合类型（compound types）</strong>：数组、指针、引用、函数、类、枚举等——后续各章逐个展开。</li>
+</ul>
+<blockquote>
+<p><strong>出处</strong>：<a href="https://zh.cppreference.com/w/cpp/language/types" target="_blank" rel="noopener noreferrer">Fundamental types</a></p>
+</blockquote>
+<hr>
+<h2 id="h3">2.2 整数类型与 <code>sizeof</code><a class="heading-anchor" href="#h3" aria-label="锚点">#</a></h2>
+<h3 id="h4">2.2.1 整数类型的种类<a class="heading-anchor" href="#h4" aria-label="锚点">#</a></h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>类型</th>
+<th>含义</th>
+<th>常见宽度</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>char</code></td>
+<td>字符类型，也常作最小整数单位</td>
+<td>8 位</td>
+</tr>
+<tr>
+<td><code>signed char</code> / <code>unsigned char</code></td>
+<td>明确有符号 / 无符号的字符类型</td>
+<td>8 位</td>
+</tr>
+<tr>
+<td><code>short</code> (<code>short int</code>)</td>
+<td>短整数</td>
+<td>16 位</td>
+</tr>
+<tr>
+<td><code>int</code></td>
+<td>自然整数，最常用</td>
+<td>32 位</td>
+</tr>
+<tr>
+<td><code>long</code></td>
+<td>长整数</td>
+<td>32 或 64 位（Windows 常见 32，Linux 64 位常见 64）</td>
+</tr>
+<tr>
+<td><code>long long</code></td>
+<td>更长的整数</td>
+<td>64 位</td>
+</tr>
+</tbody></table></div>
+<p>每种有符号类型都有对应的 <code>unsigned</code> 版本，例如 <code>unsigned int</code>、<code>unsigned long long</code>（<code>unsigned</code> 单独写等价于 <code>unsigned int</code>）。<code>signed</code> 一般可省略，因为整数类型默认有符号——<strong>唯一的例外是 <code>char</code></strong>。</p>
+<blockquote>
+<p><strong>严谨要点</strong>：<code>char</code>、<code>signed char</code>、<code>unsigned char</code> 是三种<strong>不同</strong>的类型。普通 <code>char</code> 是有符号还是无符号由实现（compiler + platform）决定；要明确表达&quot;字节数据&quot;时用 <code>unsigned char</code>，要表达&quot;字符&quot;时用 <code>char</code>。</p>
+</blockquote>
+<h3 id="h5">2.2.2 宽度不是固定的<a class="heading-anchor" href="#h5" aria-label="锚点">#</a></h3>
+<p>C++ 标准只规定每种整数的<strong>最小宽度</strong>（例如 <code>int</code> 至少 16 位、<code>long long</code> 至少 64 位），不规定确切位数。上表的&quot;常见宽度&quot;是主流平台的实际情况，不是语言保证。因此跨平台代码不应该假设 <code>int</code> 一定是 32 位。需要确切宽度时，用 <code>&lt;cstdint&gt;</code> 里的 <code>std::int32_t</code>、<code>std::uint64_t</code> 等。</p>
+<p>另一个易错点：C++20 之前，有符号整数的负数表示方式由实现决定（补码、反码、原码都合法）；<strong>C++20 起标准强制要求补码（two&#39;s complement）表示</strong>。这一点在考试里偶尔涉及。</p>
+<h3 id="h6">2.2.3 <code>sizeof</code> 运算符<a class="heading-anchor" href="#h6" aria-label="锚点">#</a></h3>
+<p><code>sizeof</code> 返回对象或类型所占的字节数，结果是 <code>std::size_t</code>（无符号整数类型），在编译期求值。注意&quot;字节&quot;在 C++ 里定义为 <code>char</code> 的大小，通常是 8 位，但标准不强制。</p>
+<pre><code class="language-cpp"><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;iostream&gt;</span></span>
+
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span>
+</span>{
+    std::cout &lt;&lt; <span class="hljs-string">&quot;char: &quot;</span> &lt;&lt; <span class="hljs-keyword">sizeof</span>(<span class="hljs-type">char</span>) &lt;&lt; <span class="hljs-string">&#x27;\n&#x27;</span>;
+    std::cout &lt;&lt; <span class="hljs-string">&quot;int:  &quot;</span> &lt;&lt; <span class="hljs-keyword">sizeof</span>(<span class="hljs-type">int</span>) &lt;&lt; <span class="hljs-string">&#x27;\n&#x27;</span>;
+    std::cout &lt;&lt; <span class="hljs-string">&quot;long: &quot;</span> &lt;&lt; <span class="hljs-keyword">sizeof</span>(<span class="hljs-type">long</span>) &lt;&lt; <span class="hljs-string">&#x27;\n&#x27;</span>;
+}
+</code></pre><blockquote>
+<p><strong>考点</strong>：<code>sizeof(int)</code> 与 <code>sizeof(int*)</code> 不要混淆——后者是指针的大小，与它指向什么无关（详见第 07 章）。<code>sizeof</code> 是运算符不是函数，对类型使用时要加括号：<code>sizeof(int)</code>；对变量可以省略：<code>sizeof x</code>。</p>
+</blockquote>
+<blockquote>
+<p><strong>出处</strong>：<a href="https://zh.cppreference.com/w/cpp/language/types" target="_blank" rel="noopener noreferrer">Fundamental types</a>、<a href="https://zh.cppreference.com/w/cpp/language/sizeof" target="_blank" rel="noopener noreferrer">sizeof operator</a>、<a href="https://zh.cppreference.com/w/cpp/types/integer" target="_blank" rel="noopener noreferrer">Fixed width integer types</a></p>
+</blockquote>
+<hr>
+<h2 id="h7">2.3 浮点类型<a class="heading-anchor" href="#h7" aria-label="锚点">#</a></h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>类型</th>
+<th>含义</th>
+<th>常见实现</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>float</code></td>
+<td>单精度浮点</td>
+<td>32 位</td>
+</tr>
+<tr>
+<td><code>double</code></td>
+<td>双精度浮点</td>
+<td>64 位</td>
+</tr>
+<tr>
+<td><code>long double</code></td>
+<td>扩展精度浮点</td>
+<td>80/128 位，或与 <code>double</code> 相同</td>
+</tr>
+</tbody></table></div>
+<p>浮点数通常遵循 IEEE 754，但标准并未强制。由此产生两个必须记住的严谨结论：</p>
+<ol>
+<li><strong>浮点数不能精确表示大多数十进制小数</strong>。<code>0.1 + 0.2 == 0.3</code> 通常为 <code>false</code>，比较浮点数应使用误差范围（epsilon），而不是 <code>==</code>。</li>
+<li><code>long double</code> 的精度<strong>可能等于</strong> <code>double</code>，写代码时不能假定它一定更大。</li>
+</ol>
+<p>C++ 中浮点字面量（floating-point literal）默认是 <code>double</code>；加 <code>f</code> / <code>F</code> 后缀才是 <code>float</code>（如 <code>3.14f</code>），加 <code>l</code> / <code>L</code> 是 <code>long double</code>。</p>
+<blockquote>
+<p><strong>出处</strong>：<a href="https://zh.cppreference.com/w/cpp/language/floating_literal" target="_blank" rel="noopener noreferrer">Floating-point literal</a>、<a href="https://zh.cppreference.com/w/cpp/language/types" target="_blank" rel="noopener noreferrer">Fundamental types</a></p>
+</blockquote>
+<hr>
+<h2 id="h8">2.4 <code>bool</code> 类型与布尔字面量<a class="heading-anchor" href="#h8" aria-label="锚点">#</a></h2>
+<p><code>bool</code> 只有两个值：<code>true</code> 和 <code>false</code>。它在内存中的大小由实现决定（通常是 1 字节），但<strong>逻辑上只有真假两值</strong>。</p>
+<p>算术值可以隐式转换为 <code>bool</code>：<strong>零 → <code>false</code>，非零 → <code>true</code></strong>。反过来，<code>bool</code> 转换为整数时 <code>true → 1</code>、<code>false → 0</code>。这条规则让 <code>if (n)</code> 这种写法成立，但也埋着陷阱——<code>if (x = 5)</code>（赋值）与 <code>if (x == 5)</code>（比较）在 C++ 里都能编译，前者几乎总是逻辑错误。编译器通常会给出警告，务必打开 <code>-Wall</code>。</p>
+<blockquote>
+<p><strong>C 背景</strong>：C99 才有 <code>_Bool</code>，C++ 从一开始就有原生 <code>bool</code>。你在 C 里习惯的 <code>int flag</code> 在 C++ 里应改用 <code>bool flag</code>（详见附录 29）。</p>
+</blockquote>
+<blockquote>
+<p><strong>出处</strong>：<a href="https://zh.cppreference.com/w/cpp/language/bool_literal" target="_blank" rel="noopener noreferrer">Boolean type</a>、<a href="https://zh.cppreference.com/w/cpp/language/types" target="_blank" rel="noopener noreferrer">Fundamental types</a></p>
+</blockquote>
+<hr>
+<h2 id="h9">2.5 变量：声明、定义与初始化<a class="heading-anchor" href="#h9" aria-label="锚点">#</a></h2>
+<p>**变量（variable）**是&quot;具名的对象（object）&quot;：它占用一段存储，有类型、有名字、有值。</p>
+<pre><code class="language-cpp"><span class="hljs-type">int</span> a;          <span class="hljs-comment">// 定义（也是声明），未显式初始化</span>
+<span class="hljs-type">int</span> b = <span class="hljs-number">10</span>;     <span class="hljs-comment">// 定义 + 拷贝初始化</span>
+<span class="hljs-keyword">extern</span> <span class="hljs-type">int</span> c;   <span class="hljs-comment">// 声明，不定义（不分配存储），表示别处有定义</span>
+</code></pre><p>**声明（declaration）**只是告诉编译器&quot;有这个名字、这个类型&quot;；**定义（definition）**则真正导致存储被分配。变量定义一定是声明，但声明不一定是定义。这个区别在多文件工程里至关重要：<strong>同一个变量可以声明多次，但只能定义一次</strong>（违反将触发 ODR 错误），详见第 21 章。</p>
+<p>变量的命名规则（identifier，标识符）在第 01 章已讲：字母/下划线开头，区分大小写，不要自定义下划线开头的名字。</p>
+<blockquote>
+<p><strong>出处</strong>：<a href="https://zh.cppreference.com/w/cpp/language/declarations" target="_blank" rel="noopener noreferrer">Declarations</a>、<a href="https://zh.cppreference.com/w/cpp/language/definition" target="_blank" rel="noopener noreferrer">Definition and ODR</a></p>
+</blockquote>
+<hr>
+<h2 id="h10">2.6 字面量（literal）<a class="heading-anchor" href="#h10" aria-label="锚点">#</a></h2>
+<p>**字面量（literal）**是源码里直接写出的常量值：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>类别</th>
+<th>示例</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>整数字面量</td>
+<td><code>42</code>、<code>0x2A</code>、<code>052</code>、<code>0b101010</code>、<code>1&#39;000&#39;000</code></td>
+<td>十六进制 / 八进制 / 二进制 / 数字分隔符（C++14）</td>
+</tr>
+<tr>
+<td>浮点字面量</td>
+<td><code>3.14</code>、<code>1e-9</code>、<code>3.14f</code></td>
+<td>默认 <code>double</code></td>
+</tr>
+<tr>
+<td>字符字面量</td>
+<td><code>&#39;A&#39;</code>、<code>&#39;\n&#39;</code>、<code>&#39;\x41&#39;</code></td>
+<td>类型是 <code>char</code></td>
+</tr>
+<tr>
+<td>字符串字面量</td>
+<td><code>&quot;hello&quot;</code></td>
+<td>类型是 <code>const char[6]</code>（含结尾 <code>&#39;\0&#39;</code>）</td>
+</tr>
+<tr>
+<td>布尔字面量</td>
+<td><code>true</code>、<code>false</code></td>
+<td>类型是 <code>bool</code></td>
+</tr>
+</tbody></table></div>
+<p>整数后缀决定类型：<code>u</code>/<code>U</code> → 无符号，<code>l</code>/<code>L</code> → <code>long</code>，<code>ll</code>/<code>LL</code> → <code>long long</code>，如 <code>42ULL</code>。字符串字面量前的编码前缀（如 <code>L&quot;...&quot;</code>、<code>u8&quot;...&quot;</code>）涉及字符编码，详见第 *24 章。</p>
+<blockquote>
+<p><strong>考点</strong>：<code>&#39;A&#39;</code>（单引号）是字符字面量，类型为 <code>char</code>；<code>&quot;A&quot;</code>（双引号）是字符串字面量，是含两个元素（<code>A</code> 和 <code>&#39;\0&#39;</code>）的字符数组——两者绝不能混用。</p>
+</blockquote>
+<blockquote>
+<p><strong>出处</strong>：<a href="https://zh.cppreference.com/w/cpp/language/integer_literal" target="_blank" rel="noopener noreferrer">Integer literal</a>、<a href="https://zh.cppreference.com/w/cpp/language/character_literal" target="_blank" rel="noopener noreferrer">Character literal</a>、<a href="https://zh.cppreference.com/w/cpp/language/string_literal" target="_blank" rel="noopener noreferrer">String literal</a></p>
+</blockquote>
+<hr>
+<h2 id="h11">2.7 <code>const</code> 与常量<a class="heading-anchor" href="#h11" aria-label="锚点">#</a></h2>
+<p><code>const</code> 是**cv 限定符（cv-qualifier）**之一（另一个是 <code>volatile</code>），表示&quot;这个对象的值不能被修改&quot;：</p>
+<pre><code class="language-cpp"><span class="hljs-type">const</span> <span class="hljs-type">int</span> maxSize = <span class="hljs-number">100</span>;
+maxSize = <span class="hljs-number">200</span>;      <span class="hljs-comment">// 错误：不能给 const 对象赋值</span>
+</code></pre><p>三个关键点：</p>
+<ol>
+<li><strong>必须初始化</strong>：<code>const int x;</code>（无初始化器）会编译失败，因为之后再也没有合法途径给它赋值。（唯一的例外是 <code>extern const int x;</code> 这种纯声明。）</li>
+<li><strong><code>const</code> 不等于&quot;编译期常量&quot;</strong>：<code>const int n = f();</code>（<code>f</code> 是运行时函数）完全合法，<code>n</code> 是运行时才知道的只读值，不能用于需要常量表达式的场合，如数组维度 <code>int arr[n];</code>。</li>
+<li><strong>与 C 的 <code>#define</code> 对比</strong>：<code>const int</code> 有类型、有作用域、能被调试器看到，远优于 <code>#define MAX 100</code>。工程中应优先用 <code>const</code> 或 <code>constexpr</code>，而不是宏。</li>
+</ol>
+<blockquote>
+<p><strong>严谨细节（考点）</strong>：在 C++ 中，命名空间作用域的 <code>const</code> 变量默认具有<strong>内部链接（internal linkage）</strong>，即每个源文件各有一份副本；而在 C 中 <code>const</code> 全局变量默认是外部链接。这正是为什么 C++ 里在头文件写 <code>const int N = 10;</code> 通常不会引发重复定义错误。链接的完整讲解见第 08 章。</p>
+</blockquote>
+<blockquote>
+<p><strong>前置引用</strong>：<code>const</code> 与指针组合（<code>const int*</code> / <code>int* const</code>）涉及指针，见第 07 章；<code>const</code> 成员函数与 <code>const</code> 对象涉及类，见第 09 章。</p>
+</blockquote>
+<blockquote>
+<p><strong>出处</strong>：<a href="https://zh.cppreference.com/w/cpp/language/cv" target="_blank" rel="noopener noreferrer">cv (const and volatile) type qualifiers</a></p>
+</blockquote>
+<hr>
+<h2 id="h12">2.8 <code>constexpr</code>：编译期常量<a class="heading-anchor" href="#h12" aria-label="锚点">#</a></h2>
+<p><code>constexpr</code>（constant expression，常量表达式）表示该值<strong>必须在编译期就能求出</strong>：</p>
+<pre><code class="language-cpp"><span class="hljs-keyword">constexpr</span> <span class="hljs-type">int</span> size = <span class="hljs-number">10</span>;
+<span class="hljs-type">int</span> arr[size];                 <span class="hljs-comment">// 合法：size 是编译期常量</span>
+
+<span class="hljs-type">const</span> <span class="hljs-type">int</span> n = <span class="hljs-built_in">get_value</span>();     <span class="hljs-comment">// 运行时才知道</span>
+<span class="hljs-comment">// int arr2[n];                // 错误：n 不是常量表达式</span>
+</code></pre><p><code>constexpr</code> 变量隐含是 <code>const</code> 的，但反过来不成立——<code>const</code> 只保证&quot;只读&quot;，<code>constexpr</code> 保证&quot;编译期可知&quot;。</p>
+<p><code>constexpr</code> 也能修饰函数：<code>constexpr int square(int x) { return x * x; }</code>。当实参是编译期常量时，该函数调用是常量表达式，可在编译期求值；实参是运行时值时，它就当普通函数用。函数的完整讲解在第 05 章，这里只需记住 <code>constexpr</code> 函数的存在与用途。</p>
+<p><code>constexpr</code> 是 C++11 引入的；C++14 起其函数体限制大幅放宽。它是现代 C++ 表达&quot;编译期计算&quot;的标准工具，看到不要陌生。</p>
+<blockquote>
+<p><strong>出处</strong>：<a href="https://zh.cppreference.com/w/cpp/language/constexpr" target="_blank" rel="noopener noreferrer">constexpr specifier</a></p>
+</blockquote>
+<hr>
+<h2 id="h13">2.9 <code>static_assert</code>：编译期断言<a class="heading-anchor" href="#h13" aria-label="锚点">#</a></h2>
+<p><code>static_assert</code>（static assertion，静态断言）在<strong>编译期</strong>检查一个常量表达式，为假则编译失败并给出指定消息：</p>
+<pre><code class="language-cpp"><span class="hljs-keyword">static_assert</span>(<span class="hljs-keyword">sizeof</span>(<span class="hljs-type">int</span>) &gt;= <span class="hljs-number">4</span>, <span class="hljs-string">&quot;int must be at least 4 bytes&quot;</span>);
+</code></pre><p>用途：在编译期锁定平台假设、约束类型或模板参数。语法为 <code>static_assert(常量表达式, &quot;错误消息&quot;)</code>，其中消息在 C++17 起可以省略。</p>
+<p>它和运行时断言 <code>assert</code>（<code>&lt;cassert&gt;</code>，第 19 章附近提及）的区别是：<code>static_assert</code> 的条件必须是编译期常量，检查发生在编译期，不产生任何运行时开销。</p>
+<blockquote>
+<p><strong>前置引用</strong>：<code>static_assert</code> 最常见的用途之一是<strong>约束模板参数</strong>（例如禁止模板实例化于某类型），第 14 章讲模板时会直接用它。这里先掌握语法即可。</p>
+</blockquote>
+<blockquote>
+<p><strong>出处</strong>：<a href="https://zh.cppreference.com/w/cpp/language/static_assert" target="_blank" rel="noopener noreferrer">static_assert declaration</a></p>
+</blockquote>
+<hr>
+<h2 id="h14">2.10 <code>auto</code> 与类型推导<a class="heading-anchor" href="#h14" aria-label="锚点">#</a></h2>
+<p><code>auto</code> 让编译器从初始化器（initializer）推导变量类型：</p>
+<pre><code class="language-cpp"><span class="hljs-keyword">auto</span> x = <span class="hljs-number">42</span>;          <span class="hljs-comment">// int</span>
+<span class="hljs-keyword">auto</span> y = <span class="hljs-number">3.14</span>;        <span class="hljs-comment">// double</span>
+<span class="hljs-keyword">auto</span> z = std::cout;   <span class="hljs-comment">// std::ostream（示例，了解即可）</span>
+</code></pre><p>推导时有两个重要规则：</p>
+<ol>
+<li><strong><code>auto</code> 必须有初始化器</strong>：<code>auto x;</code> 无法推导，编译失败。</li>
+<li><strong>推导会去掉顶层 <code>const</code> 与引用</strong>：<code>const int ci = 1; auto a = ci;</code> 中 <code>a</code> 的类型是 <code>int</code>（不是 <code>const int</code>）。要保留 <code>const</code> 需写 <code>const auto a = ci;</code>。引用相关的细节见第 07 章。</li>
+</ol>
+<p><code>auto</code> 的价值在类型名字冗长或难以手写时尤其明显（迭代器、lambda 类型、模板中的复杂类型）。但它是一把双刃剑：<strong>过度使用会降低代码可读性</strong>，因为读者必须回头看初始化器才知道类型。工程中的经验法则是——类型明显时可用 <code>auto</code>，类型本身是重要信息时显式写出。</p>
+<blockquote>
+<p><strong>出处</strong>：<a href="https://zh.cppreference.com/w/cpp/language/auto" target="_blank" rel="noopener noreferrer">auto specifier</a></p>
+</blockquote>
+<hr>
+<h2 id="h15">2.11 <code>decltype</code><a class="heading-anchor" href="#h15" aria-label="锚点">#</a></h2>
+<p><code>decltype</code> 查询表达式的类型，但不实际求值该表达式：</p>
+<pre><code class="language-cpp"><span class="hljs-type">int</span> i = <span class="hljs-number">0</span>;
+<span class="hljs-keyword">decltype</span>(i) j = <span class="hljs-number">1</span>;       <span class="hljs-comment">// j 的类型是 int</span>
+<span class="hljs-keyword">decltype</span>(i + <span class="hljs-number">0.0</span>) d;     <span class="hljs-comment">// d 的类型是 double（不实际执行 i + 0.0）</span>
+</code></pre><p><code>decltype</code> 的主要场景是泛型代码里&quot;让返回类型跟着表达式走&quot;，它比 <code>auto</code> 更精确——<code>auto</code> 总是从值推导（会丢引用），<code>decltype</code> 能保留表达式的精确类型（包括引用）。C++14 还提供 <code>decltype(auto)</code>，结合了两者的推导规则。</p>
+<p>初学阶段掌握&quot;decltype(表达式) 得到该表达式的类型&quot;即可，泛型中的深入应用见第 14、*15 章。</p>
+<blockquote>
+<p><strong>出处</strong>：<a href="https://zh.cppreference.com/w/cpp/language/decltype" target="_blank" rel="noopener noreferrer">decltype specifier</a></p>
+</blockquote>
+<hr>
+<h2 id="h16">2.12 类型别名：<code>using</code> vs <code>typedef</code><a class="heading-anchor" href="#h16" aria-label="锚点">#</a></h2>
+<p>类型别名（type alias）给类型起一个新名字，不改变类型本身。</p>
+<p><strong>旧写法 <code>typedef</code>（C 风格）：</strong></p>
+<pre><code class="language-cpp"><span class="hljs-keyword">typedef</span> <span class="hljs-type">unsigned</span> <span class="hljs-type">long</span> ulong;
+</code></pre><p><strong>新写法 <code>using</code>（C++11 起，推荐）：</strong></p>
+<pre><code class="language-cpp"><span class="hljs-keyword">using</span> ulong = <span class="hljs-type">unsigned</span> <span class="hljs-type">long</span>;
+</code></pre><p>两者功能等价，但 <code>using</code> 更清晰（&quot;新名字 = 旧类型&quot;的阅读顺序），而且<strong>能定义别名模板（alias template）</strong>，<code>typedef</code> 做不到：</p>
+<pre><code class="language-cpp"><span class="hljs-keyword">template</span>&lt;<span class="hljs-keyword">typename</span> T&gt;
+<span class="hljs-keyword">using</span> Vec = std::vector&lt;T&gt;;   <span class="hljs-comment">// Vec&lt;int&gt; 即 std::vector&lt;int&gt;</span>
+</code></pre><p>模板相关内容见第 14 章，这里只需知道&quot;现代 C++ 优先用 <code>using</code>&quot;这个结论。</p>
+<blockquote>
+<p><strong>出处</strong>：<a href="https://zh.cppreference.com/w/cpp/language/type_alias" target="_blank" rel="noopener noreferrer">Type alias and alias template</a></p>
+</blockquote>
+<hr>
+<h2 id="h17">2.13 初始化方式概览<a class="heading-anchor" href="#h17" aria-label="锚点">#</a></h2>
+<p>CppReference 把初始化（initialization）细分为多种。初学阶段先建立全貌，不必一次吃透所有细节。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>初始化方式</th>
+<th>典型写法</th>
+<th>内置类型的结果</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>默认初始化（default）</td>
+<td><code>int a;</code></td>
+<td><strong>不初始化</strong>，值是未定的（读取是未定义行为）</td>
+</tr>
+<tr>
+<td>值初始化（value）</td>
+<td><code>int a{};</code> / <code>int a = int();</code></td>
+<td>零初始化，得到 <code>0</code></td>
+</tr>
+<tr>
+<td>拷贝初始化（copy）</td>
+<td><code>int a = 5;</code></td>
+<td><code>5</code></td>
+</tr>
+<tr>
+<td>直接初始化（direct）</td>
+<td><code>int a(5);</code></td>
+<td><code>5</code></td>
+</tr>
+<tr>
+<td>列表初始化（list）</td>
+<td><code>int a{5};</code> / <code>int a = {5};</code></td>
+<td><code>5</code>，<strong>禁止窄化转换</strong></td>
+</tr>
+<tr>
+<td>聚合初始化（aggregate）</td>
+<td><code>struct P{int x,y;}; P p{1,2};</code></td>
+<td>按成员顺序逐个初始化</td>
+</tr>
+</tbody></table></div>
+<p>要点与陷阱：</p>
+<ol>
+<li><strong>默认初始化内置类型不赋初值</strong>。<code>int a;</code> 后直接使用 <code>a</code> 是未定义行为（undefined behavior，UB），这是新手最常见的 bug 来源之一。养成&quot;定义即初始化&quot;的习惯：<code>int a = 0;</code> 或 <code>int a{};</code>。</li>
+<li><strong>列表初始化防窄化（narrowing）</strong>：<code>int x{3.14};</code> 会<strong>编译失败</strong>，因为从 <code>double</code> 到 <code>int</code> 是窄化转换；而 <code>int x = 3.14;</code> 只警告。这是列表初始化被推荐的重要原因。</li>
+<li><strong>most vexing parse（最令人苦恼的解析）</strong>：<code>std::vector&lt;int&gt; v();</code> 并不是&quot;定义一个 vector&quot;，而是&quot;声明一个返回 vector 的函数&quot;！要用 <code>std::vector&lt;int&gt; v{};</code> 或 <code>std::vector&lt;int&gt; v;</code>。这是 C++ 语法的经典陷阱，来自&quot;能解析为函数声明就优先解析为函数声明&quot;的规则。</li>
+<li><strong>深入落点</strong>：拷贝初始化与 <code>explicit</code> 的关系见第 13 章；聚合初始化在数组（第 06 章）与类（第 09 章）中正式展开；<code>{}</code> 列表初始化在构造函数语境下的行为见第 10 章。</li>
+</ol>
+<blockquote>
+<p><strong>出处</strong>：<a href="https://zh.cppreference.com/w/cpp/language/initialization" target="_blank" rel="noopener noreferrer">Initialization</a>、<a href="https://zh.cppreference.com/w/cpp/language/list_initialization" target="_blank" rel="noopener noreferrer">List initialization</a>、<a href="https://zh.cppreference.com/w/cpp/language/value_initialization" target="_blank" rel="noopener noreferrer">Value initialization</a>、<a href="https://zh.cppreference.com/w/cpp/language/aggregate_initialization" target="_blank" rel="noopener noreferrer">Aggregate initialization</a></p>
+</blockquote>
+<hr>
+<h2 id="h18">2.14 枚举 <code>enum</code> 基础<a class="heading-anchor" href="#h18" aria-label="锚点">#</a></h2>
+<p>枚举（enumeration）用于定义一组具名常量。先掌握 C 风格枚举（unscoped enum，非限定作用域枚举）：</p>
+<pre><code class="language-cpp"><span class="hljs-keyword">enum</span> <span class="hljs-title class_">Color</span> { Red, Green, Blue };   <span class="hljs-comment">// Red=0, Green=1, Blue=2</span>
+
+Color c = Green;
+<span class="hljs-keyword">if</span> (c == <span class="hljs-number">1</span>) { <span class="hljs-comment">/* ... */</span> }          <span class="hljs-comment">// 枚举值可隐式转为整数</span>
+</code></pre><p>关键点：</p>
+<ul>
+<li>第一个枚举项默认为 <code>0</code>，之后逐项加 <code>1</code>；可显式赋值，后续项在前一项基础上递增：<code>enum E { A = 10, B, C };</code> 中 <code>B=11</code>、<code>C=12</code>。</li>
+<li>枚举值会<strong>注入外围作用域</strong>，因此 <code>Red</code>、<code>Green</code> 可直接访问——这也带来命名污染问题。</li>
+<li>枚举能<strong>隐式转换为整数</strong>，这既是便利也是隐患（不同类型枚举可互相比较、与整数混算）。</li>
+</ul>
+<blockquote>
+<p><strong>前置引用</strong>：C++11 引入的作用域枚举 <code>enum class Color { Red, Green };</code> 解决了&quot;枚举名污染作用域&quot;和&quot;隐式转整数&quot;两个问题，是现代 C++ 的推荐写法，并涉及底层类型（underlying type）等细节。它的完整讲解放在第 08 章（承接&quot;作用域&quot;概念），本章只作此一行预告。<code>union</code>（联合体）同为语言基本构件，但涉及内存布局与对齐，放到第 *28 章讲透。</p>
+</blockquote>
+<blockquote>
+<p><strong>出处</strong>：<a href="https://zh.cppreference.com/w/cpp/language/enum" target="_blank" rel="noopener noreferrer">Enum declaration</a></p>
+</blockquote>
+<hr>
+<h2 id="h19">语法考点 vs 工程实践<a class="heading-anchor" href="#h19" aria-label="锚点">#</a></h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>议题</th>
+<th>语法上</th>
+<th>工程中</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>int a;</code> 默认初始化</td>
+<td>合法，但值未定</td>
+<td>定义即初始化：<code>int a{};</code>，避免 UB</td>
+</tr>
+<tr>
+<td><code>const int</code> vs <code>#define</code></td>
+<td>两者都能定义常量</td>
+<td>用 <code>const</code> / <code>constexpr</code>，宏无类型、无作用域</td>
+</tr>
+<tr>
+<td><code>auto</code> 推导全部变量</td>
+<td>合法</td>
+<td>类型明显时用，类型本身重要时显式写出</td>
+</tr>
+<tr>
+<td><code>typedef</code> vs <code>using</code></td>
+<td>等价</td>
+<td>优先 <code>using</code>，可读性更好且支持别名模板</td>
+</tr>
+<tr>
+<td><code>int x = 3.14;</code></td>
+<td>合法（可能警告）</td>
+<td>用 <code>int x{3.14};</code> 让窄化直接编译失败</td>
+</tr>
+<tr>
+<td>依赖 <code>int</code> 是 32 位</td>
+<td>多数平台成立</td>
+<td>用 <code>&lt;cstdint&gt;</code> 的固定宽度类型</td>
+</tr>
+<tr>
+<td>C 风格 <code>enum</code></td>
+<td>合法</td>
+<td>优先 <code>enum class</code>，避免命名污染与隐式转换</td>
+</tr>
+</tbody></table></div>
+<hr>
+<h2 id="h20">本章小结<a class="heading-anchor" href="#h20" aria-label="锚点">#</a></h2>
+<ul>
+<li>类型决定存储、取值范围和可执行操作；C++ 是静态类型语言，类型错误在编译期暴露。</li>
+<li>整数类型宽度由实现决定（只保证下限）；需要确切宽度用 <code>&lt;cstdint&gt;</code>；C++20 起有符号整数强制补码。</li>
+<li>浮点数是近似表示，不要用 <code>==</code> 比较；<code>sizeof</code> 返回字节数，编译期求值。</li>
+<li>声明可以多次，定义只能一次；<code>extern</code> 声明不分配存储。</li>
+<li><code>const</code> 是&quot;只读&quot;，<code>constexpr</code> 是&quot;编译期可知&quot;；<code>static_assert</code> 在编译期断言。</li>
+<li><code>auto</code> 从初始化器推导类型（去掉顶层 <code>const</code> 与引用）；<code>decltype</code> 查询表达式的精确类型。</li>
+<li>类型别名优先用 <code>using</code>；初始化优先用 <code>{}</code>（防窄化）；警惕 most vexing parse。</li>
+<li>C 风格 <code>enum</code> 有命名污染与隐式转整数问题，<code>enum class</code> 的完整版见第 08 章。</li>
+</ul>
+<hr>
+<h2 id="h21">练习<a class="heading-anchor" href="#h21" aria-label="锚点">#</a></h2>
+<ol>
+<li>在本机编译运行 <code>2.2.3</code> 的 <code>sizeof</code> 示例，记录你的平台上 <code>char</code>、<code>int</code>、<code>long</code>、<code>long long</code> 的字节数，并与&quot;常见宽度&quot;表对照。</li>
+<li>分别写出 <code>int a;</code>（默认初始化）和 <code>int a{};</code>（值初始化），在循环中多次打印它们的值，观察哪个会出现未定义行为（提示：多次运行、换编译器可能有不同表现）。</li>
+<li>编译 <code>int x{3.14};</code> 与 <code>int x = 3.14;</code>，对比编译器是否报错、是否有警告。再试 <code>std::vector&lt;int&gt; v();</code> 与 <code>std::vector&lt;int&gt; v{};</code>，说明前者为什么不是定义变量。</li>
+<li>把 <code>typedef unsigned long ulong;</code> 改写成 <code>using</code> 形式；再写一个别名模板，让 <code>Vec3&lt;int&gt;</code> 等价于 <code>std::vector&lt;int&gt;</code>（提示：需 <code>#include &lt;vector&gt;</code>，模板语法见第 14 章，本题可先照抄示例）。</li>
+<li>定义一个 <code>enum Fruit { Apple, Banana = 5, Cherry };</code>，写出 <code>Apple</code>、<code>Banana</code>、<code>Cherry</code> 的值，并说明为什么 <code>enum</code> 的值会污染外围作用域（完整版 <code>enum class</code> 见第 08 章）。</li>
+</ol>
+<hr>
+<blockquote>
+<p><strong>本节主要出处汇总</strong>：<a href="https://zh.cppreference.com/w/cpp/language/types" target="_blank" rel="noopener noreferrer">Fundamental types</a> · <a href="https://zh.cppreference.com/w/cpp/language/sizeof" target="_blank" rel="noopener noreferrer">sizeof</a> · <a href="https://zh.cppreference.com/w/cpp/language/declarations" target="_blank" rel="noopener noreferrer">Declarations</a> · <a href="https://zh.cppreference.com/w/cpp/language/integer_literal" target="_blank" rel="noopener noreferrer">Integer / Floating / Character / String literal</a> · <a href="https://zh.cppreference.com/w/cpp/language/cv" target="_blank" rel="noopener noreferrer">cv qualifiers</a> · <a href="https://zh.cppreference.com/w/cpp/language/constexpr" target="_blank" rel="noopener noreferrer">constexpr</a> · <a href="https://zh.cppreference.com/w/cpp/language/static_assert" target="_blank" rel="noopener noreferrer">static_assert</a> · <a href="https://zh.cppreference.com/w/cpp/language/auto" target="_blank" rel="noopener noreferrer">auto</a> · <a href="https://zh.cppreference.com/w/cpp/language/decltype" target="_blank" rel="noopener noreferrer">decltype</a> · <a href="https://zh.cppreference.com/w/cpp/language/type_alias" target="_blank" rel="noopener noreferrer">Type alias</a> · <a href="https://zh.cppreference.com/w/cpp/language/list_initialization" target="_blank" rel="noopener noreferrer">Initialization / List initialization</a> · <a href="https://zh.cppreference.com/w/cpp/language/enum" target="_blank" rel="noopener noreferrer">Enum declaration</a></p>
+<p>内容依据 CppReference 整理，为便于学习做了顺序重排、删减与中文解释；如需权威完整表述请点击上述链接查阅原文。</p>
+</blockquote>
+</article><nav class="chapter-nav"><a class="chapter-nav-link prev" href="01.html"><span>← 上一篇</span><strong>01 C++ 入门：从零写出第一个程序</strong></a><a class="chapter-nav-link next" href="03.html"><span>下一篇 →</span><strong>03 运算符与表达式</strong></a></nav></main>
+  <aside class="toc-panel"><div class="toc-title">本页目录</div><nav class="toc-list"><a href="#h2" class="toc-item toc-depth-2">2.1 为什么需要类型</a><a href="#h3" class="toc-item toc-depth-2">2.2 整数类型与 sizeof</a><a href="#h4" class="toc-item toc-depth-3">2.2.1 整数类型的种类</a><a href="#h5" class="toc-item toc-depth-3">2.2.2 宽度不是固定的</a><a href="#h6" class="toc-item toc-depth-3">2.2.3 sizeof 运算符</a><a href="#h7" class="toc-item toc-depth-2">2.3 浮点类型</a><a href="#h8" class="toc-item toc-depth-2">2.4 bool 类型与布尔字面量</a><a href="#h9" class="toc-item toc-depth-2">2.5 变量：声明、定义与初始化</a><a href="#h10" class="toc-item toc-depth-2">2.6 字面量（literal）</a><a href="#h11" class="toc-item toc-depth-2">2.7 const 与常量</a><a href="#h12" class="toc-item toc-depth-2">2.8 constexpr：编译期常量</a><a href="#h13" class="toc-item toc-depth-2">2.9 static assert：编译期断言</a><a href="#h14" class="toc-item toc-depth-2">2.10 auto 与类型推导</a><a href="#h15" class="toc-item toc-depth-2">2.11 decltype</a><a href="#h16" class="toc-item toc-depth-2">2.12 类型别名：using vs typedef</a><a href="#h17" class="toc-item toc-depth-2">2.13 初始化方式概览</a><a href="#h18" class="toc-item toc-depth-2">2.14 枚举 enum 基础</a><a href="#h19" class="toc-item toc-depth-2">语法考点 vs 工程实践</a><a href="#h20" class="toc-item toc-depth-2">本章小结</a><a href="#h21" class="toc-item toc-depth-2">练习</a></nav></aside>
+</div>
+<script src="assets/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="C++ 学习手册在线阅读版：按顺序整理的语言基础、面向对象、泛型编程与标准库、语言机制及进阶主题。">
+<title>00 目录与学习路线 · C++ 学习手册</title>
+<link rel="stylesheet" href="assets/style.css">
+<script>try{var t=localStorage.getItem('cpp-theme');document.documentElement.dataset.theme=t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(e){document.documentElement.dataset.theme='light'}</script>
+<script>try{if(localStorage.getItem('cpp-sidebar-hidden')==='1')document.documentElement.classList.add('sidebar-hidden')}catch(e){}</script>
+<script async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@latest/lib/analytics.global.js"></script>
+</head>
+<body>
+<div class="progress" id="progress"></div>
+<header class="topbar">
+  <div class="topbar-inner">
+    <button class="icon-btn menu-btn" id="menuBtn" aria-label="打开目录">☰</button>
+    <a class="brand" href="index.html"><span class="brand-mark">C++</span><span>学习手册</span></a>
+    <div class="search-wrap">
+      <span class="search-icon">⌕</span>
+      <input id="searchInput" type="search" placeholder="搜索所有章节内容… 按 / 聚焦" autocomplete="off" spellcheck="false">
+      <kbd>/</kbd>
+      <div class="search-results" id="searchResults" hidden></div>
+    </div>
+    <button class="icon-btn sidebar-toggle" id="sidebarToggle" title="隐藏章节目录" aria-label="隐藏章节目录">隐藏目录</button>
+    <button class="icon-btn theme-btn" id="themeBtn" title="切换明暗主题" aria-label="切换明暗主题">◐</button>
+  </div>
+</header>
+<div class="mobile-overlay" id="mobileOverlay"></div>
+<div class="shell">
+  <aside class="sidebar" id="sidebar"><div class="sidebar-head"><a class="sidebar-home" href="index.html">📚 总览与学习路线</a><button class="sidebar-collapse" id="sidebarCollapse" title="隐藏章节目录" aria-label="隐藏章节目录">«</button></div><nav class="nav-list"><div class="nav-group"><div class="nav-group-title">导览</div><a class="nav-link" href="00.html" data-file="00.html"><span class="nav-num">00</span><span class="nav-title">00 目录与学习路线</span></a></div><div class="nav-group"><div class="nav-group-title">第一部分 · 入门基础</div><a class="nav-link" href="01.html" data-file="01.html"><span class="nav-num">01</span><span class="nav-title">01 C++ 入门：从零写出第一个程序</span></a><a class="nav-link" href="02.html" data-file="02.html"><span class="nav-num">02</span><span class="nav-title">02 基本类型、变量与常量</span></a><a class="nav-link" href="03.html" data-file="03.html"><span class="nav-num">03</span><span class="nav-title">03 运算符与表达式</span></a><a class="nav-link" href="04.html" data-file="04.html"><span class="nav-num">04</span><span class="nav-title">04 语句与控制流</span></a><a class="nav-link" href="05.html" data-file="05.html"><span class="nav-num">05</span><span class="nav-title">05 函数</span></a><a class="nav-link" href="06.html" data-file="06.html"><span class="nav-num">06</span><span class="nav-title">06 数组与 C 风格字符串</span></a><a class="nav-link" href="07.html" data-file="07.html"><span class="nav-num">07</span><span class="nav-title">07 指针与引用</span></a><a class="nav-link" href="08.html" data-file="08.html"><span class="nav-num">08</span><span class="nav-title">08 作用域、存储期与对象生命周期（含静态局部变量与内部链接、作用域枚举 enum class）</span></a></div><div class="nav-group"><div class="nav-group-title">第二部分 · 面向对象</div><a class="nav-link" href="09.html" data-file="09.html"><span class="nav-num">09</span><span class="nav-title">09 类与对象基础（含访问控制、friend 友元、静态成员 static）</span></a><a class="nav-link" href="10.html" data-file="10.html"><span class="nav-num">10</span><span class="nav-title">10 构造函数与析构函数</span></a><a class="nav-link" href="11.html" data-file="11.html"><span class="nav-num">11</span><span class="nav-title">11 拷贝控制、移动语义与 Rule of 3/5/0（含右值引用、std::move / std::forward 完美转发）</span></a><a class="nav-link" href="12.html" data-file="12.html"><span class="nav-num">12</span><span class="nav-title">12 继承与多态（含虚继承解决菱形继承、final / override）</span></a><a class="nav-link" href="13.html" data-file="13.html"><span class="nav-num">13</span><span class="nav-title">13 运算符重载与类型转换（含 explicit 防止隐式转换、转换运算符；friend 作为运算符重载配套写法回指第 09 章）</span></a></div><div class="nav-group"><div class="nav-group-title">第三部分 · 泛型编程与标准库</div><a class="nav-link" href="14.html" data-file="14.html"><span class="nav-num">14</span><span class="nav-title">14 模板基础：函数模板与类模板（static assert 编译期断言从第 02 章直接引用，用于约束模板参数）</span></a><a class="nav-link" href="15.html" data-file="15.html"><span class="nav-num">15</span><span class="nav-title">15 模板进阶：特化、SFINAE、变参模板与 Concepts</span><span class="nav-badge">了</span></a><a class="nav-link" href="16.html" data-file="16.html"><span class="nav-num">16</span><span class="nav-title">16 STL 容器</span></a><a class="nav-link" href="17.html" data-file="17.html"><span class="nav-num">17</span><span class="nav-title">17 迭代器与算法（正式引入 lambda 表达式）</span></a><a class="nav-link" href="18.html" data-file="18.html"><span class="nav-num">18</span><span class="nav-title">18 智能指针与 RAII</span></a></div><div class="nav-group"><div class="nav-group-title">第四部分 · 语言机制</div><a class="nav-link" href="19.html" data-file="19.html"><span class="nav-num">19</span><span class="nav-title">19 异常处理（exception handling）</span></a><a class="nav-link" href="20.html" data-file="20.html"><span class="nav-num">20</span><span class="nav-title">20 文件流与格式化输出（进阶 IO）</span></a><a class="nav-link" href="21.html" data-file="21.html"><span class="nav-num">21</span><span class="nav-title">21 命名空间、预处理与头文件</span></a></div><div class="nav-group"><div class="nav-group-title">第五部分 · 拓展与进阶</div><a class="nav-link" href="22.html" data-file="22.html"><span class="nav-num">22</span><span class="nav-title">22 时间与随机：chrono、random</span><span class="nav-badge">了</span></a><a class="nav-link" href="23.html" data-file="23.html"><span class="nav-num">23</span><span class="nav-title">23 现代工具类型：optional、variant、any、filesystem</span><span class="nav-badge">了</span></a><a class="nav-link" href="24.html" data-file="24.html"><span class="nav-num">24</span><span class="nav-title">24 字符编码、本地化与正则表达式</span><span class="nav-badge">了</span></a><a class="nav-link" href="25.html" data-file="25.html"><span class="nav-num">25</span><span class="nav-title">25 并发与多线程</span><span class="nav-badge">了</span></a><a class="nav-link" href="26.html" data-file="26.html"><span class="nav-num">26</span><span class="nav-title">26 C++14/17/20/23 新特性速览</span><span class="nav-badge">了</span></a><a class="nav-link" href="27.html" data-file="27.html"><span class="nav-num">27</span><span class="nav-title">27 惯用法与设计模式：CRTP、PIMPL</span><span class="nav-badge">了</span></a><a class="nav-link" href="28.html" data-file="28.html"><span class="nav-num">28</span><span class="nav-title">28 语言语义与底层主题：as-if、零开销、UB、对齐、union</span><span class="nav-badge">了</span></a></div><div class="nav-group"><div class="nav-group-title">附录</div><a class="nav-link" href="29.html" data-file="29.html"><span class="nav-num">29</span><span class="nav-title">29 附录：C 与 C++ 差异对照</span><span class="nav-badge">了</span></a></div></nav><div class="sidebar-foot">C++ 学习手册 · 离线可用</div></aside>
+  <main class="content"><article class="article"><div class="article-meta"><a href="index.html">全部章节</a><span>/</span><span>00</span><span class="meta-badge core">核心章节</span></div><h1 id="h1">00 目录与学习路线<a class="heading-anchor" href="#h1" aria-label="锚点">#</a></h1>
+<blockquote>
+<p>本系列依据 <a href="https://zh.cppreference.com/w/cpp" target="_blank" rel="noopener noreferrer">CppReference</a> 的内容体系整理，但<strong>不按网页顺序</strong>编排，而是按正常人从零开始学习 C++ 的认知顺序组织：先能写出程序，再理解语言机制，最后接触工程化与进阶主题。</p>
+<p>中文撰写，关键名词首次出现时在括号内标注英文（如：模板（template））。每节末尾标注对应的 CppReference 出处链接。</p>
+<p><strong>目标读者：有 C 语言基础、正在转向 C++ 的学习者本人。</strong> 因此 01 章按&quot;CppReference 式速览&quot;的密度编写（编译流程、<code>main</code> 特殊规则、命名空间等一并给出），不做零基础铺垫；若给完全零基础的人使用，可先跳过 01 章的部分小节。</p>
+</blockquote>
+<hr>
+<h2 id="h2">使用约定<a class="heading-anchor" href="#h2" aria-label="锚点">#</a></h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>约定</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>标题前的 <code>*</code></td>
+<td>表示<strong>了解即可</strong>：该章内容偏拓展、偏底层或偏工程进阶，初学阶段可先跳过，需要时再回看。正文文件的一级标题同样带 <code>*</code>，例如 <code># *25 并发与多线程</code>；文件名本身不带 <code>*</code>（Windows 文件名不允许该字符），仍为 <code>25-并发与多线程.md</code>。</td>
+</tr>
+<tr>
+<td>无 <code>*</code></td>
+<td>表示<strong>核心章节</strong>：建议按顺序精读，并完成其中练习。</td>
+</tr>
+<tr>
+<td><strong>核心 / 了解 的判定原则</strong></td>
+<td><strong>核心 = 写出正确、可维护的日常代码必需</strong>；<strong>了解 = 读库源码、写库或特定场景才需要</strong>。带 <code>*</code> 不代表不重要，只是不必现在深究——例如模板进阶在写库时非常关键，并发在多线程项目中不可避免。</td>
+</tr>
+<tr>
+<td>文件命名</td>
+<td>两位数字前缀 + 短横线 + 章节名，如 <code>01-C++入门与第一个程序.md</code>。本文件为 <code>00-目录与学习路线.md</code>。</td>
+</tr>
+<tr>
+<td>每章结构</td>
+<td>学习目标 → 正文分节（每节附出处）→ 语法考点 vs 工程实践 → 本章小结 → 练习 → 出处汇总。</td>
+</tr>
+<tr>
+<td>代码</td>
+<td>所有示例均可编译运行；建议用 <code>g++ -std=c++17 -Wall -Wextra -pedantic</code> 编译。</td>
+</tr>
+<tr>
+<td>前置引用</td>
+<td>若前置章节提前使用了后面才系统展开的知识点，会在正文明确注明&quot;本章只做基本使用，完整讲解见第 X 章&quot;。<strong>原则：预告只写一行指引，不展开语法</strong>——避免&quot;预告过密&quot;把前置章节变成语法圣诞树。</td>
+</tr>
+</tbody></table></div>
+<blockquote>
+<p><strong>现代 C++ 的&quot;默认写法&quot;已前置到核心章节</strong>：<code>auto</code> 与 <code>decltype</code>、范围 <code>for</code>、类型别名 <code>using</code>、<code>explicit</code>、<code>static_assert</code>、lambda 等。它们不是&quot;进阶特性&quot;，而是写现代 C++ 时的日常写法；若留到 <code>*26</code> 才讲，前面章节的代码示例会&quot;能编译但看不懂&quot;。结构化绑定是个例外：它虽依赖 <code>auto</code>，但主要价值在解包容器元素，正式讲解放在第 16 章，第 02 章不展开。</p>
+</blockquote>
+<hr>
+<h2 id="h3">完整目录<a class="heading-anchor" href="#h3" aria-label="锚点">#</a></h2>
+<h3 id="h4">第一部分　入门基础（01–08）<a class="heading-anchor" href="#h4" aria-label="锚点">#</a></h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>编号</th>
+<th>章节</th>
+<th>定位</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>01</td>
+<td><a href="01.html">C++ 入门与第一个程序</a></td>
+<td>核心 · 已完成</td>
+</tr>
+<tr>
+<td>02</td>
+<td>基本类型、变量与常量（含 <code>const</code> / <code>constexpr</code> / <code>static_assert</code>、<code>auto</code> / <code>decltype</code>、类型别名 <code>using</code> vs <code>typedef</code>、初始化方式概览、枚举 <code>enum</code> 基础）</td>
+<td>核心</td>
+</tr>
+<tr>
+<td>03</td>
+<td>运算符与表达式</td>
+<td>核心</td>
+</tr>
+<tr>
+<td>04</td>
+<td>语句与控制流（含范围 <code>for</code> 的初步形式）</td>
+<td>核心</td>
+</tr>
+<tr>
+<td>05</td>
+<td>函数</td>
+<td>核心</td>
+</tr>
+<tr>
+<td>06</td>
+<td>数组与 C 风格字符串（聚焦 <code>T[]</code> 与 <code>char[]</code> 的内存布局、指针衰减；含范围 <code>for</code> 正式讲解、文件流 <code>fstream</code> 快速上手。<code>std::string</code> 不在此章）</td>
+<td>核心</td>
+</tr>
+<tr>
+<td>07</td>
+<td>指针与引用（含 <code>nullptr</code> vs <code>NULL</code> vs <code>0</code> 辨析）</td>
+<td>核心</td>
+</tr>
+<tr>
+<td>08</td>
+<td>作用域、存储期与对象生命周期（含静态局部变量与内部链接、作用域枚举 <code>enum class</code>）</td>
+<td>核心</td>
+</tr>
+</tbody></table></div>
+<p><strong>这一部分解决什么</strong>：能写出并读懂简单的顺序/分支/循环程序，理解数组与 C 风格字符串在内存中的基本表示方式（这是理解指针的前置）；能读写文本文件，让练习不再局限于控制台。学完 07 之后，才算真正跨过 C++ 的第一道门槛。</p>
+<blockquote>
+<p><strong>关于枚举的两章分工</strong>：C 风格 <code>enum</code> 放在第 02 章（对有 C 基础的读者是复习），只讲定义与基本用法；<code>enum class</code>（作用域枚举，C++11）的完整版——作用域隔离、隐式转换、底层类型——放到第 08 章，正好承接&quot;作用域&quot;概念，也解决了它依赖作用域的顺序问题。第 02 章只给一句话预告，不展开。</p>
+</blockquote>
+<blockquote>
+<p><strong>关于初始化方式的落点</strong>：CppReference 把初始化分为默认 / 值 / 拷贝 / 直接 / 聚合 / 列表（<code>{}</code>）六种。第 02 章给出全貌与最常用的默认、值、直接、列表初始化，并点名&quot;列表初始化的窄化转换陷阱&quot;与&quot;most vexing parse&quot;；拷贝初始化与聚合初始化依赖构造函数、数组与类，分别在第 10、11 章及第 06、09 章深入。</p>
+</blockquote>
+<blockquote>
+<p><strong>关于 <code>static_assert</code> 的落点</strong>：与 <code>constexpr</code> 同属编译期机制，放在第 02 章一起讲（<code>static_assert</code> 的用法一句话即可讲清，无需单列大节）；第 14 章讲模板时直接引用它来约束模板参数，形成&quot;02 引入 → 14 应用&quot;的依赖链。</p>
+</blockquote>
+<blockquote>
+<p><strong>关于 <code>static</code> 的两章分工</strong>：第 08 章只讲静态局部变量（static local variable）与内部链接（internal linkage），它们属于存储期与链接话题；静态成员（static data member / static member function）是类的能力，留给第 09 章与类一起讲。</p>
+</blockquote>
+<blockquote>
+<p><strong>关于结构化绑定的落点</strong>：<code>auto [a, b] = ...</code>（C++17）不在第 02 章展开。它虽依赖 <code>auto</code>，但主要价值在解包 <code>pair</code> / <code>map</code> / 结构体，正式讲解放在第 16 章容器部分，一次讲透语法与场景。</p>
+</blockquote>
+<blockquote>
+<p><strong>关于联合体的落点</strong>：<code>union</code> 完全移到第 <code>*28</code> 章，与内存布局、对齐一起讲透；第 02 章不再&quot;带一笔&quot;，保持入门章精简。</p>
+</blockquote>
+<blockquote>
+<p><strong>关于字符串的两章分工</strong>：<code>char[]</code> / C 风格字符串属于&quot;C 遗留 + 内存布局&quot;话题，留在第 06 章，为第 07 章指针做铺垫；<code>std::string</code> 本质是标准库容器，完全放到第 16 章与 <code>vector</code> 一起讲，统一按&quot;容器&quot;定位。两章互相注明分工，避免读者误以为两者是同一层次的东西。</p>
+</blockquote>
+<blockquote>
+<p><strong>关于文件 IO 的提前落点</strong>：<code>fstream</code> 的基本用法在第 06 章给出&quot;快速上手&quot;小节（读写文本文件，够做练习和小工具）；完整体系（流状态、二进制模式、随机访问、<code>rdbuf</code> 等）放在第 20 章系统展开，章名聚焦为&quot;文件流与格式化输出&quot;，避免与 01 章的控制台 IO 混淆。</p>
+</blockquote>
+<h3 id="h5">第二部分　面向对象（09–13）<a class="heading-anchor" href="#h5" aria-label="锚点">#</a></h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>编号</th>
+<th>章节</th>
+<th>定位</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>09</td>
+<td>类与对象基础（含访问控制、<code>friend</code> 友元、静态成员 <code>static</code>）</td>
+<td>核心</td>
+</tr>
+<tr>
+<td>10</td>
+<td>构造函数与析构函数</td>
+<td>核心</td>
+</tr>
+<tr>
+<td>11</td>
+<td>拷贝控制、移动语义与 Rule of 3/5/0（含<strong>右值引用</strong>、<code>std::move</code> / <strong><code>std::forward</code> 完美转发</strong>）</td>
+<td>核心</td>
+</tr>
+<tr>
+<td>12</td>
+<td>继承与多态（含<strong>虚继承</strong>解决菱形继承、<strong><code>final</code> / <code>override</code></strong>）</td>
+<td>核心</td>
+</tr>
+<tr>
+<td>13</td>
+<td>运算符重载与类型转换（含 <strong><code>explicit</code></strong> 防止隐式转换、转换运算符；<code>friend</code> 作为运算符重载配套写法回指第 09 章）</td>
+<td>核心</td>
+</tr>
+</tbody></table></div>
+<p><strong>这一部分解决什么</strong>：理解封装、构造与销毁、值语义、虚函数与动态绑定。这是 C++ 的主战场，也是学习重点。友元放在 09 章的访问控制部分正式引入，因为它是运算符重载（第 13 章）几乎必用的配套机制；静态成员也归 09 章（它是类级别的状态与行为）；<code>explicit</code> 放在 13 章，因为它解决的是&quot;转换构造函数/转换运算符的隐式转换&quot;这一核心问题。</p>
+<blockquote>
+<p><strong>关于第 13 章的位置</strong>：运算符重载是&quot;类能力&quot;的自然延伸，理论上可紧跟第 09 / 10 章；这里保留在 12 章之后，先建立 OOP 全貌（继承、多态）再补运算符与转换，是常见且成立的组织方式。若偏好&quot;类基础 → 运算符 → 继承&quot;的顺序可自行调整，不影响前置依赖。</p>
+</blockquote>
+<h3 id="h6">第三部分　泛型编程与标准库（14–18）<a class="heading-anchor" href="#h6" aria-label="锚点">#</a></h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>编号</th>
+<th>章节</th>
+<th>定位</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>14</td>
+<td>模板基础：函数模板与类模板（<code>static_assert</code> 编译期断言从第 02 章直接引用，用于约束模板参数）</td>
+<td>核心</td>
+</tr>
+<tr>
+<td><strong>*15</strong></td>
+<td><strong>模板进阶：特化、SFINAE、变参模板与 Concepts</strong></td>
+<td><strong>了解即可</strong></td>
+</tr>
+<tr>
+<td>16</td>
+<td>STL 容器（<code>std::string</code>、<code>vector</code> 等统一按&quot;标准库容器&quot;讲解；<strong>结构化绑定 <code>auto [a, b]</code> 在此正式引入</strong>，用于解包 <code>pair</code> / <code>map</code>）</td>
+<td>核心</td>
+</tr>
+<tr>
+<td>17</td>
+<td>迭代器与算法（正式引入 lambda 表达式，作为算法谓词的默认写法）</td>
+<td>核心</td>
+</tr>
+<tr>
+<td>18</td>
+<td>智能指针与 RAII</td>
+<td>核心</td>
+</tr>
+</tbody></table></div>
+<p><strong>这一部分解决什么</strong>：从&quot;自己写每个类型&quot;过渡到&quot;用标准库与泛型写代码&quot;，并建立现代 C++ 的资源管理习惯（RAII 应当尽早建立，不要等到学异常时才接触）。<code>std::string</code> 在本章作为容器正式引入（第 06 章只讲 C 风格字符串）；范围 <code>for</code> 与 lambda 已分别提前到第 04 / 06、17 章，结构化绑定在本章一次讲透——它们都是遍历容器和写算法回调的日常写法。</p>
+<h3 id="h7">第四部分　语言机制（19–21）<a class="heading-anchor" href="#h7" aria-label="锚点">#</a></h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>编号</th>
+<th>章节</th>
+<th>定位</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>19</td>
+<td>异常处理</td>
+<td>核心</td>
+</tr>
+<tr>
+<td>20</td>
+<td><strong>文件流与格式化输出（进阶 IO）</strong>（<code>fstream</code> 完整体系；快速上手已在第 06 章）</td>
+<td>核心</td>
+</tr>
+<tr>
+<td>21</td>
+<td>命名空间、预处理与头文件（<code>#include</code> 的 <code>&lt;&gt;</code> / <code>&quot;&quot;</code> 区别、嵌套/匿名命名空间在此系统展开）</td>
+<td>核心</td>
+</tr>
+</tbody></table></div>
+<p><strong>这一部分解决什么</strong>：处理错误、与外部世界交换数据、把代码拆成多个文件并组织好。其中 21 是多文件工程的基础，长期被初学者忽视。01 章用到的 <code>std::cout</code>、<code>std::cin</code> 与命名空间只做基本使用，完整讲解落在 20、21 章。</p>
+<h3 id="h8">第五部分　拓展与进阶（*22–*28）<a class="heading-anchor" href="#h8" aria-label="锚点">#</a></h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>编号</th>
+<th>章节</th>
+<th>定位</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>*22</strong></td>
+<td><strong>时间与随机：chrono、random</strong></td>
+<td><strong>了解即可</strong></td>
+</tr>
+<tr>
+<td><strong>*23</strong></td>
+<td><strong>现代工具类型：optional、variant、any、filesystem</strong></td>
+<td><strong>了解即可</strong></td>
+</tr>
+<tr>
+<td><strong>*24</strong></td>
+<td><strong>字符编码、本地化与正则表达式</strong></td>
+<td><strong>了解即可</strong></td>
+</tr>
+<tr>
+<td><strong>*25</strong></td>
+<td><strong>并发与多线程</strong></td>
+<td><strong>了解即可</strong></td>
+</tr>
+<tr>
+<td><strong>*26</strong></td>
+<td><strong>C++14/17/20/23 新特性速览</strong>（含<strong>协程</strong>、<strong>属性 <code>[[nodiscard]]</code> / <code>[[deprecated]]</code> / <code>[[fallthrough]]</code></strong>、<strong>用户定义字面量 UDL <code>operator&quot;&quot;</code></strong>；<code>auto</code>、范围 <code>for</code>、<code>using</code> 别名、<code>explicit</code>、<code>static_assert</code>、lambda 已前置到核心章节，结构化绑定在第 16 章，不再列入）</td>
+<td><strong>了解即可</strong></td>
+</tr>
+<tr>
+<td><strong>*27</strong></td>
+<td><strong>惯用法与设计模式：CRTP、PIMPL</strong></td>
+<td><strong>了解即可</strong></td>
+</tr>
+<tr>
+<td><strong>*28</strong></td>
+<td><strong>语言语义与底层主题：as-if 规则、零开销原则、未定义行为、对齐（<code>alignas</code> / <code>alignof</code>）、<code>union</code> 与内存布局</strong></td>
+<td><strong>了解即可</strong></td>
+</tr>
+</tbody></table></div>
+<p><strong>这一部分解决什么</strong>：按需查阅的工具箱。建议先整体浏览标题建立印象，等实际项目用到某一主题时再回来精读对应章节。原先合并在两章里的杂项已按主题性质拆开：时间/随机、现代工具类型、文本处理、并发各自独立；设计模式（CRTP/PIMPL）与语言语义（as-if/零开销/UB/对齐/<code>union</code>）也不再混为一章。</p>
+<h3 id="h9">附录<a class="heading-anchor" href="#h9" aria-label="锚点">#</a></h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>编号</th>
+<th>章节</th>
+<th>定位</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>29</td>
+<td>C 与 C++ 差异对照（从 C 转过来的学习者专用）</td>
+<td>核心工具 · 按需查阅</td>
+</tr>
+</tbody></table></div>
+<p><strong>附录解决什么</strong>：把&quot;哪些 C 写法在 C++ 里变了、哪些错了、哪些只是风格不同&quot;集中对照，例如 <code>void*</code> 隐式转换、<code>malloc/free</code> vs <code>new/delete</code>、结构体是否需要 <code>struct</code> 前缀、<code>bool</code> 类型、函数原型要求、枚举类型强度、<code>const</code> 语义差异等。它是一份按主题组织的检索表，不要求通读，建议在第 02、07、09 章学习时同步查阅相关条目。</p>
+<hr>
+<h2 id="h10">修订清单（五轮查漏汇总）<a class="heading-anchor" href="#h10" aria-label="锚点">#</a></h2>
+<blockquote>
+<p>本目录经过五轮对照 CppReference <code>/w/cpp/language</code> 的查漏。前四轮做了加法（补全遗漏），第五轮做减法（修剪前置过度、章节超载、预告过密）。主线顺序始终未重构。</p>
+</blockquote>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>轮次</th>
+<th>发现</th>
+<th>落实位置</th>
+<th>状态</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>第一轮</td>
+<td>认知顺序而非网页顺序；<code>*</code> 认知分层；考点 vs 工程对照</td>
+<td>全目录结构、使用约定、每章固定结构</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>第二轮</td>
+<td><code>auto</code> / <code>decltype</code>、范围 <code>for</code>、lambda 从 <code>*26</code> 提前；<code>fstream</code> 提前；<code>nullptr</code> 点名；<code>constexpr</code> 点名；C vs C++ 附录</td>
+<td>02 / 04 / 06 / 17 / 07 / 附录 29</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>第二轮</td>
+<td><code>std::string</code> 从 06 章完全移到 16 章；明确目标读者</td>
+<td>06 / 16、文件头</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>第三轮</td>
+<td><code>enum</code> / <code>enum class</code>、<code>union</code>、<code>alignas</code> / <code>alignof</code>、<code>static</code> 多义、<code>friend</code>、虚继承 + <code>final</code> / <code>override</code>、右值引用 + <code>std::forward</code></td>
+<td>02 / 08 / 09 / 11 / 12 / <code>*28</code></td>
+<td>✅</td>
+</tr>
+<tr>
+<td>第三轮</td>
+<td>&quot;核心/了解&quot;判定原则；第 20 章改名；拆 <code>*22</code>、<code>*26</code></td>
+<td>使用约定、20、<code>*22</code>–<code>*28</code></td>
+<td>✅</td>
+</tr>
+<tr>
+<td>第四轮</td>
+<td>结构化绑定、初始化六种分类、<code>explicit</code>、<code>using</code> 别名、<code>static_assert</code> 入模板、属性/协程/UDL、<code>enum class</code> 顺序</td>
+<td>02 / 08 / 13 / 14 / <code>*26</code></td>
+<td>✅ 已按第五轮调整落点</td>
+</tr>
+<tr>
+<td>第五轮（减法）</td>
+<td><strong>02 章减负</strong>：结构化绑定移出 02 → 16 章正式讲；<code>enum class</code> 完整版移出 02 → 08 章；<code>union</code> 移出 02 → <code>*28</code></td>
+<td>02 / 08 / 16 / <code>*28</code></td>
+<td>✅</td>
+</tr>
+<tr>
+<td>第五轮（减法）</td>
+<td><code>static_assert</code> 从 08 挪到 02（跟 <code>constexpr</code>），14 章直接引用</td>
+<td>02 / 14</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>第五轮（减法）</td>
+<td>08 章静态成员移到 09 章，08 只讲静态局部 + 内部链接；统一 08 章标题（正文与进度表一致）</td>
+<td>08 / 09</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>第五轮（减法）</td>
+<td>06 章文件流保留（用户第二轮明确要求的提前落点，分工已清晰）</td>
+<td>06 / 20</td>
+<td>✅ 不改动</td>
+</tr>
+</tbody></table></div>
+<hr>
+<h2 id="h11">推荐学习路线<a class="heading-anchor" href="#h11" aria-label="锚点">#</a></h2>
+<ol>
+<li><strong>主线（必学）</strong>：01 → 02 → 03 → 04 → 05 → 06 → 07 → 08 → 09 → 10 → 11 → 12 → 13 → 14</li>
+<li><strong>并行补充</strong>：学完 05 函数后，可提前插入 21 的&quot;多文件与头文件&quot;小节，否则写稍大一点的程序会被编译/链接问题卡住；在 02、07、09 章同步查阅附录 29 的相关条目。</li>
+<li><strong>工程化</strong>：16 → 17 → 18 → 19 → 20 → 21，学完后应当能独立组织一个多文件小项目。</li>
+<li><strong>按需选修</strong>：带 <code>*</code> 的章节，按兴趣或项目需要挑选。</li>
+</ol>
+<blockquote>
+<p>如果目标是应对考试：01–14 覆盖绝大多数语法考点，<code>*</code> 章节基本不会出现在卷面上（除个别学校考模板特化）。<code>enum</code> / <code>enum class</code>、<code>nullptr</code>、<code>static</code> 多义、初始化分类、<code>explicit</code>、<code>friend</code>、虚继承、<code>final</code> / <code>override</code> 均已点名并落在核心章节。</p>
+<p>如果目标是做项目：18（RAII）、19（异常）、21（工程组织）的价值最高，不建议因为标记了&quot;了解&quot;就永远跳过（这三章本身未标 <code>*</code>）。</p>
+<p>如果正在从 C 转向 C++：把附录 29 当作随身速查表，遇到&quot;这样写在 C 里没问题、C++ 为什么报错&quot;时先查它。</p>
+</blockquote>
+<hr>
+<h2 id="h12">与 CppReference 的对应关系<a class="heading-anchor" href="#h12" aria-label="锚点">#</a></h2>
+<p>本系列各章主要取材于以下 CppReference 板块，可按链接直接查阅原文：</p>
+<ul>
+<li>语言基础：<code>/w/cpp/language</code>（含 basic concepts、expressions、declarations、statements、classes、templates、exceptions）</li>
+<li>各轮补入的语言构件：<ul>
+<li>第 02 章：<code>/w/cpp/language/types</code>、<code>/w/cpp/language/cv</code>、<code>/w/cpp/language/constexpr</code>、<code>/w/cpp/language/static_assert</code>、<code>/w/cpp/language/auto</code>、<code>/w/cpp/language/decltype</code>、<code>/w/cpp/language/type_alias</code>、<code>/w/cpp/language/initialization</code>、<code>/w/cpp/language/list_initialization</code>、<code>/w/cpp/language/enum</code></li>
+<li>第 08 章：<code>/w/cpp/language/scope</code>、<code>/w/cpp/language/storage_duration</code>、<code>/w/cpp/language/enum</code>（作用域枚举部分）</li>
+<li>第 09 章：<code>/w/cpp/language/friend</code>、<code>/w/cpp/language/static</code></li>
+<li>第 11 章：<code>/w/cpp/language/move_constructor</code>、<code>/w/cpp/language/template_parameters#Perfect_forwarding</code></li>
+<li>第 12 章：<code>/w/cpp/language/derived_class</code>、<code>/w/cpp/language/virtual</code>、<code>/w/cpp/language/override</code>、<code>/w/cpp/language/final</code></li>
+<li>第 13 章：<code>/w/cpp/language/explicit</code>、<code>/w/cpp/language/cast_operator</code></li>
+<li>第 14 章：<code>/w/cpp/language/static_assert</code></li>
+<li>第 16 章：<code>/w/cpp/language/structured_binding</code></li>
+<li>第 *26 章：<code>/w/cpp/language/coroutines</code>、<code>/w/cpp/language/attributes</code>、<code>/w/cpp/language/user_literal</code></li>
+<li>第 *28 章：<code>/w/cpp/language/alignas</code>、<code>/w/cpp/language/alignof</code>、<code>/w/cpp/language/as_if</code>、<code>/w/cpp/language/ub</code>、<code>/w/cpp/language/union</code></li>
+</ul>
+</li>
+<li>标准库：<code>/w/cpp/container</code>、<code>/w/cpp/iterator</code>、<code>/w/cpp/algorithm</code>、<code>/w/cpp/string</code>、<code>/w/cpp/io</code>、<code>/w/cpp/regex</code>、<code>/w/cpp/chrono</code>、<code>/w/cpp/thread</code>、<code>/w/cpp/utility</code>、<code>/w/cpp/filesystem</code>、<code>/w/cpp/numeric/random</code>、<code>/w/cpp/memory</code></li>
+<li>预处理：<code>/w/cpp/preprocessor</code></li>
+<li>惯用法：<code>/w/cpp/language/raii</code>、<code>/w/cpp/language/rule_of_three</code>、<code>/w/cpp/language/crtp</code>、<code>/w/cpp/language/pimpl</code></li>
+</ul>
+<p>每章末尾都有该章涉及的精确链接；如需权威完整表述请以 CppReference 原文为准。本系列只是重新编排与翻译解释，不替代原文。</p>
+<hr>
+<h2 id="h13">编写进度<a class="heading-anchor" href="#h13" aria-label="锚点">#</a></h2>
+<ul>
+<li><input checked="" disabled="" type="checkbox"> 00 目录与学习路线</li>
+<li><input checked="" disabled="" type="checkbox"> 01 C++ 入门与第一个程序</li>
+<li><input checked="" disabled="" type="checkbox"> 02 基本类型、变量与常量（含 <code>const</code> / <code>constexpr</code> / <code>static_assert</code>、<code>auto</code> / <code>decltype</code>、<code>using</code> 别名、初始化分类、<code>enum</code> 基础）</li>
+<li><input checked="" disabled="" type="checkbox"> 03 运算符与表达式</li>
+<li><input checked="" disabled="" type="checkbox"> 04 语句与控制流（含范围 <code>for</code> 初步）</li>
+<li><input checked="" disabled="" type="checkbox"> 05 函数</li>
+<li><input checked="" disabled="" type="checkbox"> 06 数组与 C 风格字符串（含范围 <code>for</code>、<code>fstream</code> 快速上手；不含 <code>std::string</code>）</li>
+<li><input checked="" disabled="" type="checkbox"> 07 指针与引用（含 <code>nullptr</code> vs <code>NULL</code> vs <code>0</code>）</li>
+<li><input checked="" disabled="" type="checkbox"> 08 作用域、存储期与对象生命周期（含静态局部变量与内部链接、作用域枚举 <code>enum class</code>）</li>
+<li><input checked="" disabled="" type="checkbox"> 09 类与对象基础（含访问控制、<code>friend</code> 友元、静态成员 <code>static</code>）</li>
+<li><input checked="" disabled="" type="checkbox"> 10 构造函数与析构函数</li>
+<li><input checked="" disabled="" type="checkbox"> 11 拷贝控制与移动语义（含右值引用、<code>std::forward</code>）</li>
+<li><input checked="" disabled="" type="checkbox"> 12 继承与多态（含虚继承、<code>final</code> / <code>override</code>）</li>
+<li><input checked="" disabled="" type="checkbox"> 13 运算符重载与类型转换（含 <code>explicit</code>）</li>
+<li><input checked="" disabled="" type="checkbox"> 14 模板基础（引用第 02 章的 <code>static_assert</code>）</li>
+<li><input checked="" disabled="" type="checkbox"> *15 模板进阶：特化、SFINAE、变参模板与 Concepts</li>
+<li><input checked="" disabled="" type="checkbox"> 16 STL 容器（含 <code>std::string</code>、结构化绑定正式引入）</li>
+<li><input checked="" disabled="" type="checkbox"> 17 迭代器与算法（含 lambda 表达式）</li>
+<li><input checked="" disabled="" type="checkbox"> 18 智能指针与 RAII</li>
+<li><input checked="" disabled="" type="checkbox"> 19 异常处理</li>
+<li><input checked="" disabled="" type="checkbox"> 20 文件流与格式化输出（进阶 IO，<code>fstream</code> 完整体系）</li>
+<li><input checked="" disabled="" type="checkbox"> 21 命名空间、预处理与头文件</li>
+<li><input checked="" disabled="" type="checkbox"> *22 时间与随机：chrono、random</li>
+<li><input checked="" disabled="" type="checkbox"> *23 现代工具类型：optional、variant、any、filesystem</li>
+<li><input checked="" disabled="" type="checkbox"> *24 字符编码、本地化与正则表达式</li>
+<li><input checked="" disabled="" type="checkbox"> *25 并发与多线程</li>
+<li><input checked="" disabled="" type="checkbox"> *26 C++14/17/20/23 新特性速览（含协程、属性、UDL）</li>
+<li><input checked="" disabled="" type="checkbox"> *27 惯用法与设计模式：CRTP、PIMPL</li>
+<li><input checked="" disabled="" type="checkbox"> *28 语言语义与底层主题：as-if、零开销、UB、对齐、<code>union</code></li>
+<li><input checked="" disabled="" type="checkbox"> 29 附录：C 与 C++ 差异对照</li>
+</ul>
+</article><nav class="chapter-nav"><span></span><a class="chapter-nav-link next" href="01.html"><span>下一篇 →</span><strong>01 C++ 入门：从零写出第一个程序</strong></a></nav></main>
+  <aside class="toc-panel"><div class="toc-title">本页目录</div><nav class="toc-list"><a href="#h2" class="toc-item toc-depth-2">使用约定</a><a href="#h3" class="toc-item toc-depth-2">完整目录</a><a href="#h4" class="toc-item toc-depth-3">第一部分 入门基础（01–08）</a><a href="#h5" class="toc-item toc-depth-3">第二部分 面向对象（09–13）</a><a href="#h6" class="toc-item toc-depth-3">第三部分 泛型编程与标准库（14–18）</a><a href="#h7" class="toc-item toc-depth-3">第四部分 语言机制（19–21）</a><a href="#h8" class="toc-item toc-depth-3">第五部分 拓展与进阶（\ 22–\ 28）</a><a href="#h9" class="toc-item toc-depth-3">附录</a><a href="#h10" class="toc-item toc-depth-2">修订清单（五轮查漏汇总）</a><a href="#h11" class="toc-item toc-depth-2">推荐学习路线</a><a href="#h12" class="toc-item toc-depth-2">与 CppReference 的对应关系</a><a href="#h13" class="toc-item toc-depth-2">编写进度</a></nav></aside>
+</div>
+<script src="assets/app.js"></script>
+</body>
+</html>

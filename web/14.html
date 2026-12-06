@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="C++ 学习手册在线阅读版：按顺序整理的语言基础、面向对象、泛型编程与标准库、语言机制及进阶主题。">
+<title>14 模板基础：函数模板与类模板（static assert 编译期断言从第 02 章直接引用，用于约束模板参数） · C++ 学习手册</title>
+<link rel="stylesheet" href="assets/style.css">
+<script>try{var t=localStorage.getItem('cpp-theme');document.documentElement.dataset.theme=t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(e){document.documentElement.dataset.theme='light'}</script>
+<script>try{if(localStorage.getItem('cpp-sidebar-hidden')==='1')document.documentElement.classList.add('sidebar-hidden')}catch(e){}</script>
+<script async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@latest/lib/analytics.global.js"></script>
+</head>
+<body>
+<div class="progress" id="progress"></div>
+<header class="topbar">
+  <div class="topbar-inner">
+    <button class="icon-btn menu-btn" id="menuBtn" aria-label="打开目录">☰</button>
+    <a class="brand" href="index.html"><span class="brand-mark">C++</span><span>学习手册</span></a>
+    <div class="search-wrap">
+      <span class="search-icon">⌕</span>
+      <input id="searchInput" type="search" placeholder="搜索所有章节内容… 按 / 聚焦" autocomplete="off" spellcheck="false">
+      <kbd>/</kbd>
+      <div class="search-results" id="searchResults" hidden></div>
+    </div>
+    <button class="icon-btn sidebar-toggle" id="sidebarToggle" title="隐藏章节目录" aria-label="隐藏章节目录">隐藏目录</button>
+    <button class="icon-btn theme-btn" id="themeBtn" title="切换明暗主题" aria-label="切换明暗主题">◐</button>
+  </div>
+</header>
+<div class="mobile-overlay" id="mobileOverlay"></div>
+<div class="shell">
+  <aside class="sidebar" id="sidebar"><div class="sidebar-head"><a class="sidebar-home" href="index.html">📚 总览与学习路线</a><button class="sidebar-collapse" id="sidebarCollapse" title="隐藏章节目录" aria-label="隐藏章节目录">«</button></div><nav class="nav-list"><div class="nav-group"><div class="nav-group-title">导览</div><a class="nav-link" href="00.html" data-file="00.html"><span class="nav-num">00</span><span class="nav-title">00 目录与学习路线</span></a></div><div class="nav-group"><div class="nav-group-title">第一部分 · 入门基础</div><a class="nav-link" href="01.html" data-file="01.html"><span class="nav-num">01</span><span class="nav-title">01 C++ 入门：从零写出第一个程序</span></a><a class="nav-link" href="02.html" data-file="02.html"><span class="nav-num">02</span><span class="nav-title">02 基本类型、变量与常量</span></a><a class="nav-link" href="03.html" data-file="03.html"><span class="nav-num">03</span><span class="nav-title">03 运算符与表达式</span></a><a class="nav-link" href="04.html" data-file="04.html"><span class="nav-num">04</span><span class="nav-title">04 语句与控制流</span></a><a class="nav-link" href="05.html" data-file="05.html"><span class="nav-num">05</span><span class="nav-title">05 函数</span></a><a class="nav-link" href="06.html" data-file="06.html"><span class="nav-num">06</span><span class="nav-title">06 数组与 C 风格字符串</span></a><a class="nav-link" href="07.html" data-file="07.html"><span class="nav-num">07</span><span class="nav-title">07 指针与引用</span></a><a class="nav-link" href="08.html" data-file="08.html"><span class="nav-num">08</span><span class="nav-title">08 作用域、存储期与对象生命周期（含静态局部变量与内部链接、作用域枚举 enum class）</span></a></div><div class="nav-group"><div class="nav-group-title">第二部分 · 面向对象</div><a class="nav-link" href="09.html" data-file="09.html"><span class="nav-num">09</span><span class="nav-title">09 类与对象基础（含访问控制、friend 友元、静态成员 static）</span></a><a class="nav-link" href="10.html" data-file="10.html"><span class="nav-num">10</span><span class="nav-title">10 构造函数与析构函数</span></a><a class="nav-link" href="11.html" data-file="11.html"><span class="nav-num">11</span><span class="nav-title">11 拷贝控制、移动语义与 Rule of 3/5/0（含右值引用、std::move / std::forward 完美转发）</span></a><a class="nav-link" href="12.html" data-file="12.html"><span class="nav-num">12</span><span class="nav-title">12 继承与多态（含虚继承解决菱形继承、final / override）</span></a><a class="nav-link" href="13.html" data-file="13.html"><span class="nav-num">13</span><span class="nav-title">13 运算符重载与类型转换（含 explicit 防止隐式转换、转换运算符；friend 作为运算符重载配套写法回指第 09 章）</span></a></div><div class="nav-group"><div class="nav-group-title">第三部分 · 泛型编程与标准库</div><a class="nav-link" href="14.html" data-file="14.html"><span class="nav-num">14</span><span class="nav-title">14 模板基础：函数模板与类模板（static assert 编译期断言从第 02 章直接引用，用于约束模板参数）</span></a><a class="nav-link" href="15.html" data-file="15.html"><span class="nav-num">15</span><span class="nav-title">15 模板进阶：特化、SFINAE、变参模板与 Concepts</span><span class="nav-badge">了</span></a><a class="nav-link" href="16.html" data-file="16.html"><span class="nav-num">16</span><span class="nav-title">16 STL 容器</span></a><a class="nav-link" href="17.html" data-file="17.html"><span class="nav-num">17</span><span class="nav-title">17 迭代器与算法（正式引入 lambda 表达式）</span></a><a class="nav-link" href="18.html" data-file="18.html"><span class="nav-num">18</span><span class="nav-title">18 智能指针与 RAII</span></a></div><div class="nav-group"><div class="nav-group-title">第四部分 · 语言机制</div><a class="nav-link" href="19.html" data-file="19.html"><span class="nav-num">19</span><span class="nav-title">19 异常处理（exception handling）</span></a><a class="nav-link" href="20.html" data-file="20.html"><span class="nav-num">20</span><span class="nav-title">20 文件流与格式化输出（进阶 IO）</span></a><a class="nav-link" href="21.html" data-file="21.html"><span class="nav-num">21</span><span class="nav-title">21 命名空间、预处理与头文件</span></a></div><div class="nav-group"><div class="nav-group-title">第五部分 · 拓展与进阶</div><a class="nav-link" href="22.html" data-file="22.html"><span class="nav-num">22</span><span class="nav-title">22 时间与随机：chrono、random</span><span class="nav-badge">了</span></a><a class="nav-link" href="23.html" data-file="23.html"><span class="nav-num">23</span><span class="nav-title">23 现代工具类型：optional、variant、any、filesystem</span><span class="nav-badge">了</span></a><a class="nav-link" href="24.html" data-file="24.html"><span class="nav-num">24</span><span class="nav-title">24 字符编码、本地化与正则表达式</span><span class="nav-badge">了</span></a><a class="nav-link" href="25.html" data-file="25.html"><span class="nav-num">25</span><span class="nav-title">25 并发与多线程</span><span class="nav-badge">了</span></a><a class="nav-link" href="26.html" data-file="26.html"><span class="nav-num">26</span><span class="nav-title">26 C++14/17/20/23 新特性速览</span><span class="nav-badge">了</span></a><a class="nav-link" href="27.html" data-file="27.html"><span class="nav-num">27</span><span class="nav-title">27 惯用法与设计模式：CRTP、PIMPL</span><span class="nav-badge">了</span></a><a class="nav-link" href="28.html" data-file="28.html"><span class="nav-num">28</span><span class="nav-title">28 语言语义与底层主题：as-if、零开销、UB、对齐、union</span><span class="nav-badge">了</span></a></div><div class="nav-group"><div class="nav-group-title">附录</div><a class="nav-link" href="29.html" data-file="29.html"><span class="nav-num">29</span><span class="nav-title">29 附录：C 与 C++ 差异对照</span><span class="nav-badge">了</span></a></div></nav><div class="sidebar-foot">C++ 学习手册 · 离线可用</div></aside>
+  <main class="content"><article class="article"><div class="article-meta"><a href="index.html">全部章节</a><span>/</span><span>14</span><span class="meta-badge core">核心章节</span></div><h1 id="h1">14 模板基础：函数模板与类模板（<code>static_assert</code> 编译期断言从第 02 章直接引用，用于约束模板参数）<a class="heading-anchor" href="#h1" aria-label="锚点">#</a></h1>
+<blockquote>
+<p><strong>学习目标</strong></p>
+<ul>
+<li>理解泛型编程（generic programming）与模板（template）的基本思想；</li>
+<li>掌握函数模板（function template）的定义、实例化与类型推导；</li>
+<li>掌握类模板（class template）与模板参数；</li>
+<li>应用第 02 章的 <code>static_assert</code> 在编译期约束模板参数；</li>
+<li>理解模板&quot;编译期展开&quot;的本质与常见错误（定义须放头文件、错误信息冗长等）。</li>
+</ul>
+</blockquote>
+<blockquote>
+<p><strong>约定</strong>：本文用中文讲解，关键术语首次出现时用括号标注英文。所有代码均可直接编译运行；&quot;考点&quot;表示考试常考但工程中未必推荐。</p>
+</blockquote>
+<blockquote>
+<p><strong>前置引用</strong>：本章直接引用第 02 章的 <code>static_assert</code>（编译期断言）——那里讲了语法，这里用它约束模板参数，形成&quot;02 引入 → 14 应用&quot;的依赖链。<code>decltype</code>、<code>auto</code>（第 02 章）、完美转发 <code>std::forward</code>（第 11 章）在模板中频繁出现，本章会用到但不展开。模板进阶（特化、SFINAE、变参模板、Concepts）在第 *15 章，本章只打基础。</p>
+</blockquote>
+<hr>
+<h2 id="h2">14.1 泛型编程与模板<a class="heading-anchor" href="#h2" aria-label="锚点">#</a></h2>
+<p>写 <code>max</code> 函数时，如果为 <code>int</code>、<code>double</code>、<code>std::string</code> 各写一份，代码几乎一样——只有类型不同。**模板（template）**让编译器&quot;按类型生成代码&quot;，你只写一份蓝图：</p>
+<pre><code class="language-cpp"><span class="hljs-function"><span class="hljs-keyword">template</span>&lt;<span class="hljs-keyword">typename</span> T&gt;
+T <span class="hljs-title">max</span><span class="hljs-params">(T a, T b)</span> </span>{
+    <span class="hljs-keyword">return</span> a &lt; b ? b : a;
+}
+
+std::cout &lt;&lt; <span class="hljs-built_in">max</span>(<span class="hljs-number">3</span>, <span class="hljs-number">5</span>);        <span class="hljs-comment">// T 推导为 int</span>
+std::cout &lt;&lt; <span class="hljs-built_in">max</span>(<span class="hljs-number">3.1</span>, <span class="hljs-number">2.7</span>);    <span class="hljs-comment">// T 推导为 double</span>
+</code></pre><ul>
+<li><code>template&lt;typename T&gt;</code> 声明这是一个模板，<code>T</code> 是<strong>模板参数（template parameter）</strong>；</li>
+<li>编译器在调用时根据实参<strong>推导（deduce）</strong> <code>T</code>，并生成对应版本的函数——这叫<strong>实例化（instantiation）</strong>；</li>
+<li><code>typename</code> 也可用 <code>class</code>（<code>template&lt;class T&gt;</code>），两者在此等价。</li>
+</ul>
+<p>模板是 C++ 泛型编程与标准库（STL）的基石：<code>std::vector</code>、<code>std::sort</code> 全是模板。</p>
+<blockquote>
+<p><strong>出处</strong>：<a href="https://zh.cppreference.com/w/cpp/language/function_template" target="_blank" rel="noopener noreferrer">Function template</a>、<a href="https://zh.cppreference.com/w/cpp/language/templates" target="_blank" rel="noopener noreferrer">Templates</a></p>
+</blockquote>
+<hr>
+<h2 id="h3">14.2 函数模板的细节<a class="heading-anchor" href="#h3" aria-label="锚点">#</a></h2>
+<h3 id="h4">模板参数推导<a class="heading-anchor" href="#h4" aria-label="锚点">#</a></h3>
+<pre><code class="language-cpp"><span class="hljs-function"><span class="hljs-keyword">template</span>&lt;<span class="hljs-keyword">typename</span> T&gt;
+<span class="hljs-type">void</span> <span class="hljs-title">f</span><span class="hljs-params">(T x)</span> </span>{ }
+
+<span class="hljs-built_in">f</span>(<span class="hljs-number">42</span>);        <span class="hljs-comment">// T = int</span>
+<span class="hljs-built_in">f</span>(<span class="hljs-number">3.14</span>);      <span class="hljs-comment">// T = double</span>
+<span class="hljs-built_in">f</span>(<span class="hljs-string">&quot;hi&quot;</span>);      <span class="hljs-comment">// T = const char*（数组衰退为指针，第 06 章）</span>
+</code></pre><p>推导基于实参类型，但可能发生衰退（数组→指针、函数→函数指针）与忽略顶层 <code>const</code>（第 02 章 <code>auto</code> 的规则类似）。</p>
+<h3 id="h5">非类型模板参数<a class="heading-anchor" href="#h5" aria-label="锚点">#</a></h3>
+<p>模板参数也可以是<strong>值</strong>（编译期常量）：</p>
+<pre><code class="language-cpp"><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;cstddef&gt;</span>   <span class="hljs-comment">// std::size_t 定义于此（常也被间接包含，此处显式写出）</span></span>
+
+<span class="hljs-function"><span class="hljs-keyword">template</span>&lt;<span class="hljs-keyword">typename</span> T, std::<span class="hljs-type">size_t</span> N&gt;
+T <span class="hljs-title">get</span><span class="hljs-params">(<span class="hljs-type">const</span> T (&amp;arr)[N], std::<span class="hljs-type">size_t</span> i)</span> </span>{   <span class="hljs-comment">// N 由数组大小推导</span>
+    <span class="hljs-keyword">return</span> arr[i];
+}
+<span class="hljs-type">int</span> a[<span class="hljs-number">5</span>]{<span class="hljs-number">1</span>,<span class="hljs-number">2</span>,<span class="hljs-number">3</span>,<span class="hljs-number">4</span>,<span class="hljs-number">5</span>};
+<span class="hljs-built_in">get</span>(a, <span class="hljs-number">2</span>);        <span class="hljs-comment">// T=int, N=5</span>
+</code></pre><h3 id="h6">显式指定模板参数<a class="heading-anchor" href="#h6" aria-label="锚点">#</a></h3>
+<p>当推导不出或想要指定类型时：<code>max&lt;double&gt;(3, 5)</code>。</p>
+<h3 id="h7">多模板参数<a class="heading-anchor" href="#h7" aria-label="锚点">#</a></h3>
+<pre><code class="language-cpp"><span class="hljs-function"><span class="hljs-keyword">template</span>&lt;<span class="hljs-keyword">typename</span> T1, <span class="hljs-keyword">typename</span> T2&gt;
+<span class="hljs-keyword">auto</span> <span class="hljs-title">add</span><span class="hljs-params">(T1 a, T2 b)</span> </span>{ <span class="hljs-keyword">return</span> a + b; }    <span class="hljs-comment">// C++14 返回类型推导</span>
+</code></pre><blockquote>
+<p><strong>出处</strong>：<a href="https://zh.cppreference.com/w/cpp/language/template_argument_deduction" target="_blank" rel="noopener noreferrer">Function template — Template argument deduction</a>、<a href="https://zh.cppreference.com/w/cpp/language/template_parameters" target="_blank" rel="noopener noreferrer">Template parameters</a></p>
+</blockquote>
+<hr>
+<h2 id="h8">14.3 类模板<a class="heading-anchor" href="#h8" aria-label="锚点">#</a></h2>
+<p>类模板（class template）让整个类参数化，最典型的就是 <code>std::vector&lt;T&gt;</code>：</p>
+<pre><code class="language-cpp"><span class="hljs-keyword">template</span>&lt;<span class="hljs-keyword">typename</span> T&gt;
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">Stack</span> {
+<span class="hljs-keyword">public</span>:
+    <span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">push</span><span class="hljs-params">(<span class="hljs-type">const</span> T&amp; v)</span> </span>{ data_.<span class="hljs-built_in">push_back</span>(v); }
+    <span class="hljs-function">T <span class="hljs-title">pop</span><span class="hljs-params">()</span> </span>{ T v = data_.<span class="hljs-built_in">back</span>(); data_.<span class="hljs-built_in">pop_back</span>(); <span class="hljs-keyword">return</span> v; }
+    <span class="hljs-function"><span class="hljs-type">bool</span> <span class="hljs-title">empty</span><span class="hljs-params">()</span> <span class="hljs-type">const</span> </span>{ <span class="hljs-keyword">return</span> data_.<span class="hljs-built_in">empty</span>(); }
+<span class="hljs-keyword">private</span>:
+    std::vector&lt;T&gt; data_;
+};
+
+Stack&lt;<span class="hljs-type">int</span>&gt; si;              <span class="hljs-comment">// 实例化为 int 版本</span>
+Stack&lt;std::string&gt; ss;      <span class="hljs-comment">// 实例化为 string 版本</span>
+</code></pre><p>与函数模板不同，类模板的参数<strong>不能从构造函数推导</strong>（C++17 之前）——必须显式写 <code>Stack&lt;int&gt;</code>。C++17 起有 CTAD（Class Template Argument Deduction），可从构造函数推导，但显式写出更清晰。</p>
+<p>类模板的成员函数在类外定义时要写模板头：</p>
+<pre><code class="language-cpp"><span class="hljs-keyword">template</span>&lt;<span class="hljs-keyword">typename</span> T&gt;
+<span class="hljs-type">void</span> Stack&lt;T&gt;::<span class="hljs-built_in">push</span>(<span class="hljs-type">const</span> T&amp; v) { ... }
+</code></pre><blockquote>
+<p><strong>出处</strong>：<a href="https://zh.cppreference.com/w/cpp/language/class_template" target="_blank" rel="noopener noreferrer">Class template</a></p>
+</blockquote>
+<hr>
+<h2 id="h9">14.4 用 <code>static_assert</code> 约束模板参数（引用第 02 章）<a class="heading-anchor" href="#h9" aria-label="锚点">#</a></h2>
+<p>第 02 章讲了 <code>static_assert(常量表达式, &quot;消息&quot;)</code> 的语法，模板里它最常见的用途是<strong>在编译期检查模板参数是否满足要求</strong>：</p>
+<pre><code class="language-cpp"><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;type_traits&gt;</span></span>
+
+<span class="hljs-function"><span class="hljs-keyword">template</span>&lt;<span class="hljs-keyword">typename</span> T&gt;
+T <span class="hljs-title">absValue</span><span class="hljs-params">(T x)</span> </span>{
+    <span class="hljs-keyword">static_assert</span>(std::is_arithmetic_v&lt;T&gt;, <span class="hljs-string">&quot;T must be an arithmetic type&quot;</span>);
+    <span class="hljs-keyword">return</span> x &lt; <span class="hljs-number">0</span> ? -x : x;
+}
+
+<span class="hljs-built_in">absValue</span>(<span class="hljs-number">-5</span>);          <span class="hljs-comment">// OK</span>
+<span class="hljs-comment">// absValue(std::string(&quot;x&quot;));  // 编译失败，并给出清晰的错误消息</span>
+</code></pre><p>这里 <code>std::is_arithmetic_v&lt;T&gt;</code>（<code>&lt;type_traits&gt;</code>）是编译期 trait，判断 <code>T</code> 是否为算术类型。若不满足，<code>static_assert</code> 让编译立即失败并显示自定义消息，而不是让实例化继续、产生一堆难以理解的错误。</p>
+<p><strong>这就是&quot;02 引入 → 14 应用&quot;的依赖链</strong>：<code>static_assert</code> 语法在第 02 章一句话讲清，这里展示它真正的用武之地——约束模板参数。C++20 的 Concepts（第 *15 章）是这种约束的更强大、更结构化的形式。</p>
+<blockquote>
+<p><strong>出处</strong>：<a href="https://zh.cppreference.com/w/cpp/language/static_assert" target="_blank" rel="noopener noreferrer">static_assert</a>、<a href="https://zh.cppreference.com/w/cpp/types/is_arithmetic" target="_blank" rel="noopener noreferrer">std::is_arithmetic</a></p>
+</blockquote>
+<hr>
+<h2 id="h10">14.5 模板的编译期本质与常见错误<a class="heading-anchor" href="#h10" aria-label="锚点">#</a></h2>
+<p><strong>本质</strong>：模板不是&quot;运行时根据类型判断&quot;，而是<strong>编译期为每组类型参数生成一份代码</strong>。因此：</p>
+<ol>
+<li><strong>定义必须放在头文件</strong>：编译器实例化时需要看到完整定义，不能只在头文件放声明、定义藏在 <code>.cpp</code>（会链接失败）。这是模板与普通函数最大的工程差异。</li>
+<li><strong>错误信息冗长</strong>：模板错误常产生几十行&quot;实例化栈&quot;，要学会读<strong>第一条</strong>与<strong>最后的关键错误</strong>。</li>
+<li><strong>代码膨胀</strong>：每个不同类型实例生成一份代码，过度实例化会增大二进制体积。</li>
+<li><strong>编译期计算</strong>：模板参数必须是编译期可知的——这正是 <code>constexpr</code>、<code>static_assert</code> 与模板配合的原因。</li>
+</ol>
+<blockquote>
+<p><strong>出处</strong>：<a href="https://zh.cppreference.com/w/cpp/language/templates" target="_blank" rel="noopener noreferrer">Templates — Compilation model</a></p>
+</blockquote>
+<hr>
+<h2 id="h11">14.6 模板与前面知识点的呼应<a class="heading-anchor" href="#h11" aria-label="锚点">#</a></h2>
+<ul>
+<li><code>auto</code> / <code>decltype</code>（第 02 章）：模板中常用 <code>auto</code> 返回类型、<code>decltype</code> 精确推导；</li>
+<li>完美转发（第 11 章）：<code>template&lt;typename T&gt; void f(T&amp;&amp; x)</code> + <code>std::forward&lt;T&gt;(x)</code> 是模板里转发参数的惯用模式；</li>
+<li>标准库容器与算法（第 16、17 章）：全是模板，学完本章才能看懂它们的声明。</li>
+</ul>
+<p>本章打基础；模板特化、SFINAE、变参模板、Concepts 等进阶内容在第 *15 章（了解即可），不在本章展开。</p>
+<blockquote>
+<p><strong>出处</strong>：<a href="https://zh.cppreference.com/w/cpp/language/function_template" target="_blank" rel="noopener noreferrer">Function template</a></p>
+</blockquote>
+<hr>
+<h2 id="h12">语法考点 vs 工程实践<a class="heading-anchor" href="#h12" aria-label="锚点">#</a></h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>议题</th>
+<th>语法上</th>
+<th>工程中</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>template&lt;class T&gt;</code> vs <code>typename</code></td>
+<td>等价</td>
+<td>统一用 <code>typename</code> 更清晰</td>
+</tr>
+<tr>
+<td>模板定义放 <code>.cpp</code></td>
+<td>能写但链接失败</td>
+<td>模板定义必须放头文件</td>
+</tr>
+<tr>
+<td>不约束模板参数</td>
+<td>能编译</td>
+<td>用 <code>static_assert</code> 给出清晰错误（C++20 用 Concepts）</td>
+</tr>
+<tr>
+<td>返回类型 <code>auto</code></td>
+<td>C++14 起</td>
+<td>模板中常用，简化复杂返回类型</td>
+</tr>
+<tr>
+<td>过度实例化</td>
+<td>合法</td>
+<td>注意代码膨胀与编译时间</td>
+</tr>
+</tbody></table></div>
+<hr>
+<h2 id="h13">本章小结<a class="heading-anchor" href="#h13" aria-label="锚点">#</a></h2>
+<ul>
+<li>模板是泛型编程的基础：一份蓝图，编译期按类型生成代码（实例化）。</li>
+<li>函数模板可推导类型参数、支持非类型参数与显式指定；类模板通常须显式写参数。</li>
+<li><code>static_assert</code>（第 02 章）在模板中用于编译期约束参数，配合 <code>&lt;type_traits&gt;</code> 给出清晰错误。</li>
+<li>模板定义必须放头文件；错误信息冗长要抓第一条；注意代码膨胀。</li>
+<li>模板与 <code>auto</code>/<code>decltype</code>、完美转发、标准库容器算法紧密配合；进阶特性见第 *15 章。</li>
+</ul>
+<hr>
+<h2 id="h14">练习<a class="heading-anchor" href="#h14" aria-label="锚点">#</a></h2>
+<ol>
+<li>写一个函数模板 <code>T square(T x)</code>，分别用 <code>int</code>、<code>double</code> 调用，验证类型推导。</li>
+<li>写一个类模板 <code>Pair&lt;T1, T2&gt;</code> 存两个值，提供 <code>first()</code> / <code>second()</code> 访问函数。</li>
+<li>用 <code>static_assert</code> 约束一个模板函数只接受整数类型（提示：<code>std::is_integral_v&lt;T&gt;</code>），分别用 <code>int</code> 和 <code>double</code> 调用，观察编译结果。</li>
+<li>写一个带非类型模板参数的函数模板 <code>template&lt;typename T, int N&gt; T times(T x) { return x * N; }</code>，调用 <code>times&lt;int, 3&gt;(5)</code>。</li>
+<li>解释为什么模板定义必须放在头文件中（提示：编译期实例化需要看到完整定义）。</li>
+</ol>
+<hr>
+<blockquote>
+<p><strong>本节主要出处汇总</strong>：<a href="https://zh.cppreference.com/w/cpp/language/templates" target="_blank" rel="noopener noreferrer">Templates</a> · <a href="https://zh.cppreference.com/w/cpp/language/function_template" target="_blank" rel="noopener noreferrer">Function template</a> · <a href="https://zh.cppreference.com/w/cpp/language/class_template" target="_blank" rel="noopener noreferrer">Class template</a> · <a href="https://zh.cppreference.com/w/cpp/language/template_argument_deduction" target="_blank" rel="noopener noreferrer">Template argument deduction</a> · <a href="https://zh.cppreference.com/w/cpp/language/static_assert" target="_blank" rel="noopener noreferrer">static_assert</a> · <a href="https://zh.cppreference.com/w/cpp/types/is_arithmetic" target="_blank" rel="noopener noreferrer">Type traits</a></p>
+<p>内容依据 CppReference 整理，为便于学习做了顺序重排、删减与中文解释；如需权威完整表述请点击上述链接查阅原文。</p>
+</blockquote>
+</article><nav class="chapter-nav"><a class="chapter-nav-link prev" href="13.html"><span>← 上一篇</span><strong>13 运算符重载与类型转换（含 explicit 防止隐式转换、转换运算符；friend 作为运算符重载配套写法回指第 09 章）</strong></a><a class="chapter-nav-link next" href="15.html"><span>下一篇 →</span><strong>15 模板进阶：特化、SFINAE、变参模板与 Concepts</strong></a></nav></main>
+  <aside class="toc-panel"><div class="toc-title">本页目录</div><nav class="toc-list"><a href="#h2" class="toc-item toc-depth-2">14.1 泛型编程与模板</a><a href="#h3" class="toc-item toc-depth-2">14.2 函数模板的细节</a><a href="#h4" class="toc-item toc-depth-3">模板参数推导</a><a href="#h5" class="toc-item toc-depth-3">非类型模板参数</a><a href="#h6" class="toc-item toc-depth-3">显式指定模板参数</a><a href="#h7" class="toc-item toc-depth-3">多模板参数</a><a href="#h8" class="toc-item toc-depth-2">14.3 类模板</a><a href="#h9" class="toc-item toc-depth-2">14.4 用 static assert 约束模板参数（引用第 02 章）</a><a href="#h10" class="toc-item toc-depth-2">14.5 模板的编译期本质与常见错误</a><a href="#h11" class="toc-item toc-depth-2">14.6 模板与前面知识点的呼应</a><a href="#h12" class="toc-item toc-depth-2">语法考点 vs 工程实践</a><a href="#h13" class="toc-item toc-depth-2">本章小结</a><a href="#h14" class="toc-item toc-depth-2">练习</a></nav></aside>
+</div>
+<script src="assets/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="C++ 学习手册在线阅读版：按顺序整理的语言基础、面向对象、泛型编程与标准库、语言机制及进阶主题。">
+<title>25 并发与多线程 · C++ 学习手册</title>
+<link rel="stylesheet" href="assets/style.css">
+<script>try{var t=localStorage.getItem('cpp-theme');document.documentElement.dataset.theme=t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(e){document.documentElement.dataset.theme='light'}</script>
+<script>try{if(localStorage.getItem('cpp-sidebar-hidden')==='1')document.documentElement.classList.add('sidebar-hidden')}catch(e){}</script>
+<script async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@latest/lib/analytics.global.js"></script>
+</head>
+<body>
+<div class="progress" id="progress"></div>
+<header class="topbar">
+  <div class="topbar-inner">
+    <button class="icon-btn menu-btn" id="menuBtn" aria-label="打开目录">☰</button>
+    <a class="brand" href="index.html"><span class="brand-mark">C++</span><span>学习手册</span></a>
+    <div class="search-wrap">
+      <span class="search-icon">⌕</span>
+      <input id="searchInput" type="search" placeholder="搜索所有章节内容… 按 / 聚焦" autocomplete="off" spellcheck="false">
+      <kbd>/</kbd>
+      <div class="search-results" id="searchResults" hidden></div>
+    </div>
+    <button class="icon-btn sidebar-toggle" id="sidebarToggle" title="隐藏章节目录" aria-label="隐藏章节目录">隐藏目录</button>
+    <button class="icon-btn theme-btn" id="themeBtn" title="切换明暗主题" aria-label="切换明暗主题">◐</button>
+  </div>
+</header>
+<div class="mobile-overlay" id="mobileOverlay"></div>
+<div class="shell">
+  <aside class="sidebar" id="sidebar"><div class="sidebar-head"><a class="sidebar-home" href="index.html">📚 总览与学习路线</a><button class="sidebar-collapse" id="sidebarCollapse" title="隐藏章节目录" aria-label="隐藏章节目录">«</button></div><nav class="nav-list"><div class="nav-group"><div class="nav-group-title">导览</div><a class="nav-link" href="00.html" data-file="00.html"><span class="nav-num">00</span><span class="nav-title">00 目录与学习路线</span></a></div><div class="nav-group"><div class="nav-group-title">第一部分 · 入门基础</div><a class="nav-link" href="01.html" data-file="01.html"><span class="nav-num">01</span><span class="nav-title">01 C++ 入门：从零写出第一个程序</span></a><a class="nav-link" href="02.html" data-file="02.html"><span class="nav-num">02</span><span class="nav-title">02 基本类型、变量与常量</span></a><a class="nav-link" href="03.html" data-file="03.html"><span class="nav-num">03</span><span class="nav-title">03 运算符与表达式</span></a><a class="nav-link" href="04.html" data-file="04.html"><span class="nav-num">04</span><span class="nav-title">04 语句与控制流</span></a><a class="nav-link" href="05.html" data-file="05.html"><span class="nav-num">05</span><span class="nav-title">05 函数</span></a><a class="nav-link" href="06.html" data-file="06.html"><span class="nav-num">06</span><span class="nav-title">06 数组与 C 风格字符串</span></a><a class="nav-link" href="07.html" data-file="07.html"><span class="nav-num">07</span><span class="nav-title">07 指针与引用</span></a><a class="nav-link" href="08.html" data-file="08.html"><span class="nav-num">08</span><span class="nav-title">08 作用域、存储期与对象生命周期（含静态局部变量与内部链接、作用域枚举 enum class）</span></a></div><div class="nav-group"><div class="nav-group-title">第二部分 · 面向对象</div><a class="nav-link" href="09.html" data-file="09.html"><span class="nav-num">09</span><span class="nav-title">09 类与对象基础（含访问控制、friend 友元、静态成员 static）</span></a><a class="nav-link" href="10.html" data-file="10.html"><span class="nav-num">10</span><span class="nav-title">10 构造函数与析构函数</span></a><a class="nav-link" href="11.html" data-file="11.html"><span class="nav-num">11</span><span class="nav-title">11 拷贝控制、移动语义与 Rule of 3/5/0（含右值引用、std::move / std::forward 完美转发）</span></a><a class="nav-link" href="12.html" data-file="12.html"><span class="nav-num">12</span><span class="nav-title">12 继承与多态（含虚继承解决菱形继承、final / override）</span></a><a class="nav-link" href="13.html" data-file="13.html"><span class="nav-num">13</span><span class="nav-title">13 运算符重载与类型转换（含 explicit 防止隐式转换、转换运算符；friend 作为运算符重载配套写法回指第 09 章）</span></a></div><div class="nav-group"><div class="nav-group-title">第三部分 · 泛型编程与标准库</div><a class="nav-link" href="14.html" data-file="14.html"><span class="nav-num">14</span><span class="nav-title">14 模板基础：函数模板与类模板（static assert 编译期断言从第 02 章直接引用，用于约束模板参数）</span></a><a class="nav-link" href="15.html" data-file="15.html"><span class="nav-num">15</span><span class="nav-title">15 模板进阶：特化、SFINAE、变参模板与 Concepts</span><span class="nav-badge">了</span></a><a class="nav-link" href="16.html" data-file="16.html"><span class="nav-num">16</span><span class="nav-title">16 STL 容器</span></a><a class="nav-link" href="17.html" data-file="17.html"><span class="nav-num">17</span><span class="nav-title">17 迭代器与算法（正式引入 lambda 表达式）</span></a><a class="nav-link" href="18.html" data-file="18.html"><span class="nav-num">18</span><span class="nav-title">18 智能指针与 RAII</span></a></div><div class="nav-group"><div class="nav-group-title">第四部分 · 语言机制</div><a class="nav-link" href="19.html" data-file="19.html"><span class="nav-num">19</span><span class="nav-title">19 异常处理（exception handling）</span></a><a class="nav-link" href="20.html" data-file="20.html"><span class="nav-num">20</span><span class="nav-title">20 文件流与格式化输出（进阶 IO）</span></a><a class="nav-link" href="21.html" data-file="21.html"><span class="nav-num">21</span><span class="nav-title">21 命名空间、预处理与头文件</span></a></div><div class="nav-group"><div class="nav-group-title">第五部分 · 拓展与进阶</div><a class="nav-link" href="22.html" data-file="22.html"><span class="nav-num">22</span><span class="nav-title">22 时间与随机：chrono、random</span><span class="nav-badge">了</span></a><a class="nav-link" href="23.html" data-file="23.html"><span class="nav-num">23</span><span class="nav-title">23 现代工具类型：optional、variant、any、filesystem</span><span class="nav-badge">了</span></a><a class="nav-link" href="24.html" data-file="24.html"><span class="nav-num">24</span><span class="nav-title">24 字符编码、本地化与正则表达式</span><span class="nav-badge">了</span></a><a class="nav-link" href="25.html" data-file="25.html"><span class="nav-num">25</span><span class="nav-title">25 并发与多线程</span><span class="nav-badge">了</span></a><a class="nav-link" href="26.html" data-file="26.html"><span class="nav-num">26</span><span class="nav-title">26 C++14/17/20/23 新特性速览</span><span class="nav-badge">了</span></a><a class="nav-link" href="27.html" data-file="27.html"><span class="nav-num">27</span><span class="nav-title">27 惯用法与设计模式：CRTP、PIMPL</span><span class="nav-badge">了</span></a><a class="nav-link" href="28.html" data-file="28.html"><span class="nav-num">28</span><span class="nav-title">28 语言语义与底层主题：as-if、零开销、UB、对齐、union</span><span class="nav-badge">了</span></a></div><div class="nav-group"><div class="nav-group-title">附录</div><a class="nav-link" href="29.html" data-file="29.html"><span class="nav-num">29</span><span class="nav-title">29 附录：C 与 C++ 差异对照</span><span class="nav-badge">了</span></a></div></nav><div class="sidebar-foot">C++ 学习手册 · 离线可用</div></aside>
+  <main class="content"><article class="article"><div class="article-meta"><a href="index.html">全部章节</a><span>/</span><span>25</span><span class="meta-badge">了解即可</span></div><h1 id="h1">*25 并发与多线程<a class="heading-anchor" href="#h1" aria-label="锚点">#</a></h1>
+<blockquote>
+<p><strong>本章定位</strong>：了解即可。建立&quot;标准库并发工具箱有哪些&quot;的印象。真正的并发编程涉及大量细节（内存模型、同步策略），本章只带你认全工具、避开最基础的坑。</p>
+</blockquote>
+<blockquote>
+<p><strong>约定</strong>：中文讲解，关键名词首次出现括注英文。代码为<strong>示意片段</strong>（省略 <code>#include</code> 与 <code>main</code> 等外围代码），完整编译需自行补齐；需要编译验证时可用 <code>g++ -std=c++17 -Wall -Wextra -pedantic -pthread</code>（<code>pthread</code> 链接选项必需）。</p>
+</blockquote>
+<blockquote>
+<p><strong>前置引用</strong>：本章大量使用 lambda（第 17 章）、RAII（第 18 章）、移动语义（第 11 章）之外的并发设施。互斥与锁的 RAII 封装是第 18 章思想的直接延伸。</p>
+</blockquote>
+<hr>
+<h2 id="h2">25.1 <code>&lt;thread&gt;</code>：线程基础<a class="heading-anchor" href="#h2" aria-label="锚点">#</a></h2>
+<p>C++11 首次把线程纳入标准库（此前依赖 pthread / Windows API）。</p>
+<pre><code class="language-cpp"><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;thread&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;iostream&gt;</span></span>
+
+<span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">task</span><span class="hljs-params">(<span class="hljs-type">int</span> id)</span> </span>{
+    std::cout &lt;&lt; <span class="hljs-string">&quot;thread &quot;</span> &lt;&lt; id &lt;&lt; <span class="hljs-string">&#x27;\n&#x27;</span>;
+}
+
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span> </span>{
+    <span class="hljs-function">std::thread <span class="hljs-title">t1</span><span class="hljs-params">(task, <span class="hljs-number">1</span>)</span></span>;                    <span class="hljs-comment">// 启动线程</span>
+    <span class="hljs-function">std::thread <span class="hljs-title">t2</span><span class="hljs-params">([] { std::cout &lt;&lt; <span class="hljs-string">&quot;lambda\n&quot;</span>; })</span></span>;
+    t1.<span class="hljs-built_in">join</span>();                                  <span class="hljs-comment">// 等待 t1 结束</span>
+    t2.<span class="hljs-built_in">join</span>();
+}
+</code></pre><ul>
+<li>构造 <code>std::thread</code> 即启动线程，参数是 Callable（函数/函数对象/lambda）+ 实参；</li>
+<li><strong><code>join()</code></strong>：等待线程结束；<strong><code>detach()</code></strong>：分离线程，让其独立运行；</li>
+<li><strong>致命规则</strong>：<code>std::thread</code> 对象析构时若仍可连接（joinable），程序会 <code>std::terminate</code>——<strong>必须在析构前 join 或 detach</strong>（RAII 封装见 25.4）。</li>
+</ul>
+<blockquote>
+<p><strong>出处</strong>：<a href="https://zh.cppreference.com/w/cpp/header/thread" target="_blank" rel="noopener noreferrer"><code>&lt;thread&gt;</code></a> · <a href="https://zh.cppreference.com/w/cpp/thread/thread" target="_blank" rel="noopener noreferrer">std::thread</a></p>
+</blockquote>
+<hr>
+<h2 id="h3">25.2 竞态条件与数据竞争<a class="heading-anchor" href="#h3" aria-label="锚点">#</a></h2>
+<p>多个线程同时访问共享数据、至少一个在写，且没有同步，就产生<strong>数据竞争（data race）</strong>——这是<strong>未定义行为（UB，第 *28 章）</strong>，后果不可预测。</p>
+<pre><code class="language-cpp"><span class="hljs-type">int</span> counter = <span class="hljs-number">0</span>;
+<span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">inc</span><span class="hljs-params">()</span> </span>{ <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">0</span>; i &lt; <span class="hljs-number">100000</span>; ++i) ++counter; }  <span class="hljs-comment">// 多线程调用会出错</span>
+<span class="hljs-comment">// ++counter 不是原子操作：读-改-写三步可能被打断</span>
+</code></pre><p>避免方式：互斥锁、原子变量、或无共享设计。</p>
+<blockquote>
+<p><strong>出处</strong>：<a href="https://zh.cppreference.com/w/cpp/language/memory_model" target="_blank" rel="noopener noreferrer">Memory model / data race</a></p>
+</blockquote>
+<hr>
+<h2 id="h4">25.3 <code>&lt;mutex&gt;</code>：互斥锁<a class="heading-anchor" href="#h4" aria-label="锚点">#</a></h2>
+<pre><code class="language-cpp"><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;mutex&gt;</span></span>
+
+std::mutex mtx;
+<span class="hljs-type">int</span> counter = <span class="hljs-number">0</span>;
+
+<span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">safe_inc</span><span class="hljs-params">()</span> </span>{
+    <span class="hljs-function">std::lock_guard&lt;std::mutex&gt; <span class="hljs-title">lock</span><span class="hljs-params">(mtx)</span></span>;   <span class="hljs-comment">// RAII 加锁，作用域结束自动解锁</span>
+    ++counter;
+}
+</code></pre><p>主要类型：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>类型</th>
+<th>特点</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>std::mutex</code></td>
+<td>基本互斥量，不可递归</td>
+</tr>
+<tr>
+<td><code>std::recursive_mutex</code></td>
+<td>可递归（同一线程可重复锁）</td>
+</tr>
+<tr>
+<td><code>std::timed_mutex</code></td>
+<td>支持超时尝试加锁</td>
+</tr>
+<tr>
+<td><code>std::shared_mutex</code>（C++17）</td>
+<td>读写锁，多个读者/单个写者</td>
+</tr>
+</tbody></table></div>
+<blockquote>
+<p><strong>考点 vs 工程</strong>：<strong>永远用 RAII 封装（<code>lock_guard</code> / <code>unique_lock</code>）加锁，不要裸调 <code>lock()</code>/<code>unlock()</code></strong>——否则异常或提前 return 会导致锁没释放、死锁。这是第 18 章 RAII 思想的直接应用。</p>
+</blockquote>
+<blockquote>
+<p><strong>出处</strong>：<a href="https://zh.cppreference.com/w/cpp/header/mutex" target="_blank" rel="noopener noreferrer"><code>&lt;mutex&gt;</code></a> · <a href="https://zh.cppreference.com/w/cpp/thread/lock_guard" target="_blank" rel="noopener noreferrer">std::lock_guard</a></p>
+</blockquote>
+<hr>
+<h2 id="h5">25.4 <code>&lt;atomic&gt;</code>：原子操作<a class="heading-anchor" href="#h5" aria-label="锚点">#</a></h2>
+<p><code>&lt;atomic&gt;</code> 提供无锁的原子类型，比互斥更轻量：</p>
+<pre><code class="language-cpp"><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;atomic&gt;</span></span>
+
+std::atomic&lt;<span class="hljs-type">int</span>&gt; counter{<span class="hljs-number">0</span>};
+<span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">inc</span><span class="hljs-params">()</span> </span>{ <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">0</span>; i &lt; <span class="hljs-number">100000</span>; ++i) ++counter; }   <span class="hljs-comment">// 线程安全</span>
+</code></pre><p><code>atomic&lt;T&gt;</code> 的加减、比较交换（<code>compare_exchange</code>）等操作是原子的，可指定<strong>内存序（memory order）</strong>（<code>relaxed</code>、<code>acquire</code>/<code>release</code>、<code>seq_cst</code> 默认）。内存序是并发中最难的部分，初学先理解&quot;默认 <code>seq_cst</code> 最安全&quot;。</p>
+<blockquote>
+<p><strong>出处</strong>：<a href="https://zh.cppreference.com/w/cpp/header/atomic" target="_blank" rel="noopener noreferrer"><code>&lt;atomic&gt;</code></a> · <a href="https://zh.cppreference.com/w/cpp/atomic/atomic" target="_blank" rel="noopener noreferrer">std::atomic</a> · <a href="https://zh.cppreference.com/w/cpp/atomic/memory_order" target="_blank" rel="noopener noreferrer">std::memory_order</a></p>
+</blockquote>
+<hr>
+<h2 id="h6">25.5 条件变量与未来对象<a class="heading-anchor" href="#h6" aria-label="锚点">#</a></h2>
+<ul>
+<li><strong>条件变量 <code>&lt;condition_variable&gt;</code></strong>：线程间等待/通知，配合 <code>std::unique_lock</code> 实现&quot;等待某个条件成立&quot;；</li>
+<li><strong>未来对象 <code>&lt;future&gt;</code></strong>：<code>std::async</code> 启动异步任务、<code>std::future&lt;T&gt;</code> 取回结果、<code>std::promise</code> 手动设值；<code>std::packaged_task</code> 包装可调用对象。</li>
+</ul>
+<pre><code class="language-cpp"><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;future&gt;</span></span>
+
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">compute</span><span class="hljs-params">()</span> </span>{ <span class="hljs-keyword">return</span> <span class="hljs-number">42</span>; }
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span> </span>{
+    std::future&lt;<span class="hljs-type">int</span>&gt; f = std::<span class="hljs-built_in">async</span>(std::launch::async, compute);
+    <span class="hljs-type">int</span> r = f.<span class="hljs-built_in">get</span>();       <span class="hljs-comment">// 等待并取结果：42</span>
+}
+</code></pre><blockquote>
+<p><strong>出处</strong>：<a href="https://zh.cppreference.com/w/cpp/header/condition_variable" target="_blank" rel="noopener noreferrer"><code>&lt;condition_variable&gt;</code></a> · <a href="https://zh.cppreference.com/w/cpp/header/future" target="_blank" rel="noopener noreferrer"><code>&lt;future&gt;</code></a> · <a href="https://zh.cppreference.com/w/cpp/thread/async" target="_blank" rel="noopener noreferrer">std::async</a></p>
+</blockquote>
+<hr>
+<h2 id="h7">25.6 线程安全与 RAII 的呼应<a class="heading-anchor" href="#h7" aria-label="锚点">#</a></h2>
+<p>并发安全的许多惯用法本质都是 RAII：</p>
+<ul>
+<li>锁用 <code>lock_guard</code> / <code>unique_lock</code> 管理；</li>
+<li>线程用 RAII 包装类确保析构时 join（&quot;thread guard&quot;惯用法，第 *27 章会看到更多惯用法）；</li>
+<li>资源所有权用智能指针（第 18 章）明确，避免跨线程悬垂指针。</li>
+</ul>
+<blockquote>
+<p><strong>出处</strong>：<a href="https://zh.cppreference.com/w/cpp/language/raii" target="_blank" rel="noopener noreferrer">RAII</a> · <a href="https://zh.cppreference.com/w/cpp/thread" target="_blank" rel="noopener noreferrer">Thread safety</a></p>
+</blockquote>
+<hr>
+<h2 id="h8">语法考点 vs 工程实践<a class="heading-anchor" href="#h8" aria-label="锚点">#</a></h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>考点</th>
+<th>工程实践</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>std::thread</code> 构造即启动</td>
+<td>析构前必须 join/detach，否则 terminate</td>
+</tr>
+<tr>
+<td><code>++counter</code> 看似一条语句</td>
+<td>复合操作非原子，用锁或 <code>atomic</code></td>
+</tr>
+<tr>
+<td>裸 <code>mutex.lock()</code> / <code>unlock()</code></td>
+<td>一律用 <code>lock_guard</code> / <code>unique_lock</code>（RAII）</td>
+</tr>
+<tr>
+<td><code>std::async</code> 默认策略</td>
+<td>显式指定 <code>std::launch::async</code> 确保真异步</td>
+</tr>
+</tbody></table></div>
+<hr>
+<h2 id="h9">本章小结<a class="heading-anchor" href="#h9" aria-label="锚点">#</a></h2>
+<ul>
+<li><code>&lt;thread&gt;</code>：构造即启动，<code>join()</code> 等待、<code>detach()</code> 分离；析构前必须处理 joinable。</li>
+<li>数据竞争是 UB；用 <code>&lt;mutex&gt;</code>（配 RAII 锁）或 <code>&lt;atomic&gt;</code> 避免。</li>
+<li>条件变量用于等待/通知，<code>&lt;future&gt;</code> / <code>std::async</code> 用于异步取结果。</li>
+<li>并发安全惯用法大量依赖 RAII（第 18 章）。</li>
+</ul>
+<hr>
+<h2 id="h10">练习<a class="heading-anchor" href="#h10" aria-label="锚点">#</a></h2>
+<ol>
+<li>创建两个线程，一个打印奇数、一个打印偶数，用 <code>std::mutex</code> 保证输出不交叉。</li>
+<li>对比 <code>int</code> 计数器与 <code>std::atomic&lt;int&gt;</code> 在多线程自增 100000 次后的结果差异。</li>
+<li>用 <code>std::async</code> 并行计算两个数的平方和，用 <code>future::get()</code> 收集结果。</li>
+</ol>
+<blockquote>
+<p><strong>本节主要出处汇总</strong>：<a href="https://zh.cppreference.com/w/cpp/header/thread" target="_blank" rel="noopener noreferrer"><code>&lt;thread&gt;</code></a> · <a href="https://zh.cppreference.com/w/cpp/header/mutex" target="_blank" rel="noopener noreferrer"><code>&lt;mutex&gt;</code></a> · <a href="https://zh.cppreference.com/w/cpp/header/atomic" target="_blank" rel="noopener noreferrer"><code>&lt;atomic&gt;</code></a> · <a href="https://zh.cppreference.com/w/cpp/header/future" target="_blank" rel="noopener noreferrer"><code>&lt;future&gt;</code></a> · <a href="https://zh.cppreference.com/w/cpp/language/memory_model" target="_blank" rel="noopener noreferrer">Memory model</a></p>
+<p>内容依据 CppReference 整理，为便于学习做了顺序重排、删减与中文解释；如需权威完整表述请点击上述链接查阅原文。</p>
+</blockquote>
+</article><nav class="chapter-nav"><a class="chapter-nav-link prev" href="24.html"><span>← 上一篇</span><strong>24 字符编码、本地化与正则表达式</strong></a><a class="chapter-nav-link next" href="26.html"><span>下一篇 →</span><strong>26 C++14/17/20/23 新特性速览</strong></a></nav></main>
+  <aside class="toc-panel"><div class="toc-title">本页目录</div><nav class="toc-list"><a href="#h2" class="toc-item toc-depth-2">25.1 ：线程基础</a><a href="#h3" class="toc-item toc-depth-2">25.2 竞态条件与数据竞争</a><a href="#h4" class="toc-item toc-depth-2">25.3 ：互斥锁</a><a href="#h5" class="toc-item toc-depth-2">25.4 ：原子操作</a><a href="#h6" class="toc-item toc-depth-2">25.5 条件变量与未来对象</a><a href="#h7" class="toc-item toc-depth-2">25.6 线程安全与 RAII 的呼应</a><a href="#h8" class="toc-item toc-depth-2">语法考点 vs 工程实践</a><a href="#h9" class="toc-item toc-depth-2">本章小结</a><a href="#h10" class="toc-item toc-depth-2">练习</a></nav></aside>
+</div>
+<script src="assets/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="C++ 学习手册在线阅读版：按顺序整理的语言基础、面向对象、泛型编程与标准库、语言机制及进阶主题。">
+<title>22 时间与随机：chrono、random · C++ 学习手册</title>
+<link rel="stylesheet" href="assets/style.css">
+<script>try{var t=localStorage.getItem('cpp-theme');document.documentElement.dataset.theme=t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(e){document.documentElement.dataset.theme='light'}</script>
+<script>try{if(localStorage.getItem('cpp-sidebar-hidden')==='1')document.documentElement.classList.add('sidebar-hidden')}catch(e){}</script>
+<script async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@latest/lib/analytics.global.js"></script>
+</head>
+<body>
+<div class="progress" id="progress"></div>
+<header class="topbar">
+  <div class="topbar-inner">
+    <button class="icon-btn menu-btn" id="menuBtn" aria-label="打开目录">☰</button>
+    <a class="brand" href="index.html"><span class="brand-mark">C++</span><span>学习手册</span></a>
+    <div class="search-wrap">
+      <span class="search-icon">⌕</span>
+      <input id="searchInput" type="search" placeholder="搜索所有章节内容… 按 / 聚焦" autocomplete="off" spellcheck="false">
+      <kbd>/</kbd>
+      <div class="search-results" id="searchResults" hidden></div>
+    </div>
+    <button class="icon-btn sidebar-toggle" id="sidebarToggle" title="隐藏章节目录" aria-label="隐藏章节目录">隐藏目录</button>
+    <button class="icon-btn theme-btn" id="themeBtn" title="切换明暗主题" aria-label="切换明暗主题">◐</button>
+  </div>
+</header>
+<div class="mobile-overlay" id="mobileOverlay"></div>
+<div class="shell">
+  <aside class="sidebar" id="sidebar"><div class="sidebar-head"><a class="sidebar-home" href="index.html">📚 总览与学习路线</a><button class="sidebar-collapse" id="sidebarCollapse" title="隐藏章节目录" aria-label="隐藏章节目录">«</button></div><nav class="nav-list"><div class="nav-group"><div class="nav-group-title">导览</div><a class="nav-link" href="00.html" data-file="00.html"><span class="nav-num">00</span><span class="nav-title">00 目录与学习路线</span></a></div><div class="nav-group"><div class="nav-group-title">第一部分 · 入门基础</div><a class="nav-link" href="01.html" data-file="01.html"><span class="nav-num">01</span><span class="nav-title">01 C++ 入门：从零写出第一个程序</span></a><a class="nav-link" href="02.html" data-file="02.html"><span class="nav-num">02</span><span class="nav-title">02 基本类型、变量与常量</span></a><a class="nav-link" href="03.html" data-file="03.html"><span class="nav-num">03</span><span class="nav-title">03 运算符与表达式</span></a><a class="nav-link" href="04.html" data-file="04.html"><span class="nav-num">04</span><span class="nav-title">04 语句与控制流</span></a><a class="nav-link" href="05.html" data-file="05.html"><span class="nav-num">05</span><span class="nav-title">05 函数</span></a><a class="nav-link" href="06.html" data-file="06.html"><span class="nav-num">06</span><span class="nav-title">06 数组与 C 风格字符串</span></a><a class="nav-link" href="07.html" data-file="07.html"><span class="nav-num">07</span><span class="nav-title">07 指针与引用</span></a><a class="nav-link" href="08.html" data-file="08.html"><span class="nav-num">08</span><span class="nav-title">08 作用域、存储期与对象生命周期（含静态局部变量与内部链接、作用域枚举 enum class）</span></a></div><div class="nav-group"><div class="nav-group-title">第二部分 · 面向对象</div><a class="nav-link" href="09.html" data-file="09.html"><span class="nav-num">09</span><span class="nav-title">09 类与对象基础（含访问控制、friend 友元、静态成员 static）</span></a><a class="nav-link" href="10.html" data-file="10.html"><span class="nav-num">10</span><span class="nav-title">10 构造函数与析构函数</span></a><a class="nav-link" href="11.html" data-file="11.html"><span class="nav-num">11</span><span class="nav-title">11 拷贝控制、移动语义与 Rule of 3/5/0（含右值引用、std::move / std::forward 完美转发）</span></a><a class="nav-link" href="12.html" data-file="12.html"><span class="nav-num">12</span><span class="nav-title">12 继承与多态（含虚继承解决菱形继承、final / override）</span></a><a class="nav-link" href="13.html" data-file="13.html"><span class="nav-num">13</span><span class="nav-title">13 运算符重载与类型转换（含 explicit 防止隐式转换、转换运算符；friend 作为运算符重载配套写法回指第 09 章）</span></a></div><div class="nav-group"><div class="nav-group-title">第三部分 · 泛型编程与标准库</div><a class="nav-link" href="14.html" data-file="14.html"><span class="nav-num">14</span><span class="nav-title">14 模板基础：函数模板与类模板（static assert 编译期断言从第 02 章直接引用，用于约束模板参数）</span></a><a class="nav-link" href="15.html" data-file="15.html"><span class="nav-num">15</span><span class="nav-title">15 模板进阶：特化、SFINAE、变参模板与 Concepts</span><span class="nav-badge">了</span></a><a class="nav-link" href="16.html" data-file="16.html"><span class="nav-num">16</span><span class="nav-title">16 STL 容器</span></a><a class="nav-link" href="17.html" data-file="17.html"><span class="nav-num">17</span><span class="nav-title">17 迭代器与算法（正式引入 lambda 表达式）</span></a><a class="nav-link" href="18.html" data-file="18.html"><span class="nav-num">18</span><span class="nav-title">18 智能指针与 RAII</span></a></div><div class="nav-group"><div class="nav-group-title">第四部分 · 语言机制</div><a class="nav-link" href="19.html" data-file="19.html"><span class="nav-num">19</span><span class="nav-title">19 异常处理（exception handling）</span></a><a class="nav-link" href="20.html" data-file="20.html"><span class="nav-num">20</span><span class="nav-title">20 文件流与格式化输出（进阶 IO）</span></a><a class="nav-link" href="21.html" data-file="21.html"><span class="nav-num">21</span><span class="nav-title">21 命名空间、预处理与头文件</span></a></div><div class="nav-group"><div class="nav-group-title">第五部分 · 拓展与进阶</div><a class="nav-link" href="22.html" data-file="22.html"><span class="nav-num">22</span><span class="nav-title">22 时间与随机：chrono、random</span><span class="nav-badge">了</span></a><a class="nav-link" href="23.html" data-file="23.html"><span class="nav-num">23</span><span class="nav-title">23 现代工具类型：optional、variant、any、filesystem</span><span class="nav-badge">了</span></a><a class="nav-link" href="24.html" data-file="24.html"><span class="nav-num">24</span><span class="nav-title">24 字符编码、本地化与正则表达式</span><span class="nav-badge">了</span></a><a class="nav-link" href="25.html" data-file="25.html"><span class="nav-num">25</span><span class="nav-title">25 并发与多线程</span><span class="nav-badge">了</span></a><a class="nav-link" href="26.html" data-file="26.html"><span class="nav-num">26</span><span class="nav-title">26 C++14/17/20/23 新特性速览</span><span class="nav-badge">了</span></a><a class="nav-link" href="27.html" data-file="27.html"><span class="nav-num">27</span><span class="nav-title">27 惯用法与设计模式：CRTP、PIMPL</span><span class="nav-badge">了</span></a><a class="nav-link" href="28.html" data-file="28.html"><span class="nav-num">28</span><span class="nav-title">28 语言语义与底层主题：as-if、零开销、UB、对齐、union</span><span class="nav-badge">了</span></a></div><div class="nav-group"><div class="nav-group-title">附录</div><a class="nav-link" href="29.html" data-file="29.html"><span class="nav-num">29</span><span class="nav-title">29 附录：C 与 C++ 差异对照</span><span class="nav-badge">了</span></a></div></nav><div class="sidebar-foot">C++ 学习手册 · 离线可用</div></aside>
+  <main class="content"><article class="article"><div class="article-meta"><a href="index.html">全部章节</a><span>/</span><span>22</span><span class="meta-badge">了解即可</span></div><h1 id="h1">*22 时间与随机：chrono、random<a class="heading-anchor" href="#h1" aria-label="锚点">#</a></h1>
+<blockquote>
+<p><strong>本章定位</strong>：了解即可。建立&quot;标准库提供了什么&quot;的印象，用到时回来查。涉及的具体类型和函数较多，不必一次记全。</p>
+</blockquote>
+<blockquote>
+<p><strong>约定</strong>：中文讲解，关键名词首次出现括注英文。代码为<strong>示意片段</strong>（省略 <code>#include</code> 与 <code>main</code> 等外围代码），完整编译需自行补齐；需要编译验证时可用 <code>g++ -std=c++17 -Wall -Wextra -pedantic</code>。</p>
+</blockquote>
+<blockquote>
+<p><strong>前置引用</strong>：本章用到模板（第 14 章）与 <code>auto</code>（第 02 章）。<code>std::array</code> 等容器见第 16 章。</p>
+</blockquote>
+<hr>
+<h2 id="h2">22.1 <code>&lt;chrono&gt;</code>：时间库概览<a class="heading-anchor" href="#h2" aria-label="锚点">#</a></h2>
+<p>C++11 引入的 <code>&lt;chrono&gt;</code> 把时间处理拆成三个概念：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>概念</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>时长（duration）</strong></td>
+<td>一段时间，如&quot;5 秒&quot;&quot;20 毫秒&quot;</td>
+</tr>
+<tr>
+<td><strong>时间点（time_point）</strong></td>
+<td>某个时刻，本质是&quot;相对于纪元（epoch）的时长&quot;</td>
+</tr>
+<tr>
+<td><strong>时钟（clock）</strong></td>
+<td>提供当前时间点的工具</td>
+</tr>
+</tbody></table></div>
+<p>比起 C 的 <code>time_t</code>（秒数）和 <code>clock()</code>，<code>chrono</code> 的核心优势是<strong>类型安全</strong>——秒和毫秒是不同类型，不能直接相加，避免单位混淆。</p>
+<blockquote>
+<p><strong>出处</strong>：<a href="https://zh.cppreference.com/w/cpp/header/chrono" target="_blank" rel="noopener noreferrer"><code>&lt;chrono&gt;</code></a></p>
+</blockquote>
+<hr>
+<h2 id="h3">22.2 时长 <code>std::chrono::duration</code><a class="heading-anchor" href="#h3" aria-label="锚点">#</a></h2>
+<pre><code class="language-cpp"><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;chrono&gt;</span></span>
+<span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std::chrono;
+
+seconds s = <span class="hljs-number">5</span>;                       <span class="hljs-comment">// 5 秒</span>
+milliseconds ms = s;                 <span class="hljs-comment">// 隐式转换：5000 毫秒（精度不丢）</span>
+<span class="hljs-comment">// seconds s2 = milliseconds(1500);  // 错误：精度会丢，编译期拒绝</span>
+
+std::cout &lt;&lt; ms.<span class="hljs-built_in">count</span>() &lt;&lt; <span class="hljs-string">&#x27;\n&#x27;</span>;     <span class="hljs-comment">// 5000，取出数值</span>
+</code></pre><p><code>duration&lt;Rep, Period&gt;</code> 模板中，<code>Rep</code> 是数值类型，<code>Period</code> 是时间单位（如 <code>std::ratio&lt;1&gt;</code> 表示秒）。常用别名：<code>nanoseconds</code>、<code>microseconds</code>、<code>milliseconds</code>、<code>seconds</code>、<code>minutes</code>、<code>hours</code>。</p>
+<p><strong>显式转换</strong>用 <code>duration_cast&lt;To&gt;</code>（会截断精度）：</p>
+<pre><code class="language-cpp"><span class="hljs-keyword">auto</span> s2 = <span class="hljs-built_in">duration_cast</span>&lt;seconds&gt;(<span class="hljs-built_in">milliseconds</span>(<span class="hljs-number">1500</span>));   <span class="hljs-comment">// 1 秒（截断）</span>
+</code></pre><p>C++14 起有 <code>std::chrono_literals</code>（<code>10s</code>、<code>50ms</code> 字面量，见 <code>*26</code> UDL）。</p>
+<blockquote>
+<p><strong>出处</strong>：<a href="https://zh.cppreference.com/w/cpp/chrono/duration" target="_blank" rel="noopener noreferrer">std::chrono::duration</a> · <a href="https://zh.cppreference.com/w/cpp/chrono/duration/duration_cast" target="_blank" rel="noopener noreferrer">duration_cast</a></p>
+</blockquote>
+<hr>
+<h2 id="h4">22.3 时钟与计时<a class="heading-anchor" href="#h4" aria-label="锚点">#</a></h2>
+<p>三种时钟：</p>
+<ul>
+<li><code>system_clock</code>：系统实时时钟，可转 <code>time_t</code>（对应现实时间）；</li>
+<li><code>steady_clock</code>：<strong>单调时钟</strong>，不受系统时间调整影响，<strong>适合计时间隔</strong>；</li>
+<li><code>high_resolution_clock</code>：最高精度（通常是前两者的别名）。</li>
+</ul>
+<pre><code class="language-cpp"><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;chrono&gt;</span></span>
+
+<span class="hljs-keyword">auto</span> start = std::chrono::steady_clock::<span class="hljs-built_in">now</span>();
+<span class="hljs-comment">// ... 被测代码 ...</span>
+<span class="hljs-keyword">auto</span> end = std::chrono::steady_clock::<span class="hljs-built_in">now</span>();
+<span class="hljs-keyword">auto</span> elapsed = std::chrono::<span class="hljs-built_in">duration_cast</span>&lt;std::chrono::milliseconds&gt;(end - start);
+std::cout &lt;&lt; elapsed.<span class="hljs-built_in">count</span>() &lt;&lt; <span class="hljs-string">&quot; ms\n&quot;</span>;
+</code></pre><blockquote>
+<p><strong>考点 vs 工程</strong>：测时间用 <code>steady_clock</code> 而非 <code>system_clock</code>——后者会因 NTP 校时、用户改时间而跳跃，导致&quot;负耗时&quot;等怪象。</p>
+</blockquote>
+<blockquote>
+<p><strong>出处</strong>：<a href="https://zh.cppreference.com/w/cpp/chrono/steady_clock" target="_blank" rel="noopener noreferrer">std::chrono::steady_clock</a> · <a href="https://zh.cppreference.com/w/cpp/chrono/system_clock" target="_blank" rel="noopener noreferrer">system_clock</a></p>
+</blockquote>
+<hr>
+<h2 id="h5">22.4 <code>&lt;random&gt;</code>：随机数库概览<a class="heading-anchor" href="#h5" aria-label="锚点">#</a></h2>
+<p>C 的 <code>rand()</code> 质量差、全局状态、分布不均。C++11 的 <code>&lt;random&gt;</code> 把&quot;随机数引擎（engine）&quot;与&quot;分布（distribution）&quot;分开：</p>
+<pre><code class="language-cpp"><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;random&gt;</span></span>
+
+std::random_device rd;                              <span class="hljs-comment">// 真随机种子源（尽可能）</span>
+<span class="hljs-function">std::mt19937 <span class="hljs-title">gen</span><span class="hljs-params">(rd())</span></span>;                             <span class="hljs-comment">// 梅森旋转引擎</span>
+<span class="hljs-function">std::uniform_int_distribution&lt;<span class="hljs-type">int</span>&gt; <span class="hljs-title">dist</span><span class="hljs-params">(<span class="hljs-number">1</span>, <span class="hljs-number">6</span>)</span></span>;      <span class="hljs-comment">// 1~6 均匀分布</span>
+
+<span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">0</span>; i &lt; <span class="hljs-number">10</span>; ++i)
+    std::cout &lt;&lt; <span class="hljs-built_in">dist</span>(gen) &lt;&lt; <span class="hljs-string">&#x27; &#x27;</span>;                  <span class="hljs-comment">// 模拟骰子</span>
+</code></pre><ul>
+<li><strong>引擎（engine）</strong>：生成伪随机序列，如 <code>mt19937</code>（32 位）、<code>mt19937_64</code>（64 位）；</li>
+<li><strong>分布（distribution）</strong>：把引擎输出的整数映射到目标分布，如均匀分布、正态分布 <code>normal_distribution</code>、伯努利分布。</li>
+</ul>
+<blockquote>
+<p><strong>考点 vs 工程</strong>：不要每次调用都创建引擎（会反复用同一种子得到相同序列）；把引擎作为成员/局部变量复用。需要可复现的随机序列（如游戏存档、测试）时用固定种子；需要安全随机（密钥）时用 <code>random_device</code> 或系统 API，而非 <code>mt19937</code>。</p>
+</blockquote>
+<blockquote>
+<p><strong>出处</strong>：<a href="https://zh.cppreference.com/w/cpp/header/random" target="_blank" rel="noopener noreferrer"><code>&lt;random&gt;</code></a> · <a href="https://zh.cppreference.com/w/cpp/numeric/random/mersenne_twister_engine" target="_blank" rel="noopener noreferrer">std::mt19937</a> · <a href="https://zh.cppreference.com/w/cpp/numeric/random/uniform_int_distribution" target="_blank" rel="noopener noreferrer">uniform_int_distribution</a></p>
+</blockquote>
+<hr>
+<h2 id="h6">22.5 C 的 <code>rand()</code> vs <code>&lt;random&gt;</code><a class="heading-anchor" href="#h6" aria-label="锚点">#</a></h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>方面</th>
+<th>C <code>rand()</code></th>
+<th>C++ <code>&lt;random&gt;</code></th>
+</tr>
+</thead>
+<tbody><tr>
+<td>质量</td>
+<td>线性同余，周期短、分布差</td>
+<td>梅森旋转等高质量引擎</td>
+</tr>
+<tr>
+<td>状态</td>
+<td>全局单一状态 <code>srand</code></td>
+<td>引擎对象独立，可多个共存</td>
+</tr>
+<tr>
+<td>分布</td>
+<td>需手动取模（易引入偏差）</td>
+<td>分布对象直接给区间/分布</td>
+</tr>
+<tr>
+<td>线程</td>
+<td>全局状态，非线程安全</td>
+<td>局部引擎，天然隔离</td>
+</tr>
+</tbody></table></div>
+<blockquote>
+<p><strong>出处</strong>：<a href="https://zh.cppreference.com/w/c/numeric/random/rand" target="_blank" rel="noopener noreferrer">std::rand</a> · <a href="https://zh.cppreference.com/w/cpp/numeric/random" target="_blank" rel="noopener noreferrer">Pseudo-random number generation</a></p>
+</blockquote>
+<hr>
+<h2 id="h7">语法考点 vs 工程实践<a class="heading-anchor" href="#h7" aria-label="锚点">#</a></h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>考点</th>
+<th>工程实践</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>duration</code> 不同类型不可隐式转换（精度丢失时）</td>
+<td>用 <code>duration_cast</code> 显式转换，明确表达意图</td>
+</tr>
+<tr>
+<td><code>system_clock</code> 可转现实时间</td>
+<td>计时间隔一律用 <code>steady_clock</code></td>
+</tr>
+<tr>
+<td><code>rand() % n</code> 取模有偏差</td>
+<td>用 <code>uniform_int_distribution</code></td>
+</tr>
+<tr>
+<td><code>random_device</code> 是&quot;真随机&quot;</td>
+<td>某些平台它只是伪随机；安全场景用专用 API</td>
+</tr>
+</tbody></table></div>
+<hr>
+<h2 id="h8">本章小结<a class="heading-anchor" href="#h8" aria-label="锚点">#</a></h2>
+<ul>
+<li><code>&lt;chrono&gt;</code>：时长（duration）、时间点（time_point）、时钟（clock）；类型安全避免单位混淆。</li>
+<li>计时用 <code>steady_clock::now()</code> 取前后差，再 <code>duration_cast</code> 到合适单位。</li>
+<li><code>&lt;random&gt;</code> = 引擎（engine）+ 分布（distribution），取代低质量的 <code>rand()</code>。</li>
+<li>引擎要复用、别反复建；安全随机不用伪随机引擎。</li>
+</ul>
+<hr>
+<h2 id="h9">练习<a class="heading-anchor" href="#h9" aria-label="锚点">#</a></h2>
+<ol>
+<li>用 <code>steady_clock</code> 测一段循环的执行时间，以毫秒输出。</li>
+<li>用 <code>mt19937</code> + <code>uniform_int_distribution</code> 写一个模拟掷 100 次骰子并统计各点数频率的程序。</li>
+<li>查文档找出如何用 <code>system_clock</code> 得到当前时间并格式化为日历时间（提示：<code>to_time_t</code> + <code>std::localtime</code>）。</li>
+</ol>
+<blockquote>
+<p><strong>本节主要出处汇总</strong>：<a href="https://zh.cppreference.com/w/cpp/header/chrono" target="_blank" rel="noopener noreferrer"><code>&lt;chrono&gt;</code></a> · <a href="https://zh.cppreference.com/w/cpp/chrono/duration" target="_blank" rel="noopener noreferrer">duration</a> · <a href="https://zh.cppreference.com/w/cpp/chrono/steady_clock" target="_blank" rel="noopener noreferrer">steady_clock</a> · <a href="https://zh.cppreference.com/w/cpp/header/random" target="_blank" rel="noopener noreferrer"><code>&lt;random&gt;</code></a> · <a href="https://zh.cppreference.com/w/cpp/numeric/random/mersenne_twister_engine" target="_blank" rel="noopener noreferrer">mt19937</a></p>
+<p>内容依据 CppReference 整理，为便于学习做了顺序重排、删减与中文解释；如需权威完整表述请点击上述链接查阅原文。</p>
+</blockquote>
+</article><nav class="chapter-nav"><a class="chapter-nav-link prev" href="21.html"><span>← 上一篇</span><strong>21 命名空间、预处理与头文件</strong></a><a class="chapter-nav-link next" href="23.html"><span>下一篇 →</span><strong>23 现代工具类型：optional、variant、any、filesystem</strong></a></nav></main>
+  <aside class="toc-panel"><div class="toc-title">本页目录</div><nav class="toc-list"><a href="#h2" class="toc-item toc-depth-2">22.1 ：时间库概览</a><a href="#h3" class="toc-item toc-depth-2">22.2 时长 std::chrono::duration</a><a href="#h4" class="toc-item toc-depth-2">22.3 时钟与计时</a><a href="#h5" class="toc-item toc-depth-2">22.4 ：随机数库概览</a><a href="#h6" class="toc-item toc-depth-2">22.5 C 的 rand() vs</a><a href="#h7" class="toc-item toc-depth-2">语法考点 vs 工程实践</a><a href="#h8" class="toc-item toc-depth-2">本章小结</a><a href="#h9" class="toc-item toc-depth-2">练习</a></nav></aside>
+</div>
+<script src="assets/app.js"></script>
+</body>
+</html>

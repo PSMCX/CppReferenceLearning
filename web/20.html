@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="C++ 学习手册在线阅读版：按顺序整理的语言基础、面向对象、泛型编程与标准库、语言机制及进阶主题。">
+<title>20 文件流与格式化输出（进阶 IO） · C++ 学习手册</title>
+<link rel="stylesheet" href="assets/style.css">
+<script>try{var t=localStorage.getItem('cpp-theme');document.documentElement.dataset.theme=t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(e){document.documentElement.dataset.theme='light'}</script>
+<script>try{if(localStorage.getItem('cpp-sidebar-hidden')==='1')document.documentElement.classList.add('sidebar-hidden')}catch(e){}</script>
+<script async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@latest/lib/analytics.global.js"></script>
+</head>
+<body>
+<div class="progress" id="progress"></div>
+<header class="topbar">
+  <div class="topbar-inner">
+    <button class="icon-btn menu-btn" id="menuBtn" aria-label="打开目录">☰</button>
+    <a class="brand" href="index.html"><span class="brand-mark">C++</span><span>学习手册</span></a>
+    <div class="search-wrap">
+      <span class="search-icon">⌕</span>
+      <input id="searchInput" type="search" placeholder="搜索所有章节内容… 按 / 聚焦" autocomplete="off" spellcheck="false">
+      <kbd>/</kbd>
+      <div class="search-results" id="searchResults" hidden></div>
+    </div>
+    <button class="icon-btn sidebar-toggle" id="sidebarToggle" title="隐藏章节目录" aria-label="隐藏章节目录">隐藏目录</button>
+    <button class="icon-btn theme-btn" id="themeBtn" title="切换明暗主题" aria-label="切换明暗主题">◐</button>
+  </div>
+</header>
+<div class="mobile-overlay" id="mobileOverlay"></div>
+<div class="shell">
+  <aside class="sidebar" id="sidebar"><div class="sidebar-head"><a class="sidebar-home" href="index.html">📚 总览与学习路线</a><button class="sidebar-collapse" id="sidebarCollapse" title="隐藏章节目录" aria-label="隐藏章节目录">«</button></div><nav class="nav-list"><div class="nav-group"><div class="nav-group-title">导览</div><a class="nav-link" href="00.html" data-file="00.html"><span class="nav-num">00</span><span class="nav-title">00 目录与学习路线</span></a></div><div class="nav-group"><div class="nav-group-title">第一部分 · 入门基础</div><a class="nav-link" href="01.html" data-file="01.html"><span class="nav-num">01</span><span class="nav-title">01 C++ 入门：从零写出第一个程序</span></a><a class="nav-link" href="02.html" data-file="02.html"><span class="nav-num">02</span><span class="nav-title">02 基本类型、变量与常量</span></a><a class="nav-link" href="03.html" data-file="03.html"><span class="nav-num">03</span><span class="nav-title">03 运算符与表达式</span></a><a class="nav-link" href="04.html" data-file="04.html"><span class="nav-num">04</span><span class="nav-title">04 语句与控制流</span></a><a class="nav-link" href="05.html" data-file="05.html"><span class="nav-num">05</span><span class="nav-title">05 函数</span></a><a class="nav-link" href="06.html" data-file="06.html"><span class="nav-num">06</span><span class="nav-title">06 数组与 C 风格字符串</span></a><a class="nav-link" href="07.html" data-file="07.html"><span class="nav-num">07</span><span class="nav-title">07 指针与引用</span></a><a class="nav-link" href="08.html" data-file="08.html"><span class="nav-num">08</span><span class="nav-title">08 作用域、存储期与对象生命周期（含静态局部变量与内部链接、作用域枚举 enum class）</span></a></div><div class="nav-group"><div class="nav-group-title">第二部分 · 面向对象</div><a class="nav-link" href="09.html" data-file="09.html"><span class="nav-num">09</span><span class="nav-title">09 类与对象基础（含访问控制、friend 友元、静态成员 static）</span></a><a class="nav-link" href="10.html" data-file="10.html"><span class="nav-num">10</span><span class="nav-title">10 构造函数与析构函数</span></a><a class="nav-link" href="11.html" data-file="11.html"><span class="nav-num">11</span><span class="nav-title">11 拷贝控制、移动语义与 Rule of 3/5/0（含右值引用、std::move / std::forward 完美转发）</span></a><a class="nav-link" href="12.html" data-file="12.html"><span class="nav-num">12</span><span class="nav-title">12 继承与多态（含虚继承解决菱形继承、final / override）</span></a><a class="nav-link" href="13.html" data-file="13.html"><span class="nav-num">13</span><span class="nav-title">13 运算符重载与类型转换（含 explicit 防止隐式转换、转换运算符；friend 作为运算符重载配套写法回指第 09 章）</span></a></div><div class="nav-group"><div class="nav-group-title">第三部分 · 泛型编程与标准库</div><a class="nav-link" href="14.html" data-file="14.html"><span class="nav-num">14</span><span class="nav-title">14 模板基础：函数模板与类模板（static assert 编译期断言从第 02 章直接引用，用于约束模板参数）</span></a><a class="nav-link" href="15.html" data-file="15.html"><span class="nav-num">15</span><span class="nav-title">15 模板进阶：特化、SFINAE、变参模板与 Concepts</span><span class="nav-badge">了</span></a><a class="nav-link" href="16.html" data-file="16.html"><span class="nav-num">16</span><span class="nav-title">16 STL 容器</span></a><a class="nav-link" href="17.html" data-file="17.html"><span class="nav-num">17</span><span class="nav-title">17 迭代器与算法（正式引入 lambda 表达式）</span></a><a class="nav-link" href="18.html" data-file="18.html"><span class="nav-num">18</span><span class="nav-title">18 智能指针与 RAII</span></a></div><div class="nav-group"><div class="nav-group-title">第四部分 · 语言机制</div><a class="nav-link" href="19.html" data-file="19.html"><span class="nav-num">19</span><span class="nav-title">19 异常处理（exception handling）</span></a><a class="nav-link" href="20.html" data-file="20.html"><span class="nav-num">20</span><span class="nav-title">20 文件流与格式化输出（进阶 IO）</span></a><a class="nav-link" href="21.html" data-file="21.html"><span class="nav-num">21</span><span class="nav-title">21 命名空间、预处理与头文件</span></a></div><div class="nav-group"><div class="nav-group-title">第五部分 · 拓展与进阶</div><a class="nav-link" href="22.html" data-file="22.html"><span class="nav-num">22</span><span class="nav-title">22 时间与随机：chrono、random</span><span class="nav-badge">了</span></a><a class="nav-link" href="23.html" data-file="23.html"><span class="nav-num">23</span><span class="nav-title">23 现代工具类型：optional、variant、any、filesystem</span><span class="nav-badge">了</span></a><a class="nav-link" href="24.html" data-file="24.html"><span class="nav-num">24</span><span class="nav-title">24 字符编码、本地化与正则表达式</span><span class="nav-badge">了</span></a><a class="nav-link" href="25.html" data-file="25.html"><span class="nav-num">25</span><span class="nav-title">25 并发与多线程</span><span class="nav-badge">了</span></a><a class="nav-link" href="26.html" data-file="26.html"><span class="nav-num">26</span><span class="nav-title">26 C++14/17/20/23 新特性速览</span><span class="nav-badge">了</span></a><a class="nav-link" href="27.html" data-file="27.html"><span class="nav-num">27</span><span class="nav-title">27 惯用法与设计模式：CRTP、PIMPL</span><span class="nav-badge">了</span></a><a class="nav-link" href="28.html" data-file="28.html"><span class="nav-num">28</span><span class="nav-title">28 语言语义与底层主题：as-if、零开销、UB、对齐、union</span><span class="nav-badge">了</span></a></div><div class="nav-group"><div class="nav-group-title">附录</div><a class="nav-link" href="29.html" data-file="29.html"><span class="nav-num">29</span><span class="nav-title">29 附录：C 与 C++ 差异对照</span><span class="nav-badge">了</span></a></div></nav><div class="sidebar-foot">C++ 学习手册 · 离线可用</div></aside>
+  <main class="content"><article class="article"><div class="article-meta"><a href="index.html">全部章节</a><span>/</span><span>20</span><span class="meta-badge core">核心章节</span></div><h1 id="h1">20 文件流与格式化输出（进阶 IO）<a class="heading-anchor" href="#h1" aria-label="锚点">#</a></h1>
+<blockquote>
+<p><strong>学习目标</strong></p>
+<ul>
+<li>掌握 <code>std::fstream</code> / <code>ifstream</code> / <code>ofstream</code> 的完整用法与打开模式；</li>
+<li>理解流状态（stream state）与错误检查；</li>
+<li>学会二进制读写与随机访问（<code>seekg</code> / <code>tellg</code> 等）；</li>
+<li>掌握格式化输出（操控器、<code>std::format</code> 简介）与自定义流插入运算符；</li>
+<li>理解 <code>iostream</code> 与 C 风格 <code>printf</code> 体系的差异。</li>
+</ul>
+</blockquote>
+<blockquote>
+<p><strong>约定</strong>：中文讲解，关键名词首次出现括注英文。代码建议用 <code>g++ -std=c++17 -Wall -Wextra -pedantic</code> 编译（涉及 <code>std::format</code> 的片段需 C++20）。</p>
+</blockquote>
+<blockquote>
+<p><strong>前置引用</strong>：第 06 章已给出 <code>std::fstream</code> 的&quot;快速上手&quot;（读写文本文件，够做练习和小工具）。本章是它的<strong>完整体系</strong>：流状态、二进制模式、随机访问、格式化。第 01 章用的是控制台 IO（<code>std::cout</code> / <code>std::cin</code>），本章聚焦文件流与格式化输出；第 13 章已讲过 <code>operator&lt;&lt;</code> 重载，本章会回指。</p>
+</blockquote>
+<hr>
+<h2 id="h2">20.1 流类体系回顾<a class="heading-anchor" href="#h2" aria-label="锚点">#</a></h2>
+<p><code>&lt;fstream&gt;</code> 提供了三个文件流类：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>类</th>
+<th>用途</th>
+<th>默认打开模式</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>std::ifstream</code></td>
+<td>读文件</td>
+<td><code>ios::in</code></td>
+</tr>
+<tr>
+<td><code>std::ofstream</code></td>
+<td>写文件</td>
+<td><code>ios::out</code>（会截断已有内容）</td>
+</tr>
+<tr>
+<td><code>std::fstream</code></td>
+<td>读写文件</td>
+<td><code>ios::in | ios::out</code></td>
+</tr>
+</tbody></table></div>
+<p>它们都派生自 <code>std::istream</code> / <code>std::ostream</code>，因此第 01 章的 <code>&lt;&lt;</code> / <code>&gt;&gt;</code>、<code>getline</code> 等用法对文件流同样适用。</p>
+<blockquote>
+<p><strong>出处</strong>：<a href="https://zh.cppreference.com/w/cpp/header/fstream" target="_blank" rel="noopener noreferrer"><code>&lt;fstream&gt;</code></a> · <a href="https://zh.cppreference.com/w/cpp/io/basic_fstream" target="_blank" rel="noopener noreferrer">std::basic_fstream</a></p>
+</blockquote>
+<hr>
+<h2 id="h3">20.2 打开模式（open mode）<a class="heading-anchor" href="#h3" aria-label="锚点">#</a></h2>
+<p>打开模式用 <code>std::ios</code> 中的标志位组合（用 <code>|</code> 按位或）：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>标志</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>ios::in</code></td>
+<td>读</td>
+</tr>
+<tr>
+<td><code>ios::out</code></td>
+<td>写</td>
+</tr>
+<tr>
+<td><code>ios::app</code></td>
+<td>追加（写在末尾）</td>
+</tr>
+<tr>
+<td><code>ios::trunc</code></td>
+<td>打开时清空（配合 <code>out</code> 时的默认行为）</td>
+</tr>
+<tr>
+<td><code>ios::binary</code></td>
+<td>二进制模式（不做文本转换，Windows 下关键）</td>
+</tr>
+<tr>
+<td><code>ios::ate</code></td>
+<td>打开后定位到末尾（at end）</td>
+</tr>
+</tbody></table></div>
+<pre><code class="language-cpp"><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;fstream&gt;</span></span>
+
+<span class="hljs-function">std::ofstream <span class="hljs-title">out</span><span class="hljs-params">(<span class="hljs-string">&quot;log.txt&quot;</span>, std::ios::app)</span></span>;          <span class="hljs-comment">// 追加写</span>
+<span class="hljs-function">std::fstream <span class="hljs-title">io</span><span class="hljs-params">(<span class="hljs-string">&quot;data.bin&quot;</span>, std::ios::in | std::ios::out | std::ios::binary)</span></span>;
+</code></pre><blockquote>
+<p><strong>考点 vs 工程</strong>：<code>ofstream</code> 默认带 <code>trunc</code>，&quot;打开文件写&quot;会清空原内容；想保留就用 <code>app</code> 或显式加 <code>in</code>。Windows 下文本模式会把 <code>\n</code> 转成 <code>\r\n</code>，读写二进制文件（图片、序列化数据）必须加 <code>ios::binary</code>，否则数据会被破坏。</p>
+</blockquote>
+<blockquote>
+<p><strong>出处</strong>：<a href="https://zh.cppreference.com/w/cpp/io/ios_base/openmode" target="_blank" rel="noopener noreferrer">std::ios_base::openmode</a></p>
+</blockquote>
+<hr>
+<h2 id="h4">20.3 流状态与错误检查<a class="heading-anchor" href="#h4" aria-label="锚点">#</a></h2>
+<p>流对象内部维护状态标志，可通过成员函数查询：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>函数</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>good()</code></td>
+<td>一切正常</td>
+</tr>
+<tr>
+<td><code>fail()</code></td>
+<td>上次操作失败（如读到类型不匹配）</td>
+</tr>
+<tr>
+<td><code>eof()</code></td>
+<td>已到达文件末尾</td>
+</tr>
+<tr>
+<td><code>bad()</code></td>
+<td>严重错误（如读写出错）</td>
+</tr>
+<tr>
+<td><code>operator bool()</code> / <code>!</code></td>
+<td>是否处于可用状态（等价于 <code>!fail()</code>）</td>
+</tr>
+</tbody></table></div>
+<p><strong>最常见的正确写法</strong>——把流对象直接放进条件里：</p>
+<pre><code class="language-cpp"><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;fstream&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;iostream&gt;</span></span>
+
+<span class="hljs-function">std::ifstream <span class="hljs-title">in</span><span class="hljs-params">(<span class="hljs-string">&quot;data.txt&quot;</span>)</span></span>;
+<span class="hljs-keyword">if</span> (!in) {                       <span class="hljs-comment">// 打开失败</span>
+    std::cerr &lt;&lt; <span class="hljs-string">&quot;cannot open file\n&quot;</span>;
+    <span class="hljs-keyword">return</span> <span class="hljs-number">1</span>;
+}
+<span class="hljs-type">int</span> x;
+<span class="hljs-keyword">while</span> (in &gt;&gt; x) {                <span class="hljs-comment">// 读到读不动为止（含 EOF 或类型不符）</span>
+    std::cout &lt;&lt; x &lt;&lt; <span class="hljs-string">&#x27;\n&#x27;</span>;
+}
+</code></pre><blockquote>
+<p><strong>考点（经典陷阱）</strong>：<strong>不要写 <code>while (!in.eof())</code></strong>。因为 <code>eof()</code> 只有在一次读取<strong>失败之后</strong>才置位，用它做循环条件会导致最后一次多处理一遍旧数据。正确做法是直接用 <code>while (in &gt;&gt; x)</code> 或 <code>while (std::getline(in, line))</code>。</p>
+</blockquote>
+<blockquote>
+<p><strong>出处</strong>：<a href="https://zh.cppreference.com/w/cpp/io/basic_ios" target="_blank" rel="noopener noreferrer">std::basic_ios::state</a> · <a href="https://zh.cppreference.com/w/cpp/io/ios_base/iostate" target="_blank" rel="noopener noreferrer">ios_base::iostate</a></p>
+</blockquote>
+<hr>
+<h2 id="h5">20.4 二进制读写<a class="heading-anchor" href="#h5" aria-label="锚点">#</a></h2>
+<p>二进制模式下用 <code>read</code> / <code>write</code> 按字节读写，配合 <code>gcount()</code> 获取实际读到的字节数：</p>
+<pre><code class="language-cpp"><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;fstream&gt;</span></span>
+
+<span class="hljs-keyword">struct</span> <span class="hljs-title class_">Record</span> { <span class="hljs-type">int</span> id; <span class="hljs-type">double</span> score; };
+
+Record r{<span class="hljs-number">1</span>, <span class="hljs-number">95.5</span>};
+<span class="hljs-function">std::ofstream <span class="hljs-title">out</span><span class="hljs-params">(<span class="hljs-string">&quot;rec.bin&quot;</span>, std::ios::binary)</span></span>;
+out.<span class="hljs-built_in">write</span>(<span class="hljs-keyword">reinterpret_cast</span>&lt;<span class="hljs-type">const</span> <span class="hljs-type">char</span>*&gt;(&amp;r), <span class="hljs-keyword">sizeof</span>(r));
+
+Record back{};
+<span class="hljs-function">std::ifstream <span class="hljs-title">in</span><span class="hljs-params">(<span class="hljs-string">&quot;rec.bin&quot;</span>, std::ios::binary)</span></span>;
+in.<span class="hljs-built_in">read</span>(<span class="hljs-keyword">reinterpret_cast</span>&lt;<span class="hljs-type">char</span>*&gt;(&amp;back), <span class="hljs-keyword">sizeof</span>(back));
+</code></pre><p><strong>含指针或容器成员的结构体不能这样 <code>write</code></strong>：例如 <code>struct S { std::string name; }</code>，<code>std::string</code> 内部只是指向堆内存的指针，直接写盘只存下地址值，读回时该地址早已失效（悬垂指针），内容根本没被保存。这类类型必须逐个成员显式序列化。</p>
+<blockquote>
+<p><strong>工程提醒</strong>：这种&quot;直接把结构体内存写盘&quot;的做法只对<strong>纯数据（POD）结构体</strong>、且在<strong>同一程序、同一平台、同一编译器</strong>下可靠——还涉及字节序（endian）、对齐与填充、<code>double</code> 表示差异，跨平台/长期存储应改用明确的序列化格式（如 JSON、protobuf）。这是 <code>*28 语言语义与底层主题</code> 会谈到的底层问题。</p>
+</blockquote>
+<blockquote>
+<p><strong>出处</strong>：<a href="https://zh.cppreference.com/w/cpp/io/basic_istream/read" target="_blank" rel="noopener noreferrer">std::basic_istream::read</a> · <a href="https://zh.cppreference.com/w/cpp/io/basic_ostream/write" target="_blank" rel="noopener noreferrer">std::basic_ostream::write</a></p>
+</blockquote>
+<hr>
+<h2 id="h6">20.5 随机访问<a class="heading-anchor" href="#h6" aria-label="锚点">#</a></h2>
+<p>文件流维护两个位置指针：读指针（<code>g</code>eting）与写指针（<code>p</code>utting）。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>函数</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>tellg()</code> / <code>tellp()</code></td>
+<td>返回当前读/写位置</td>
+</tr>
+<tr>
+<td><code>seekg(pos)</code> / <code>seekp(pos)</code></td>
+<td>移动到绝对位置</td>
+</tr>
+<tr>
+<td><code>seekg(offset, dir)</code></td>
+<td>相对 <code>dir</code> 移动，<code>dir</code> 为 <code>beg</code> / <code>cur</code> / <code>end</code></td>
+</tr>
+</tbody></table></div>
+<pre><code class="language-cpp"><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;fstream&gt;</span></span>
+
+<span class="hljs-function">std::fstream <span class="hljs-title">f</span><span class="hljs-params">(<span class="hljs-string">&quot;data.bin&quot;</span>, std::ios::in | std::ios::out | std::ios::binary)</span></span>;
+f.<span class="hljs-built_in">seekp</span>(<span class="hljs-number">0</span>, std::ios::end);            <span class="hljs-comment">// 移到末尾</span>
+<span class="hljs-keyword">auto</span> size = f.<span class="hljs-built_in">tellp</span>();                <span class="hljs-comment">// 得到文件字节数</span>
+f.<span class="hljs-built_in">seekg</span>(<span class="hljs-number">0</span>, std::ios::beg);            <span class="hljs-comment">// 回到开头读</span>
+</code></pre><blockquote>
+<p><strong>出处</strong>：<a href="https://zh.cppreference.com/w/cpp/io/basic_istream/seekg" target="_blank" rel="noopener noreferrer">std::basic_istream::seekg</a> · <a href="https://zh.cppreference.com/w/cpp/io/basic_ostream/seekp" target="_blank" rel="noopener noreferrer">std::basic_ostream::seekp</a></p>
+</blockquote>
+<hr>
+<h2 id="h7">20.6 格式化输出与操控器<a class="heading-anchor" href="#h7" aria-label="锚点">#</a></h2>
+<p><code>&lt;iomanip&gt;</code> 提供操控器（manipulator）调整输出格式：</p>
+<pre><code class="language-cpp"><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;iostream&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;iomanip&gt;</span></span>
+
+<span class="hljs-type">double</span> pi = <span class="hljs-number">3.14159265</span>;
+std::cout &lt;&lt; std::fixed &lt;&lt; std::<span class="hljs-built_in">setprecision</span>(<span class="hljs-number">2</span>) &lt;&lt; pi &lt;&lt; <span class="hljs-string">&#x27;\n&#x27;</span>;   <span class="hljs-comment">// 3.14</span>
+std::cout &lt;&lt; std::<span class="hljs-built_in">setw</span>(<span class="hljs-number">10</span>) &lt;&lt; std::<span class="hljs-built_in">setfill</span>(<span class="hljs-string">&#x27;*&#x27;</span>) &lt;&lt; <span class="hljs-number">42</span> &lt;&lt; <span class="hljs-string">&#x27;\n&#x27;</span>;   <span class="hljs-comment">// ********42</span>
+std::cout &lt;&lt; std::hex &lt;&lt; <span class="hljs-number">255</span> &lt;&lt; <span class="hljs-string">&#x27;\n&#x27;</span>;                            <span class="hljs-comment">// ff</span>
+</code></pre><div class="table-wrap"><table>
+<thead>
+<tr>
+<th>操控器</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>std::setw(n)</code></td>
+<td>设置下一个字段宽度（只作用一次）</td>
+</tr>
+<tr>
+<td><code>std::setprecision(n)</code></td>
+<td>精度</td>
+</tr>
+<tr>
+<td><code>std::fixed</code> / <code>std::scientific</code></td>
+<td>定点 / 科学计数法</td>
+</tr>
+<tr>
+<td><code>std::setfill(c)</code></td>
+<td>填充字符</td>
+</tr>
+<tr>
+<td><code>std::dec</code> / <code>std::hex</code> / <code>std::oct</code></td>
+<td>进制（<strong>持久生效</strong>）</td>
+</tr>
+</tbody></table></div>
+<blockquote>
+<p><strong>考点 vs 工程</strong>：<code>std::setw</code> 只对紧随其后的一个输出生效，而 <code>std::fixed</code>、<code>std::hex</code> 等会一直生效直到改回。格式化状态&quot;粘滞&quot;是常见困惑来源。</p>
+</blockquote>
+<p><strong>C++20 <code>std::format</code></strong>（<code>&lt;format&gt;</code>）：类型安全、<code>printf</code> 风格的现代替代，不建议与 iostream 混用：</p>
+<pre><code class="language-cpp"><span class="hljs-comment">// C++20</span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;format&gt;</span></span>
+std::string s = std::format(<span class="hljs-string">&quot;pi = {:.2f}, n = {}&quot;</span>, pi, <span class="hljs-number">42</span>);
+</code></pre><blockquote>
+<p><strong>出处</strong>：<a href="https://zh.cppreference.com/w/cpp/header/iomanip" target="_blank" rel="noopener noreferrer"><code>&lt;iomanip&gt;</code></a> · <a href="https://zh.cppreference.com/w/cpp/io/ios_base/fmtflags" target="_blank" rel="noopener noreferrer">Formatting flags</a> · <a href="https://zh.cppreference.com/w/cpp/utility/format/format" target="_blank" rel="noopener noreferrer">std::format</a></p>
+</blockquote>
+<hr>
+<h2 id="h8">20.7 自定义类型的流插入<a class="heading-anchor" href="#h8" aria-label="锚点">#</a></h2>
+<p>第 13 章已讲过 <code>operator&lt;&lt;</code> 重载。这里给出它与格式化结合的标准写法——作为<strong>非成员友元</strong>（friend）：</p>
+<pre><code class="language-cpp"><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;ostream&gt;</span></span>
+
+<span class="hljs-keyword">struct</span> <span class="hljs-title class_">Point</span> { <span class="hljs-type">int</span> x, y; };
+
+std::ostream&amp; <span class="hljs-keyword">operator</span>&lt;&lt;(std::ostream&amp; os, <span class="hljs-type">const</span> Point&amp; p) {
+    <span class="hljs-keyword">return</span> os &lt;&lt; <span class="hljs-string">&#x27;(&#x27;</span> &lt;&lt; p.x &lt;&lt; <span class="hljs-string">&quot;, &quot;</span> &lt;&lt; p.y &lt;&lt; <span class="hljs-string">&#x27;)&#x27;</span>;
+}
+</code></pre><p>返回 <code>std::ostream&amp;</code> 是为了支持链式输出 <code>std::cout &lt;&lt; p1 &lt;&lt; p2</code>。</p>
+<blockquote>
+<p><strong>出处</strong>：<a href="https://zh.cppreference.com/w/cpp/io/basic_ostream/operator_ltlt" target="_blank" rel="noopener noreferrer">std::ostream::operator&lt;&lt;</a> · <a href="https://zh.cppreference.com/w/cpp/language/operator_other" target="_blank" rel="noopener noreferrer">Stream insertion operator</a></p>
+</blockquote>
+<hr>
+<h2 id="h9">20.8 iostream 与 <code>printf</code> 体系<a class="heading-anchor" href="#h9" aria-label="锚点">#</a></h2>
+<p>第 01 章提到 <code>&lt;iostream&gt;</code> 与 C 风格 <code>&lt;cstdio&gt;</code> 是两套体系。默认二者同步（<code>std::ios::sync_with_stdio(true)</code>），混用不会乱序但会慢。追求性能时可关闭同步并解绑：</p>
+<pre><code class="language-cpp">std::ios::<span class="hljs-built_in">sync_with_stdio</span>(<span class="hljs-literal">false</span>);   <span class="hljs-comment">// 关闭与 C stdio 的同步</span>
+std::cin.<span class="hljs-built_in">tie</span>(<span class="hljs-literal">nullptr</span>);              <span class="hljs-comment">// 解绑 cin/cout，减少刷新</span>
+</code></pre><p>关闭后<strong>不要</strong>再混用 <code>printf</code> / <code>scanf</code> 与 <code>cout</code> / <code>cin</code>，否则输出顺序不确定。</p>
+<blockquote>
+<p><strong>出处</strong>：<a href="https://zh.cppreference.com/w/cpp/io/ios_base/sync_with_stdio" target="_blank" rel="noopener noreferrer">std::ios::sync_with_stdio</a> · <a href="https://zh.cppreference.com/w/cpp/io/basic_ios/tie" target="_blank" rel="noopener noreferrer">std::basic_ios::tie</a></p>
+</blockquote>
+<hr>
+<h2 id="h10">语法考点 vs 工程实践<a class="heading-anchor" href="#h10" aria-label="锚点">#</a></h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>考点</th>
+<th>工程实践</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>while (!in.eof())</code> 常被考</td>
+<td>一律 <code>while (in &gt;&gt; x)</code> / <code>while (getline(...))</code></td>
+</tr>
+<tr>
+<td>各种打开模式组合</td>
+<td>二进制数据必加 <code>ios::binary</code>；想保留内容用 <code>app</code></td>
+</tr>
+<tr>
+<td><code>setw</code> / <code>setprecision</code> 语法</td>
+<td>注意哪些操控器持久、哪些一次性；大量格式化用 <code>std::format</code>（C++20）</td>
+</tr>
+<tr>
+<td>结构体 <code>write</code> 内存</td>
+<td>跨平台存储用序列化格式，不直接写结构体内存</td>
+</tr>
+<tr>
+<td>混用 <code>cout</code> / <code>printf</code></td>
+<td>要么只用 iostream，关闭同步后绝不混用</td>
+</tr>
+</tbody></table></div>
+<hr>
+<h2 id="h11">本章小结<a class="heading-anchor" href="#h11" aria-label="锚点">#</a></h2>
+<ul>
+<li>三个文件流类：<code>ifstream</code>（读）、<code>ofstream</code>（写，默认截断）、<code>fstream</code>（读写）；打开模式用 <code>ios::</code> 标志组合。</li>
+<li>用 <code>if (!stream)</code> 检查打开是否成功；用 <code>while (stream &gt;&gt; x)</code> 读取，不用 <code>while (!eof())</code>。</li>
+<li>二进制读写用 <code>read</code> / <code>write</code> + <code>ios::binary</code>；随机访问用 <code>seekg</code> / <code>tellg</code> / <code>seekp</code> / <code>tellp</code>。</li>
+<li><code>&lt;iomanip&gt;</code> 操控器调格式：<code>setw</code> 一次性、<code>fixed</code>/<code>hex</code> 持久；C++20 有 <code>std::format</code>。</li>
+<li>自定义类型用非成员 <code>operator&lt;&lt;</code> 支持链式输出；关闭同步后不要混用两套 IO。</li>
+</ul>
+<hr>
+<h2 id="h12">练习<a class="heading-anchor" href="#h12" aria-label="锚点">#</a></h2>
+<ol>
+<li>写一个程序统计文本文件的行数与字符数，用 <code>while (std::getline(in, line))</code> 读取。</li>
+<li>用二进制模式把 <code>struct { std::string name; int age; }</code> 写成文件再读回——思考为什么&quot;直接 write 结构体&quot;对含 <code>std::string</code> 的结构体会失败（提示：<code>std::string</code> 内部是指针）。</li>
+<li>用 <code>seekg</code> / <code>tellg</code> 实现一个&quot;读取文件最后 10 行&quot;的函数。</li>
+<li>用 <code>std::setw</code> / <code>std::setfill</code> / <code>std::fixed</code> 打印一张对齐的表格。</li>
+</ol>
+<blockquote>
+<p><strong>本节主要出处汇总</strong>：<a href="https://zh.cppreference.com/w/cpp/header/fstream" target="_blank" rel="noopener noreferrer"><code>&lt;fstream&gt;</code></a> · <a href="https://zh.cppreference.com/w/cpp/io/ios_base/openmode" target="_blank" rel="noopener noreferrer">openmode</a> · <a href="https://zh.cppreference.com/w/cpp/io/basic_istream" target="_blank" rel="noopener noreferrer">basic_istream</a> · <a href="https://zh.cppreference.com/w/cpp/io/basic_ostream" target="_blank" rel="noopener noreferrer">basic_ostream</a> · <a href="https://zh.cppreference.com/w/cpp/header/iomanip" target="_blank" rel="noopener noreferrer"><code>&lt;iomanip&gt;</code></a></p>
+<p>内容依据 CppReference 整理，为便于学习做了顺序重排、删减与中文解释；如需权威完整表述请点击上述链接查阅原文。</p>
+</blockquote>
+</article><nav class="chapter-nav"><a class="chapter-nav-link prev" href="19.html"><span>← 上一篇</span><strong>19 异常处理（exception handling）</strong></a><a class="chapter-nav-link next" href="21.html"><span>下一篇 →</span><strong>21 命名空间、预处理与头文件</strong></a></nav></main>
+  <aside class="toc-panel"><div class="toc-title">本页目录</div><nav class="toc-list"><a href="#h2" class="toc-item toc-depth-2">20.1 流类体系回顾</a><a href="#h3" class="toc-item toc-depth-2">20.2 打开模式（open mode）</a><a href="#h4" class="toc-item toc-depth-2">20.3 流状态与错误检查</a><a href="#h5" class="toc-item toc-depth-2">20.4 二进制读写</a><a href="#h6" class="toc-item toc-depth-2">20.5 随机访问</a><a href="#h7" class="toc-item toc-depth-2">20.6 格式化输出与操控器</a><a href="#h8" class="toc-item toc-depth-2">20.7 自定义类型的流插入</a><a href="#h9" class="toc-item toc-depth-2">20.8 iostream 与 printf 体系</a><a href="#h10" class="toc-item toc-depth-2">语法考点 vs 工程实践</a><a href="#h11" class="toc-item toc-depth-2">本章小结</a><a href="#h12" class="toc-item toc-depth-2">练习</a></nav></aside>
+</div>
+<script src="assets/app.js"></script>
+</body>
+</html>

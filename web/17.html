@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="C++ 学习手册在线阅读版：按顺序整理的语言基础、面向对象、泛型编程与标准库、语言机制及进阶主题。">
+<title>17 迭代器与算法（正式引入 lambda 表达式） · C++ 学习手册</title>
+<link rel="stylesheet" href="assets/style.css">
+<script>try{var t=localStorage.getItem('cpp-theme');document.documentElement.dataset.theme=t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(e){document.documentElement.dataset.theme='light'}</script>
+<script>try{if(localStorage.getItem('cpp-sidebar-hidden')==='1')document.documentElement.classList.add('sidebar-hidden')}catch(e){}</script>
+<script async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@latest/lib/analytics.global.js"></script>
+</head>
+<body>
+<div class="progress" id="progress"></div>
+<header class="topbar">
+  <div class="topbar-inner">
+    <button class="icon-btn menu-btn" id="menuBtn" aria-label="打开目录">☰</button>
+    <a class="brand" href="index.html"><span class="brand-mark">C++</span><span>学习手册</span></a>
+    <div class="search-wrap">
+      <span class="search-icon">⌕</span>
+      <input id="searchInput" type="search" placeholder="搜索所有章节内容… 按 / 聚焦" autocomplete="off" spellcheck="false">
+      <kbd>/</kbd>
+      <div class="search-results" id="searchResults" hidden></div>
+    </div>
+    <button class="icon-btn sidebar-toggle" id="sidebarToggle" title="隐藏章节目录" aria-label="隐藏章节目录">隐藏目录</button>
+    <button class="icon-btn theme-btn" id="themeBtn" title="切换明暗主题" aria-label="切换明暗主题">◐</button>
+  </div>
+</header>
+<div class="mobile-overlay" id="mobileOverlay"></div>
+<div class="shell">
+  <aside class="sidebar" id="sidebar"><div class="sidebar-head"><a class="sidebar-home" href="index.html">📚 总览与学习路线</a><button class="sidebar-collapse" id="sidebarCollapse" title="隐藏章节目录" aria-label="隐藏章节目录">«</button></div><nav class="nav-list"><div class="nav-group"><div class="nav-group-title">导览</div><a class="nav-link" href="00.html" data-file="00.html"><span class="nav-num">00</span><span class="nav-title">00 目录与学习路线</span></a></div><div class="nav-group"><div class="nav-group-title">第一部分 · 入门基础</div><a class="nav-link" href="01.html" data-file="01.html"><span class="nav-num">01</span><span class="nav-title">01 C++ 入门：从零写出第一个程序</span></a><a class="nav-link" href="02.html" data-file="02.html"><span class="nav-num">02</span><span class="nav-title">02 基本类型、变量与常量</span></a><a class="nav-link" href="03.html" data-file="03.html"><span class="nav-num">03</span><span class="nav-title">03 运算符与表达式</span></a><a class="nav-link" href="04.html" data-file="04.html"><span class="nav-num">04</span><span class="nav-title">04 语句与控制流</span></a><a class="nav-link" href="05.html" data-file="05.html"><span class="nav-num">05</span><span class="nav-title">05 函数</span></a><a class="nav-link" href="06.html" data-file="06.html"><span class="nav-num">06</span><span class="nav-title">06 数组与 C 风格字符串</span></a><a class="nav-link" href="07.html" data-file="07.html"><span class="nav-num">07</span><span class="nav-title">07 指针与引用</span></a><a class="nav-link" href="08.html" data-file="08.html"><span class="nav-num">08</span><span class="nav-title">08 作用域、存储期与对象生命周期（含静态局部变量与内部链接、作用域枚举 enum class）</span></a></div><div class="nav-group"><div class="nav-group-title">第二部分 · 面向对象</div><a class="nav-link" href="09.html" data-file="09.html"><span class="nav-num">09</span><span class="nav-title">09 类与对象基础（含访问控制、friend 友元、静态成员 static）</span></a><a class="nav-link" href="10.html" data-file="10.html"><span class="nav-num">10</span><span class="nav-title">10 构造函数与析构函数</span></a><a class="nav-link" href="11.html" data-file="11.html"><span class="nav-num">11</span><span class="nav-title">11 拷贝控制、移动语义与 Rule of 3/5/0（含右值引用、std::move / std::forward 完美转发）</span></a><a class="nav-link" href="12.html" data-file="12.html"><span class="nav-num">12</span><span class="nav-title">12 继承与多态（含虚继承解决菱形继承、final / override）</span></a><a class="nav-link" href="13.html" data-file="13.html"><span class="nav-num">13</span><span class="nav-title">13 运算符重载与类型转换（含 explicit 防止隐式转换、转换运算符；friend 作为运算符重载配套写法回指第 09 章）</span></a></div><div class="nav-group"><div class="nav-group-title">第三部分 · 泛型编程与标准库</div><a class="nav-link" href="14.html" data-file="14.html"><span class="nav-num">14</span><span class="nav-title">14 模板基础：函数模板与类模板（static assert 编译期断言从第 02 章直接引用，用于约束模板参数）</span></a><a class="nav-link" href="15.html" data-file="15.html"><span class="nav-num">15</span><span class="nav-title">15 模板进阶：特化、SFINAE、变参模板与 Concepts</span><span class="nav-badge">了</span></a><a class="nav-link" href="16.html" data-file="16.html"><span class="nav-num">16</span><span class="nav-title">16 STL 容器</span></a><a class="nav-link" href="17.html" data-file="17.html"><span class="nav-num">17</span><span class="nav-title">17 迭代器与算法（正式引入 lambda 表达式）</span></a><a class="nav-link" href="18.html" data-file="18.html"><span class="nav-num">18</span><span class="nav-title">18 智能指针与 RAII</span></a></div><div class="nav-group"><div class="nav-group-title">第四部分 · 语言机制</div><a class="nav-link" href="19.html" data-file="19.html"><span class="nav-num">19</span><span class="nav-title">19 异常处理（exception handling）</span></a><a class="nav-link" href="20.html" data-file="20.html"><span class="nav-num">20</span><span class="nav-title">20 文件流与格式化输出（进阶 IO）</span></a><a class="nav-link" href="21.html" data-file="21.html"><span class="nav-num">21</span><span class="nav-title">21 命名空间、预处理与头文件</span></a></div><div class="nav-group"><div class="nav-group-title">第五部分 · 拓展与进阶</div><a class="nav-link" href="22.html" data-file="22.html"><span class="nav-num">22</span><span class="nav-title">22 时间与随机：chrono、random</span><span class="nav-badge">了</span></a><a class="nav-link" href="23.html" data-file="23.html"><span class="nav-num">23</span><span class="nav-title">23 现代工具类型：optional、variant、any、filesystem</span><span class="nav-badge">了</span></a><a class="nav-link" href="24.html" data-file="24.html"><span class="nav-num">24</span><span class="nav-title">24 字符编码、本地化与正则表达式</span><span class="nav-badge">了</span></a><a class="nav-link" href="25.html" data-file="25.html"><span class="nav-num">25</span><span class="nav-title">25 并发与多线程</span><span class="nav-badge">了</span></a><a class="nav-link" href="26.html" data-file="26.html"><span class="nav-num">26</span><span class="nav-title">26 C++14/17/20/23 新特性速览</span><span class="nav-badge">了</span></a><a class="nav-link" href="27.html" data-file="27.html"><span class="nav-num">27</span><span class="nav-title">27 惯用法与设计模式：CRTP、PIMPL</span><span class="nav-badge">了</span></a><a class="nav-link" href="28.html" data-file="28.html"><span class="nav-num">28</span><span class="nav-title">28 语言语义与底层主题：as-if、零开销、UB、对齐、union</span><span class="nav-badge">了</span></a></div><div class="nav-group"><div class="nav-group-title">附录</div><a class="nav-link" href="29.html" data-file="29.html"><span class="nav-num">29</span><span class="nav-title">29 附录：C 与 C++ 差异对照</span><span class="nav-badge">了</span></a></div></nav><div class="sidebar-foot">C++ 学习手册 · 离线可用</div></aside>
+  <main class="content"><article class="article"><div class="article-meta"><a href="index.html">全部章节</a><span>/</span><span>17</span><span class="meta-badge core">核心章节</span></div><h1 id="h1">17 迭代器与算法（正式引入 lambda 表达式）<a class="heading-anchor" href="#h1" aria-label="锚点">#</a></h1>
+<blockquote>
+<p><strong>学习目标</strong></p>
+<ul>
+<li>理解迭代器（iterator）的概念与分类，掌握基本用法；</li>
+<li>掌握常用算法：<code>std::find</code> / <code>sort</code> / <code>for_each</code> / <code>count</code> / <code>copy</code> 等；</li>
+<li>正式引入 <strong>lambda 表达式</strong>（lambda expression），掌握它作为算法谓词的写法；</li>
+<li>理解迭代器失效（iterator invalidation）与算法中的常见陷阱；</li>
+<li>了解 C++20 ranges（范围库）的方向。</li>
+</ul>
+</blockquote>
+<blockquote>
+<p><strong>约定</strong>：本文用中文讲解，关键术语首次出现时用括号标注英文。所有代码均可直接编译运行；&quot;考点&quot;表示考试常考但工程中未必推荐。</p>
+</blockquote>
+<blockquote>
+<p><strong>前置引用</strong>：本章承接第 16 章容器（<code>begin()</code> / <code>end()</code>）、第 06 章范围 <code>for</code>（其展开依赖迭代器）、第 14 章模板（算法都是函数模板）。lambda 虽是语言特性，但它的主要价值在&quot;作为算法回调&quot;，故按目录安排在本章正式引入——第 02 章未预告，这里第一次讲。函数对象（<code>operator()</code>，第 13 章）是 lambda 的底层原型。</p>
+</blockquote>
+<hr>
+<h2 id="h2">17.1 迭代器（iterator）概念<a class="heading-anchor" href="#h2" aria-label="锚点">#</a></h2>
+<p>**迭代器（iterator）**是&quot;能遍历容器元素的对象&quot;，行为类似指针——支持 <code>*</code> 解引用、<code>++</code> 前进、<code>==</code> 比较。它是容器与算法之间的桥梁。</p>
+<pre><code class="language-cpp"><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;vector&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;iostream&gt;</span></span>
+
+std::vector&lt;<span class="hljs-type">int</span>&gt; v{<span class="hljs-number">1</span>, <span class="hljs-number">2</span>, <span class="hljs-number">3</span>};
+<span class="hljs-keyword">for</span> (<span class="hljs-keyword">auto</span> it = v.<span class="hljs-built_in">begin</span>(); it != v.<span class="hljs-built_in">end</span>(); ++it) {
+    std::cout &lt;&lt; *it &lt;&lt; <span class="hljs-string">&#x27; &#x27;</span>;          <span class="hljs-comment">// 1 2 3</span>
+}
+</code></pre><ul>
+<li><code>v.begin()</code>：指向第一个元素；<code>v.end()</code>：<strong>尾后迭代器</strong>（past-the-end），指向最后一个元素之后的位置，<strong>不能解引用</strong>；</li>
+<li><code>auto it</code>：迭代器类型通常很长，用 <code>auto</code>（第 02 章）推导；</li>
+<li>迭代器用半开区间 <code>[begin, end)</code> 表示范围——这是 STL 的通用约定。</li>
+</ul>
+<p><strong>迭代器分类（了解）</strong>：输入/输出迭代器、前向迭代器、双向迭代器、随机访问迭代器——能力依次增强。算法对迭代器有最低要求（如 <code>std::sort</code> 要求随机访问迭代器），具体见各算法文档。</p>
+<blockquote>
+<p><strong>出处</strong>：<a href="https://zh.cppreference.com/w/cpp/iterator" target="_blank" rel="noopener noreferrer">Iterator library</a>、<a href="https://zh.cppreference.com/w/cpp/iterator#Iterator_concepts" target="_blank" rel="noopener noreferrer">Iterator concepts</a></p>
+</blockquote>
+<hr>
+<h2 id="h3">17.2 常用算法<a class="heading-anchor" href="#h3" aria-label="锚点">#</a></h2>
+<p>算法在 <code>&lt;algorithm&gt;</code>（部分在 <code>&lt;numeric&gt;</code>），都是作用于迭代器范围的函数模板。</p>
+<pre><code class="language-cpp"><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;algorithm&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;vector&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;iostream&gt;</span></span>
+
+std::vector&lt;<span class="hljs-type">int</span>&gt; v{<span class="hljs-number">5</span>, <span class="hljs-number">2</span>, <span class="hljs-number">8</span>, <span class="hljs-number">1</span>};
+
+std::<span class="hljs-built_in">sort</span>(v.<span class="hljs-built_in">begin</span>(), v.<span class="hljs-built_in">end</span>());                 <span class="hljs-comment">// 排序：1 2 5 8</span>
+<span class="hljs-keyword">auto</span> it = std::<span class="hljs-built_in">find</span>(v.<span class="hljs-built_in">begin</span>(), v.<span class="hljs-built_in">end</span>(), <span class="hljs-number">5</span>);    <span class="hljs-comment">// 查找</span>
+<span class="hljs-keyword">if</span> (it != v.<span class="hljs-built_in">end</span>()) std::cout &lt;&lt; <span class="hljs-string">&quot;found\n&quot;</span>;
+
+<span class="hljs-type">int</span> cnt = std::<span class="hljs-built_in">count</span>(v.<span class="hljs-built_in">begin</span>(), v.<span class="hljs-built_in">end</span>(), <span class="hljs-number">2</span>);   <span class="hljs-comment">// 计数</span>
+std::<span class="hljs-built_in">reverse</span>(v.<span class="hljs-built_in">begin</span>(), v.<span class="hljs-built_in">end</span>());              <span class="hljs-comment">// 反转</span>
+</code></pre><div class="table-wrap"><table>
+<thead>
+<tr>
+<th>算法</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>std::find</code> / <code>std::find_if</code></td>
+<td>查找（值 / 条件）</td>
+</tr>
+<tr>
+<td><code>std::count</code> / <code>std::count_if</code></td>
+<td>计数</td>
+</tr>
+<tr>
+<td><code>std::sort</code></td>
+<td>排序</td>
+</tr>
+<tr>
+<td><code>std::for_each</code></td>
+<td>对每个元素执行操作</td>
+</tr>
+<tr>
+<td><code>std::copy</code> / <code>std::transform</code></td>
+<td>复制 / 变换</td>
+</tr>
+<tr>
+<td><code>std::max_element</code> / <code>std::min_element</code></td>
+<td>最大 / 最小元素</td>
+</tr>
+</tbody></table></div>
+<p><strong>核心优势</strong>：算法不依赖具体容器——同一算法能用于 <code>vector</code>、<code>array</code>、<code>string</code> 等，只要迭代器满足要求。这正是 STL&quot;容器-算法-迭代器分离&quot;的设计。</p>
+<p><code>std::sort</code> 要求随机访问迭代器，因此能用于 <code>vector</code>、<code>array</code>、<code>string</code>，不能用于 <code>list</code>（链表，用 <code>list.sort()</code> 成员函数）。</p>
+<blockquote>
+<p><strong>出处</strong>：<a href="https://zh.cppreference.com/w/cpp/algorithm" target="_blank" rel="noopener noreferrer">Algorithms library</a>、<a href="https://zh.cppreference.com/w/cpp/algorithm/sort" target="_blank" rel="noopener noreferrer">std::sort</a></p>
+</blockquote>
+<hr>
+<h2 id="h4">17.3 Lambda 表达式 ⭐（正式引入）<a class="heading-anchor" href="#h4" aria-label="锚点">#</a></h2>
+<p>很多算法需要传入&quot;条件&quot;或&quot;操作&quot;（谓词，predicate）。C++11 的 <strong>lambda 表达式</strong>提供了最简洁的写法——它本质是编译器生成的一个匿名函数对象（第 13 章 <code>operator()</code>）。</p>
+<p>完整语法：</p>
+<pre><code class="language-cpp">[捕获列表](参数列表) -&gt; 返回类型 { 函数体 }
+</code></pre><p>最简形式：<code>[](int x) { return x &gt; 0; }</code></p>
+<p>作为算法谓词：</p>
+<pre><code class="language-cpp"><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;algorithm&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;vector&gt;</span></span>
+
+std::vector&lt;<span class="hljs-type">int</span>&gt; v{<span class="hljs-number">1</span>, <span class="hljs-number">-2</span>, <span class="hljs-number">3</span>, <span class="hljs-number">-4</span>};
+<span class="hljs-type">int</span> pos = std::<span class="hljs-built_in">count_if</span>(v.<span class="hljs-built_in">begin</span>(), v.<span class="hljs-built_in">end</span>(),
+    [](<span class="hljs-type">int</span> x) { <span class="hljs-keyword">return</span> x &gt; <span class="hljs-number">0</span>; });               <span class="hljs-comment">// 3</span>
+</code></pre><p><strong>捕获列表（capture）</strong>：让 lambda 访问外部局部变量：</p>
+<pre><code class="language-cpp"><span class="hljs-type">int</span> threshold = <span class="hljs-number">10</span>;
+<span class="hljs-keyword">auto</span> big = [threshold](<span class="hljs-type">int</span> x) { <span class="hljs-keyword">return</span> x &gt; threshold; };   <span class="hljs-comment">// 按值捕获</span>
+<span class="hljs-keyword">auto</span> big2 = [&amp;threshold](<span class="hljs-type">int</span> x) { <span class="hljs-keyword">return</span> x &gt; threshold; };  <span class="hljs-comment">// 按引用捕获</span>
+</code></pre><ul>
+<li><code>[=]</code>：按值捕获所有用到的外部变量；</li>
+<li><code>[&amp;]</code>：按引用捕获所有用到的外部变量；</li>
+<li>工程建议：<strong>显式列出要捕获的变量</strong>（如 <code>[threshold]</code>），避免 <code>[=]</code>/<code>[&amp;]</code> 捕获过多导致悬垂引用或不易察觉的依赖。</li>
+</ul>
+<p><strong>返回类型</strong>：多数情况可省略（编译器从 <code>return</code> 推导）；有多种返回路径且类型不一致时需显式写 <code>-&gt; 类型</code>。</p>
+<p><strong><code>mutable</code></strong>：按值捕获的变量默认在 lambda 内是只读的，加 <code>mutable</code> 可修改副本（不影响外部变量）。</p>
+<blockquote>
+<p><strong>出处</strong>：<a href="https://zh.cppreference.com/w/cpp/language/lambda" target="_blank" rel="noopener noreferrer">Lambda expressions</a></p>
+</blockquote>
+<hr>
+<h2 id="h5">17.4 <code>auto</code> 与 lambda 的搭配<a class="heading-anchor" href="#h5" aria-label="锚点">#</a></h2>
+<p>lambda 的类型是编译器生成的、无法手写名字的唯一类型，所以保存 lambda 通常用 <code>auto</code>（第 02 章）：</p>
+<pre><code class="language-cpp"><span class="hljs-keyword">auto</span> cmp = [](<span class="hljs-type">int</span> a, <span class="hljs-type">int</span> b) { <span class="hljs-keyword">return</span> a &gt; b; };
+std::<span class="hljs-built_in">sort</span>(v.<span class="hljs-built_in">begin</span>(), v.<span class="hljs-built_in">end</span>(), cmp);            <span class="hljs-comment">// 自定义排序规则</span>
+</code></pre><p>这正是 <code>auto</code> 在现代 C++ 中&quot;必需&quot;而非&quot;便利&quot;的典型场景——lambda 的类型只能靠 <code>auto</code> 保存。</p>
+<pre><code class="language-cpp"><span class="hljs-keyword">struct</span> <span class="hljs-title class_">Person</span> { std::string name; <span class="hljs-type">int</span> age; };
+std::vector&lt;Person&gt; people;
+std::<span class="hljs-built_in">sort</span>(people.<span class="hljs-built_in">begin</span>(), people.<span class="hljs-built_in">end</span>(),
+    [](<span class="hljs-type">const</span> Person&amp; a, <span class="hljs-type">const</span> Person&amp; b) { <span class="hljs-keyword">return</span> a.age &lt; b.age; });
+</code></pre><blockquote>
+<p><strong>出处</strong>：<a href="https://zh.cppreference.com/w/cpp/language/lambda" target="_blank" rel="noopener noreferrer">Lambda expressions</a>、<a href="https://zh.cppreference.com/w/cpp/language/auto" target="_blank" rel="noopener noreferrer">auto specifier</a></p>
+</blockquote>
+<hr>
+<h2 id="h6">17.5 迭代器失效（iterator invalidation）<a class="heading-anchor" href="#h6" aria-label="锚点">#</a></h2>
+<p>容器结构变化后，之前保存的迭代器/引用可能失效——继续使用是 UB。规则因容器而异：</p>
+<ul>
+<li><code>std::vector</code>：插入/删除可能使<strong>所有</strong>迭代器/引用失效（扩容时）；<code>push_back</code> 未扩容时，仅 <code>end()</code> 失效；</li>
+<li><code>std::map</code> / <code>std::set</code>：插入不使已有迭代器失效；删除只使指向被删元素的迭代器失效；</li>
+<li><code>std::string</code>：类似 <code>vector</code>。</li>
+</ul>
+<p>安全做法：</p>
+<ol>
+<li>遍历中不要修改容器结构；确需删除用&quot;erase-remove 惯用法&quot;（C++20 用 <code>std::erase</code>）；</li>
+<li>迭代器的有效期尽量短，用完即弃；</li>
+<li>警惕返回迭代器/引用的函数——容器一变就可能悬垂。</li>
+</ol>
+<blockquote>
+<p><strong>出处</strong>：<a href="https://zh.cppreference.com/w/cpp/container#Iterator_invalidation" target="_blank" rel="noopener noreferrer">Iterator invalidation</a></p>
+</blockquote>
+<hr>
+<h2 id="h7">17.6 C++20 Ranges 简介（了解）<a class="heading-anchor" href="#h7" aria-label="锚点">#</a></h2>
+<p>传统算法每次都要写 <code>v.begin(), v.end()</code>，冗长且组合困难。C++20 的**范围库（ranges）**让算法直接作用于容器，并能用管道（pipeline）组合：</p>
+<pre><code class="language-cpp"><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;ranges&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;algorithm&gt;</span></span>
+
+<span class="hljs-keyword">auto</span> even = [](<span class="hljs-type">int</span> x) { <span class="hljs-keyword">return</span> x % <span class="hljs-number">2</span> == <span class="hljs-number">0</span>; };
+<span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> x : v | std::views::<span class="hljs-built_in">filter</span>(even) | std::views::<span class="hljs-built_in">take</span>(<span class="hljs-number">3</span>)) {
+    std::cout &lt;&lt; x &lt;&lt; <span class="hljs-string">&#x27; &#x27;</span>;
+}
+</code></pre><p><code>std::views::filter</code>、<code>take</code> 是惰性视图（view），不复制元素、按需计算。Ranges 是现代 C++ 的重要方向，初学只需知道它存在、解决什么问题，实际使用可等熟悉传统算法之后。</p>
+<blockquote>
+<p><strong>出处</strong>：<a href="https://zh.cppreference.com/w/cpp/ranges" target="_blank" rel="noopener noreferrer">Ranges library</a></p>
+</blockquote>
+<hr>
+<h2 id="h8">语法考点 vs 工程实践<a class="heading-anchor" href="#h8" aria-label="锚点">#</a></h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>议题</th>
+<th>语法上</th>
+<th>工程中</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>[begin, end)</code> 半开区间</td>
+<td>标准约定</td>
+<td>记住尾后不可解引用，避免越界</td>
+</tr>
+<tr>
+<td>手写循环 vs 标准算法</td>
+<td>都合法</td>
+<td>优先算法，意图清晰且不易出错</td>
+</tr>
+<tr>
+<td><code>[=]</code> / <code>[&amp;]</code> 全捕获</td>
+<td>简洁</td>
+<td>显式列出捕获变量，避免悬垂引用</td>
+</tr>
+<tr>
+<td>lambda 保存用 <code>auto</code></td>
+<td>必须（类型无名）</td>
+<td>这是 auto 的典型刚需场景</td>
+</tr>
+<tr>
+<td>遍历中修改容器</td>
+<td>能编译</td>
+<td>迭代器失效、UB，避免</td>
+</tr>
+<tr>
+<td><code>std::sort</code> 用于 <code>list</code></td>
+<td>编译失败</td>
+<td>用 <code>list.sort()</code>；按容器能力选算法</td>
+</tr>
+</tbody></table></div>
+<hr>
+<h2 id="h9">本章小结<a class="heading-anchor" href="#h9" aria-label="锚点">#</a></h2>
+<ul>
+<li>迭代器是容器与算法的桥梁，用 <code>[begin, end)</code> 半开区间表示范围，<code>end()</code> 不可解引用。</li>
+<li>STL 算法作用于迭代器范围，同一算法可用于多种容器；<code>sort</code> 要求随机访问迭代器。</li>
+<li>lambda 是匿名函数对象，作为算法谓词的默认写法；捕获列表决定如何访问外部变量，建议显式列出。</li>
+<li>lambda 类型无名，必须用 <code>auto</code> 保存——这是 <code>auto</code> 的刚需场景。</li>
+<li>容器变化可能导致迭代器失效，遍历中不要改结构。</li>
+<li>C++20 ranges 让算法直接作用于容器并可管道组合，了解即可。</li>
+</ul>
+<hr>
+<h2 id="h10">练习<a class="heading-anchor" href="#h10" aria-label="锚点">#</a></h2>
+<ol>
+<li>用 <code>std::find</code> 查找 <code>vector</code> 中某值，找到后打印其位置（<code>it - v.begin()</code>）。</li>
+<li>用 <code>std::sort</code> 对 <code>std::vector&lt;int&gt;</code> 排序，再传入一个 lambda 让它降序排列。</li>
+<li>用 <code>std::count_if</code> 配合 lambda 统计 <code>vector</code> 中偶数个数。</li>
+<li>用捕获列表写 lambda：外部定义 <code>int limit</code>，lambda 统计大于 <code>limit</code> 的元素，分别用按值 <code>[limit]</code> 与按引用 <code>[&amp;limit]</code> 捕获，修改 <code>limit</code> 后观察差异。</li>
+<li>解释为什么在遍历 <code>vector</code> 的同时 <code>push_back</code> 可能导致 UB（提示：迭代器失效与扩容）。</li>
+</ol>
+<hr>
+<blockquote>
+<p><strong>本节主要出处汇总</strong>：<a href="https://zh.cppreference.com/w/cpp/iterator" target="_blank" rel="noopener noreferrer">Iterator library</a> · <a href="https://zh.cppreference.com/w/cpp/algorithm" target="_blank" rel="noopener noreferrer">Algorithms library</a> · <a href="https://zh.cppreference.com/w/cpp/algorithm/sort" target="_blank" rel="noopener noreferrer">std::sort</a> · <a href="https://zh.cppreference.com/w/cpp/language/lambda" target="_blank" rel="noopener noreferrer">Lambda expressions</a> · <a href="https://zh.cppreference.com/w/cpp/container#Iterator_invalidation" target="_blank" rel="noopener noreferrer">Iterator invalidation（容器库汇总表）</a> · <a href="https://zh.cppreference.com/w/cpp/ranges" target="_blank" rel="noopener noreferrer">Ranges library</a></p>
+<p>内容依据 CppReference 整理，为便于学习做了顺序重排、删减与中文解释；如需权威完整表述请点击上述链接查阅原文。</p>
+</blockquote>
+</article><nav class="chapter-nav"><a class="chapter-nav-link prev" href="16.html"><span>← 上一篇</span><strong>16 STL 容器</strong></a><a class="chapter-nav-link next" href="18.html"><span>下一篇 →</span><strong>18 智能指针与 RAII</strong></a></nav></main>
+  <aside class="toc-panel"><div class="toc-title">本页目录</div><nav class="toc-list"><a href="#h2" class="toc-item toc-depth-2">17.1 迭代器（iterator）概念</a><a href="#h3" class="toc-item toc-depth-2">17.2 常用算法</a><a href="#h4" class="toc-item toc-depth-2">17.3 Lambda 表达式 ⭐（正式引入）</a><a href="#h5" class="toc-item toc-depth-2">17.4 auto 与 lambda 的搭配</a><a href="#h6" class="toc-item toc-depth-2">17.5 迭代器失效（iterator invalidation）</a><a href="#h7" class="toc-item toc-depth-2">17.6 C++20 Ranges 简介（了解）</a><a href="#h8" class="toc-item toc-depth-2">语法考点 vs 工程实践</a><a href="#h9" class="toc-item toc-depth-2">本章小结</a><a href="#h10" class="toc-item toc-depth-2">练习</a></nav></aside>
+</div>
+<script src="assets/app.js"></script>
+</body>
+</html>

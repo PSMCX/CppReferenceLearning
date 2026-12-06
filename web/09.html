@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="C++ 学习手册在线阅读版：按顺序整理的语言基础、面向对象、泛型编程与标准库、语言机制及进阶主题。">
+<title>09 类与对象基础（含访问控制、friend 友元、静态成员 static） · C++ 学习手册</title>
+<link rel="stylesheet" href="assets/style.css">
+<script>try{var t=localStorage.getItem('cpp-theme');document.documentElement.dataset.theme=t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(e){document.documentElement.dataset.theme='light'}</script>
+<script>try{if(localStorage.getItem('cpp-sidebar-hidden')==='1')document.documentElement.classList.add('sidebar-hidden')}catch(e){}</script>
+<script async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@latest/lib/analytics.global.js"></script>
+</head>
+<body>
+<div class="progress" id="progress"></div>
+<header class="topbar">
+  <div class="topbar-inner">
+    <button class="icon-btn menu-btn" id="menuBtn" aria-label="打开目录">☰</button>
+    <a class="brand" href="index.html"><span class="brand-mark">C++</span><span>学习手册</span></a>
+    <div class="search-wrap">
+      <span class="search-icon">⌕</span>
+      <input id="searchInput" type="search" placeholder="搜索所有章节内容… 按 / 聚焦" autocomplete="off" spellcheck="false">
+      <kbd>/</kbd>
+      <div class="search-results" id="searchResults" hidden></div>
+    </div>
+    <button class="icon-btn sidebar-toggle" id="sidebarToggle" title="隐藏章节目录" aria-label="隐藏章节目录">隐藏目录</button>
+    <button class="icon-btn theme-btn" id="themeBtn" title="切换明暗主题" aria-label="切换明暗主题">◐</button>
+  </div>
+</header>
+<div class="mobile-overlay" id="mobileOverlay"></div>
+<div class="shell">
+  <aside class="sidebar" id="sidebar"><div class="sidebar-head"><a class="sidebar-home" href="index.html">📚 总览与学习路线</a><button class="sidebar-collapse" id="sidebarCollapse" title="隐藏章节目录" aria-label="隐藏章节目录">«</button></div><nav class="nav-list"><div class="nav-group"><div class="nav-group-title">导览</div><a class="nav-link" href="00.html" data-file="00.html"><span class="nav-num">00</span><span class="nav-title">00 目录与学习路线</span></a></div><div class="nav-group"><div class="nav-group-title">第一部分 · 入门基础</div><a class="nav-link" href="01.html" data-file="01.html"><span class="nav-num">01</span><span class="nav-title">01 C++ 入门：从零写出第一个程序</span></a><a class="nav-link" href="02.html" data-file="02.html"><span class="nav-num">02</span><span class="nav-title">02 基本类型、变量与常量</span></a><a class="nav-link" href="03.html" data-file="03.html"><span class="nav-num">03</span><span class="nav-title">03 运算符与表达式</span></a><a class="nav-link" href="04.html" data-file="04.html"><span class="nav-num">04</span><span class="nav-title">04 语句与控制流</span></a><a class="nav-link" href="05.html" data-file="05.html"><span class="nav-num">05</span><span class="nav-title">05 函数</span></a><a class="nav-link" href="06.html" data-file="06.html"><span class="nav-num">06</span><span class="nav-title">06 数组与 C 风格字符串</span></a><a class="nav-link" href="07.html" data-file="07.html"><span class="nav-num">07</span><span class="nav-title">07 指针与引用</span></a><a class="nav-link" href="08.html" data-file="08.html"><span class="nav-num">08</span><span class="nav-title">08 作用域、存储期与对象生命周期（含静态局部变量与内部链接、作用域枚举 enum class）</span></a></div><div class="nav-group"><div class="nav-group-title">第二部分 · 面向对象</div><a class="nav-link" href="09.html" data-file="09.html"><span class="nav-num">09</span><span class="nav-title">09 类与对象基础（含访问控制、friend 友元、静态成员 static）</span></a><a class="nav-link" href="10.html" data-file="10.html"><span class="nav-num">10</span><span class="nav-title">10 构造函数与析构函数</span></a><a class="nav-link" href="11.html" data-file="11.html"><span class="nav-num">11</span><span class="nav-title">11 拷贝控制、移动语义与 Rule of 3/5/0（含右值引用、std::move / std::forward 完美转发）</span></a><a class="nav-link" href="12.html" data-file="12.html"><span class="nav-num">12</span><span class="nav-title">12 继承与多态（含虚继承解决菱形继承、final / override）</span></a><a class="nav-link" href="13.html" data-file="13.html"><span class="nav-num">13</span><span class="nav-title">13 运算符重载与类型转换（含 explicit 防止隐式转换、转换运算符；friend 作为运算符重载配套写法回指第 09 章）</span></a></div><div class="nav-group"><div class="nav-group-title">第三部分 · 泛型编程与标准库</div><a class="nav-link" href="14.html" data-file="14.html"><span class="nav-num">14</span><span class="nav-title">14 模板基础：函数模板与类模板（static assert 编译期断言从第 02 章直接引用，用于约束模板参数）</span></a><a class="nav-link" href="15.html" data-file="15.html"><span class="nav-num">15</span><span class="nav-title">15 模板进阶：特化、SFINAE、变参模板与 Concepts</span><span class="nav-badge">了</span></a><a class="nav-link" href="16.html" data-file="16.html"><span class="nav-num">16</span><span class="nav-title">16 STL 容器</span></a><a class="nav-link" href="17.html" data-file="17.html"><span class="nav-num">17</span><span class="nav-title">17 迭代器与算法（正式引入 lambda 表达式）</span></a><a class="nav-link" href="18.html" data-file="18.html"><span class="nav-num">18</span><span class="nav-title">18 智能指针与 RAII</span></a></div><div class="nav-group"><div class="nav-group-title">第四部分 · 语言机制</div><a class="nav-link" href="19.html" data-file="19.html"><span class="nav-num">19</span><span class="nav-title">19 异常处理（exception handling）</span></a><a class="nav-link" href="20.html" data-file="20.html"><span class="nav-num">20</span><span class="nav-title">20 文件流与格式化输出（进阶 IO）</span></a><a class="nav-link" href="21.html" data-file="21.html"><span class="nav-num">21</span><span class="nav-title">21 命名空间、预处理与头文件</span></a></div><div class="nav-group"><div class="nav-group-title">第五部分 · 拓展与进阶</div><a class="nav-link" href="22.html" data-file="22.html"><span class="nav-num">22</span><span class="nav-title">22 时间与随机：chrono、random</span><span class="nav-badge">了</span></a><a class="nav-link" href="23.html" data-file="23.html"><span class="nav-num">23</span><span class="nav-title">23 现代工具类型：optional、variant、any、filesystem</span><span class="nav-badge">了</span></a><a class="nav-link" href="24.html" data-file="24.html"><span class="nav-num">24</span><span class="nav-title">24 字符编码、本地化与正则表达式</span><span class="nav-badge">了</span></a><a class="nav-link" href="25.html" data-file="25.html"><span class="nav-num">25</span><span class="nav-title">25 并发与多线程</span><span class="nav-badge">了</span></a><a class="nav-link" href="26.html" data-file="26.html"><span class="nav-num">26</span><span class="nav-title">26 C++14/17/20/23 新特性速览</span><span class="nav-badge">了</span></a><a class="nav-link" href="27.html" data-file="27.html"><span class="nav-num">27</span><span class="nav-title">27 惯用法与设计模式：CRTP、PIMPL</span><span class="nav-badge">了</span></a><a class="nav-link" href="28.html" data-file="28.html"><span class="nav-num">28</span><span class="nav-title">28 语言语义与底层主题：as-if、零开销、UB、对齐、union</span><span class="nav-badge">了</span></a></div><div class="nav-group"><div class="nav-group-title">附录</div><a class="nav-link" href="29.html" data-file="29.html"><span class="nav-num">29</span><span class="nav-title">29 附录：C 与 C++ 差异对照</span><span class="nav-badge">了</span></a></div></nav><div class="sidebar-foot">C++ 学习手册 · 离线可用</div></aside>
+  <main class="content"><article class="article"><div class="article-meta"><a href="index.html">全部章节</a><span>/</span><span>09</span><span class="meta-badge core">核心章节</span></div><h1 id="h1">09 类与对象基础（含访问控制、<code>friend</code> 友元、静态成员 <code>static</code>）<a class="heading-anchor" href="#h1" aria-label="锚点">#</a></h1>
+<blockquote>
+<p><strong>学习目标</strong></p>
+<ul>
+<li>理解类（class）与对象（object）的关系，掌握成员（member）的声明与使用；</li>
+<li>掌握访问控制（access control）：<code>public</code> / <code>private</code> / <code>protected</code> 三级的区别与默认值；</li>
+<li>理解 <code>this</code> 指针的含义与用途；</li>
+<li>理解友元（friend）是什么、何时需要、有何风险；</li>
+<li>掌握静态成员（static data member / static member function）的声明、定义与使用；</li>
+<li>分清&quot;类定义&quot;与&quot;对象创建&quot;，以及成员函数在何处定义。</li>
+</ul>
+</blockquote>
+<blockquote>
+<p><strong>约定</strong>：本文用中文讲解，关键术语首次出现时用括号标注英文。所有代码均可直接编译运行；&quot;考点&quot;表示考试常考但工程中未必推荐。</p>
+</blockquote>
+<blockquote>
+<p><strong>前置引用</strong>：本章是面向对象（object-oriented）部分的起点。第 10 章讲构造函数与析构函数，第 11 章讲拷贝控制与移动语义，第 13 章讲运算符重载（会回用到本章的 <code>friend</code>）。文中凡标注&quot;见第 X 章&quot;处，均表示本章只做基本使用、不在本章展开。</p>
+</blockquote>
+<hr>
+<h2 id="h2">9.1 类与对象：从 <code>struct</code> 说起<a class="heading-anchor" href="#h2" aria-label="锚点">#</a></h2>
+<p>在 C 中，结构体（struct）只能放数据成员，不能放函数。C++ 把&quot;结构体&quot;扩展成<strong>类（class）</strong>——它既能封装数据，也能封装操作这些数据的函数。类是一种用户定义类型（user-defined type），用它声明的变量称为<strong>对象（object）</strong>。</p>
+<pre><code class="language-cpp"><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;iostream&gt;</span></span>
+
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">Point</span>
+{
+<span class="hljs-keyword">public</span>:              <span class="hljs-comment">// 从这行开始是公开成员</span>
+    <span class="hljs-type">int</span> x;
+    <span class="hljs-type">int</span> y;
+
+    <span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">print</span><span class="hljs-params">()</span> <span class="hljs-type">const</span>
+    </span>{
+        std::cout &lt;&lt; <span class="hljs-string">&#x27;(&#x27;</span> &lt;&lt; x &lt;&lt; <span class="hljs-string">&quot;, &quot;</span> &lt;&lt; y &lt;&lt; <span class="hljs-string">&quot;)\n&quot;</span>;
+    }
+};
+
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span>
+</span>{
+    Point p;          <span class="hljs-comment">// 创建对象（默认初始化，见第 02 章）</span>
+    p.x = <span class="hljs-number">3</span>;          <span class="hljs-comment">// 用成员访问运算符 . 访问数据成员</span>
+    p.y = <span class="hljs-number">4</span>;
+    p.<span class="hljs-built_in">print</span>();        <span class="hljs-comment">// 调用成员函数</span>
+}
+</code></pre><p>几个关键点：</p>
+<ul>
+<li><code>class</code> 和 <code>struct</code> 在 C++ 里<strong>几乎等价</strong>，唯一区别是<strong>默认访问级别</strong>（见 9.2）。C++ 里的 <code>struct</code> 也可以有成员函数、构造函数、继承，和 <code>class</code> 完全一样——这与你学过的 C 里的 <code>struct</code> 不同。</li>
+<li>数据成员（data member）与成员函数（member function）统称<strong>成员（member）</strong>。</li>
+<li><code>const</code> 后缀（<code>void print() const</code>）表示该成员函数是<strong>常量成员函数</strong>，承诺不修改对象，详见 9.5。</li>
+</ul>
+<blockquote>
+<p><strong>考点</strong>：<code>class</code> 与 <code>struct</code> 的唯一区别是默认访问级别（<code>class</code> 默认 <code>private</code>，<code>struct</code> 默认 <code>public</code>），其余完全相同。这是高频辨析题。</p>
+</blockquote>
+<blockquote>
+<p><strong>出处</strong>：<a href="https://zh.cppreference.com/w/cpp/language/classes" target="_blank" rel="noopener noreferrer">Classes</a>、<a href="https://zh.cppreference.com/w/cpp/language/data_members" target="_blank" rel="noopener noreferrer">Class members</a>、<a href="https://zh.cppreference.com/w/cpp/language/member_functions" target="_blank" rel="noopener noreferrer">Member functions</a></p>
+</blockquote>
+<hr>
+<h2 id="h3">9.2 访问控制：<code>public</code> / <code>private</code> / <code>protected</code><a class="heading-anchor" href="#h3" aria-label="锚点">#</a></h2>
+<p>**访问控制（access control）**决定哪些代码可以访问某个成员，是封装（encapsulation）的实现手段。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>访问级别</th>
+<th>可被谁访问</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>public</code></td>
+<td>任何代码</td>
+</tr>
+<tr>
+<td><code>private</code></td>
+<td>仅本类的成员函数与友元</td>
+</tr>
+<tr>
+<td><code>protected</code></td>
+<td>本类的成员函数、友元，以及<strong>派生类</strong>（第 12 章）</td>
+</tr>
+</tbody></table></div>
+<pre><code class="language-cpp"><span class="hljs-keyword">class</span> <span class="hljs-title class_">Account</span>
+{
+<span class="hljs-keyword">public</span>:
+    <span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">deposit</span><span class="hljs-params">(<span class="hljs-type">double</span> amount)</span> </span>{ balance += amount; }   <span class="hljs-comment">// 公开接口</span>
+    <span class="hljs-function"><span class="hljs-type">double</span> <span class="hljs-title">getBalance</span><span class="hljs-params">()</span> <span class="hljs-type">const</span> </span>{ <span class="hljs-keyword">return</span> balance; }
+
+<span class="hljs-keyword">private</span>:
+    <span class="hljs-type">double</span> balance = <span class="hljs-number">0.0</span>;    <span class="hljs-comment">// 数据隐藏，外部不能直接改</span>
+};
+
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span>
+</span>{
+    Account a;
+    a.<span class="hljs-built_in">deposit</span>(<span class="hljs-number">100</span>);
+    <span class="hljs-comment">// a.balance = 999;      // 错误：balance 是 private</span>
+    std::cout &lt;&lt; a.<span class="hljs-built_in">getBalance</span>() &lt;&lt; <span class="hljs-string">&#x27;\n&#x27;</span>;
+}
+</code></pre><p>要点：</p>
+<ul>
+<li><strong>默认访问级别</strong>：<code>class</code> 的成员默认是 <code>private</code>；<code>struct</code> 的成员默认是 <code>public</code>。写代码时<strong>显式写出 <code>public:</code> / <code>private:</code></strong> 更清晰，不要依赖默认值。</li>
+<li>访问控制作用于<strong>类</strong>，而不是作用于<strong>对象</strong>。也就是说，同一个类的两个不同对象，彼此可以访问对方的 <code>private</code> 成员（因为访问控制是&quot;类级别&quot;的，不是&quot;对象级别&quot;的）。</li>
+<li>工程习惯：数据成员通常 <code>private</code>（或 <code>protected</code>），通过公开的成员函数暴露受控的访问接口。这叫&quot;把状态藏起来，把行为露出来&quot;。</li>
+</ul>
+<blockquote>
+<p><strong>考点</strong>：默认访问级别（<code>class</code> vs <code>struct</code>）是必考；&quot;访问控制是类级别的，不是对象级别的&quot;是易错点。</p>
+</blockquote>
+<blockquote>
+<p><strong>出处</strong>：<a href="https://zh.cppreference.com/w/cpp/language/access" target="_blank" rel="noopener noreferrer">Access specifiers</a></p>
+</blockquote>
+<hr>
+<h2 id="h4">9.3 成员函数的定义：类内 vs 类外<a class="heading-anchor" href="#h4" aria-label="锚点">#</a></h2>
+<p>成员函数可以在类内直接定义（隐式 <code>inline</code>），也可以在类内只声明、在类外定义：</p>
+<pre><code class="language-cpp"><span class="hljs-keyword">class</span> <span class="hljs-title class_">Point</span>
+{
+<span class="hljs-keyword">public</span>:
+    <span class="hljs-type">int</span> x, y;
+
+    <span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">print</span><span class="hljs-params">()</span> <span class="hljs-type">const</span></span>;    <span class="hljs-comment">// 类内只声明</span>
+};
+
+<span class="hljs-comment">// 类外定义，用 Point:: 限定</span>
+<span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">Point::print</span><span class="hljs-params">()</span> <span class="hljs-type">const</span>
+</span>{
+    std::cout &lt;&lt; <span class="hljs-string">&#x27;(&#x27;</span> &lt;&lt; x &lt;&lt; <span class="hljs-string">&quot;, &quot;</span> &lt;&lt; y &lt;&lt; <span class="hljs-string">&quot;)\n&quot;</span>;
+}
+</code></pre><p>要点：</p>
+<ul>
+<li>类外定义必须用<strong>作用域解析运算符 <code>::</code></strong> 写成 <code>返回值 类名::函数名(...)</code>。</li>
+<li>类内定义的成员函数是<strong>隐式 <code>inline</code></strong> 的；类外定义若要内联，需显式加 <code>inline</code>（见第 05 章）。</li>
+<li>工程习惯：<strong>声明放在头文件，定义放在源文件</strong>。只把很短、很稳定的函数内联在类内，其余都在类外定义——这关乎编译依赖和增量编译速度，是多文件工程（第 21 章）的基础。</li>
+</ul>
+<blockquote>
+<p><strong>出处</strong>：<a href="https://zh.cppreference.com/w/cpp/language/member_functions" target="_blank" rel="noopener noreferrer">Member functions — In-class definition</a>、<a href="https://zh.cppreference.com/w/cpp/language/inline" target="_blank" rel="noopener noreferrer">Inline</a></p>
+</blockquote>
+<hr>
+<h2 id="h5">9.4 <code>this</code> 指针<a class="heading-anchor" href="#h5" aria-label="锚点">#</a></h2>
+<p>在成员函数内部，有一个隐式的指针 <strong><code>this</code></strong>，指向&quot;当前这个对象&quot;：</p>
+<pre><code class="language-cpp"><span class="hljs-keyword">class</span> <span class="hljs-title class_">Point</span>
+{
+<span class="hljs-keyword">public</span>:
+    <span class="hljs-type">int</span> x, y;
+
+    <span class="hljs-function">Point&amp; <span class="hljs-title">setX</span><span class="hljs-params">(<span class="hljs-type">int</span> v)</span>
+    </span>{
+        <span class="hljs-keyword">this</span>-&gt;x = v;     <span class="hljs-comment">// this-&gt;x 与直接写 x 等价</span>
+        <span class="hljs-keyword">return</span> *<span class="hljs-keyword">this</span>;    <span class="hljs-comment">// 返回对象自身，用于链式调用</span>
+    }
+};
+</code></pre><p>要点：</p>
+<ul>
+<li>在成员函数里，<code>x</code> 其实等价于 <code>this-&gt;x</code>；编译器自动补上了 <code>this-&gt;</code>。</li>
+<li><code>this</code> 的类型是 <code>Point*</code>（指向当前对象）；在常量成员函数里是 <code>const Point*</code>。</li>
+<li>常见用途：<strong>返回 <code>*this</code> 支持链式调用</strong>（如 <code>p.setX(3).setY(4);</code>）；或在参数名与成员名重名时用 <code>this-&gt;x = x;</code> 消除歧义。</li>
+<li>命名习惯上，参数名与成员名重名时可给成员加后缀下划线（<code>x_</code>）或用 <code>m_</code> 前缀，避免到处写 <code>this-&gt;</code>。</li>
+</ul>
+<pre><code class="language-cpp"><span class="hljs-keyword">class</span> <span class="hljs-title class_">Point</span>
+{
+<span class="hljs-keyword">public</span>:
+    <span class="hljs-type">int</span> x, y;
+
+    <span class="hljs-function">Point&amp; <span class="hljs-title">setX</span><span class="hljs-params">(<span class="hljs-type">int</span> x_)</span> </span>{ x = x_; <span class="hljs-keyword">return</span> *<span class="hljs-keyword">this</span>; }   <span class="hljs-comment">// 用后缀下划线区分，不写 this-&gt;</span>
+};
+</code></pre><blockquote>
+<p><strong>出处</strong>：<a href="https://zh.cppreference.com/w/cpp/language/this" target="_blank" rel="noopener noreferrer">this</a></p>
+</blockquote>
+<hr>
+<h2 id="h6">9.5 常量成员函数（const member function）<a class="heading-anchor" href="#h6" aria-label="锚点">#</a></h2>
+<p>在成员函数声明末尾加 <code>const</code>，表示这个函数<strong>不会修改对象</strong>，可以对常量对象调用：</p>
+<pre><code class="language-cpp"><span class="hljs-keyword">class</span> <span class="hljs-title class_">Point</span>
+{
+<span class="hljs-keyword">public</span>:
+    <span class="hljs-type">int</span> x, y;
+
+    <span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">getX</span><span class="hljs-params">()</span> <span class="hljs-type">const</span> </span>{ <span class="hljs-keyword">return</span> x; }      <span class="hljs-comment">// 常量成员函数</span>
+    <span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">setX</span><span class="hljs-params">(<span class="hljs-type">int</span> v)</span> </span>{ x = v; }         <span class="hljs-comment">// 非常量成员函数</span>
+};
+
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span>
+</span>{
+    <span class="hljs-type">const</span> Point p{<span class="hljs-number">1</span>, <span class="hljs-number">2</span>};     <span class="hljs-comment">// 常量对象</span>
+    p.<span class="hljs-built_in">getX</span>();                <span class="hljs-comment">// OK</span>
+    <span class="hljs-comment">// p.setX(3);            // 错误：常量对象不能调用非常量成员函数</span>
+}
+</code></pre><p>要点：</p>
+<ul>
+<li><strong>常量对象只能调用 <code>const</code> 成员函数</strong>，不能调用非常量成员函数——因为后者可能修改它。</li>
+<li>在 <code>const</code> 成员函数内，<code>this</code> 是 <code>const Point*</code>，不能修改任何数据成员。</li>
+<li>判断该不该加 <code>const</code> 的经验法则：<strong>只要一个成员函数不修改对象，就给它加 <code>const</code></strong>。这是现代 C++ 的重要习惯，也是&quot;用类型系统表达意图&quot;的体现。</li>
+</ul>
+<blockquote>
+<p><strong>出处</strong>：<a href="https://zh.cppreference.com/w/cpp/language/member_functions" target="_blank" rel="noopener noreferrer">Member functions — const</a>、<a href="https://zh.cppreference.com/w/cpp/language/cv" target="_blank" rel="noopener noreferrer">cv qualifiers</a></p>
+</blockquote>
+<hr>
+<h2 id="h7">9.6 友元（friend）<a class="heading-anchor" href="#h7" aria-label="锚点">#</a></h2>
+<p>**友元（friend）**是声明&quot;某个外部函数或另一个类，可以访问本类的 <code>private</code> / <code>protected</code> 成员&quot;的机制。它打破封装，所以要慎用。</p>
+<p>最常见的形式是<strong>友元函数（friend function）</strong>：</p>
+<pre><code class="language-cpp"><span class="hljs-keyword">class</span> <span class="hljs-title class_">Point</span>
+{
+<span class="hljs-keyword">public</span>:
+    <span class="hljs-built_in">Point</span>(<span class="hljs-type">int</span> x, <span class="hljs-type">int</span> y) : <span class="hljs-built_in">x_</span>(x), <span class="hljs-built_in">y_</span>(y) {}
+
+    <span class="hljs-comment">// 声明一个非成员函数为友元</span>
+    <span class="hljs-function"><span class="hljs-keyword">friend</span> <span class="hljs-type">void</span> <span class="hljs-title">print</span><span class="hljs-params">(<span class="hljs-type">const</span> Point&amp; p)</span></span>;
+
+<span class="hljs-keyword">private</span>:
+    <span class="hljs-type">int</span> x_, y_;
+};
+
+<span class="hljs-comment">// 友元函数不是成员函数，但在函数体内可以访问 Point 的 private 成员</span>
+<span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">print</span><span class="hljs-params">(<span class="hljs-type">const</span> Point&amp; p)</span>
+</span>{
+    std::cout &lt;&lt; <span class="hljs-string">&#x27;(&#x27;</span> &lt;&lt; p.x_ &lt;&lt; <span class="hljs-string">&quot;, &quot;</span> &lt;&lt; p.y_ &lt;&lt; <span class="hljs-string">&quot;)\n&quot;</span>;
+}
+
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span>
+</span>{
+    Point p{<span class="hljs-number">3</span>, <span class="hljs-number">4</span>};
+    <span class="hljs-built_in">print</span>(p);
+}
+</code></pre><p>要点：</p>
+<ul>
+<li><strong>友元不是成员函数</strong>，它是普通函数，只是被授予了访问私有成员的权限。因此调用它时<strong>不带对象前缀</strong>（<code>print(p)</code> 而不是 <code>p.print()</code>）。</li>
+<li>友元声明写在类内（用 <code>friend</code> 关键字），定义在类外，<strong>不需要</strong> <code>类名::</code> 限定。</li>
+<li>友元打破了封装，工程上<strong>只在确有必要时使用</strong>。最典型的正当场景是<strong>运算符重载</strong>（第 13 章）：例如让 <code>operator&lt;&lt;</code> 能输出私有成员，或让二元运算符能同时访问左右两侧对象的私有数据。因此本系列把 <code>friend</code> 放在本章正式引入，为第 13 章做铺垫。</li>
+</ul>
+<blockquote>
+<p><strong>考点</strong>：友元函数&quot;不是成员函数、不继承、不传递、不对称&quot;——A 是 B 的友元，不代表 B 是 A 的友元，也不代表 A 的友元是 B 的友元。这是辨析题常考点。</p>
+</blockquote>
+<blockquote>
+<p><strong>出处</strong>：<a href="https://zh.cppreference.com/w/cpp/language/friend" target="_blank" rel="noopener noreferrer">friend</a></p>
+</blockquote>
+<hr>
+<h2 id="h8">9.7 静态成员（static member）<a class="heading-anchor" href="#h8" aria-label="锚点">#</a></h2>
+<p><code>static</code> 用在类的成员上，表示这个成员<strong>属于类本身</strong>，而不是属于某个对象。分两类：</p>
+<h3 id="h9">静态数据成员（static data member）<a class="heading-anchor" href="#h9" aria-label="锚点">#</a></h3>
+<pre><code class="language-cpp"><span class="hljs-keyword">class</span> <span class="hljs-title class_">Counter</span>
+{
+<span class="hljs-keyword">public</span>:
+    <span class="hljs-built_in">Counter</span>() { ++count_; }          <span class="hljs-comment">// 每个对象创建时计数 +1</span>
+
+    <span class="hljs-type">static</span> <span class="hljs-type">int</span> count_;               <span class="hljs-comment">// 声明：属于类，不属于对象</span>
+};
+
+<span class="hljs-type">int</span> Counter::count_ = <span class="hljs-number">0</span>;             <span class="hljs-comment">// 定义：必须在类外定义一次（C++17 前）</span>
+
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span>
+</span>{
+    Counter a, b, c;
+    std::cout &lt;&lt; Counter::count_ &lt;&lt; <span class="hljs-string">&#x27;\n&#x27;</span>;   <span class="hljs-comment">// 3，用 类名:: 访问</span>
+}
+</code></pre><p>要点：</p>
+<ul>
+<li>静态数据成员<strong>只有一份</strong>，被所有对象共享，不占用单个对象的大小（<code>sizeof(Counter)</code> 不含它）。</li>
+<li>访问方式：既可用 <code>类名::成员</code>，也可用对象访问（<code>a.count_</code>），但<strong>推荐用 <code>类名::</code></strong> 表达&quot;它属于类&quot;。</li>
+<li><strong>必须在类外定义一次</strong>（<code>int Counter::count_ = 0;</code>），否则链接报 <code>undefined reference</code>。C++17 起，<code>inline static</code> 数据成员可以直接在类内初始化（见第 *26 章）。</li>
+</ul>
+<h3 id="h10">静态成员函数（static member function）<a class="heading-anchor" href="#h10" aria-label="锚点">#</a></h3>
+<pre><code class="language-cpp"><span class="hljs-keyword">class</span> <span class="hljs-title class_">Math</span>
+{
+<span class="hljs-keyword">public</span>:
+    <span class="hljs-function"><span class="hljs-type">static</span> <span class="hljs-type">int</span> <span class="hljs-title">square</span><span class="hljs-params">(<span class="hljs-type">int</span> x)</span> </span>{ <span class="hljs-keyword">return</span> x * x; }
+};
+
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span>
+</span>{
+    <span class="hljs-type">int</span> v = Math::<span class="hljs-built_in">square</span>(<span class="hljs-number">5</span>);     <span class="hljs-comment">// 直接 类名:: 调用，无需对象</span>
+}
+</code></pre><p>要点：</p>
+<ul>
+<li>静态成员函数<strong>没有 <code>this</code> 指针</strong>，因此<strong>不能访问非静态成员</strong>（那些成员属于某个具体对象）。</li>
+<li>用途：不依赖对象状态、只与类相关的工具函数。</li>
+</ul>
+<blockquote>
+<p><strong>与第 08 章的分工</strong>：第 08 章讲的&quot;静态局部变量、内部链接&quot;是存储期与链接话题；这里的&quot;静态成员&quot;是类的能力，两者名字都带 <code>static</code> 但含义不同，注意区分。</p>
+</blockquote>
+<blockquote>
+<p><strong>考点</strong>：静态成员函数不能访问非静态成员（没有 <code>this</code>）；静态数据成员要在类外定义（C++17 前）；<code>const</code> 静态整型成员是唯一允许类内初始化的例外（C++17 前）。</p>
+</blockquote>
+<blockquote>
+<p><strong>出处</strong>：<a href="https://zh.cppreference.com/w/cpp/language/static" target="_blank" rel="noopener noreferrer">static members</a></p>
+</blockquote>
+<hr>
+<h2 id="h11">9.8 成员访问运算符：<code>.</code> 与 <code>-&gt;</code><a class="heading-anchor" href="#h11" aria-label="锚点">#</a></h2>
+<pre><code class="language-cpp">Point p;
+p.x = <span class="hljs-number">1</span>;                 <span class="hljs-comment">// 对象用 . 访问成员</span>
+
+Point* pp = &amp;p;
+pp-&gt;x = <span class="hljs-number">2</span>;               <span class="hljs-comment">// 指针用 -&gt; 访问成员，等价于 (*pp).x</span>
+</code></pre><p><code>ptr-&gt;member</code> 是 <code>(*ptr).member</code> 的语法糖。当持有的是对象指针时用 <code>-&gt;</code>，是对象本身（或引用）时用 <code>.</code>。</p>
+<blockquote>
+<p><strong>出处</strong>：<a href="https://zh.cppreference.com/w/cpp/language/operator_member_access" target="_blank" rel="noopener noreferrer">Member access operators</a></p>
+</blockquote>
+<hr>
+<h2 id="h12">语法考点 vs 工程实践<a class="heading-anchor" href="#h12" aria-label="锚点">#</a></h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>议题</th>
+<th>语法上</th>
+<th>工程中</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>class</code> vs <code>struct</code></td>
+<td>唯一区别是默认访问级别</td>
+<td>用 <code>struct</code> 表示&quot;纯数据聚合&quot;，用 <code>class</code> 表示&quot;有行为&quot;（约定俗成）</td>
+</tr>
+<tr>
+<td>数据成员直接公开</td>
+<td>合法</td>
+<td>尽量 <code>private</code>，通过成员函数暴露受控接口</td>
+</tr>
+<tr>
+<td>成员函数加 <code>const</code></td>
+<td>可选</td>
+<td>不修改对象的函数一律加 <code>const</code></td>
+</tr>
+<tr>
+<td>友元</td>
+<td>合法</td>
+<td>慎用，仅在运算符重载等必要场景使用</td>
+</tr>
+<tr>
+<td>静态成员函数访问非静态成员</td>
+<td>编译错误</td>
+<td>本就不应依赖对象状态，避免</td>
+</tr>
+<tr>
+<td>静态数据成员在类内初始化</td>
+<td>C++17 前需类外定义</td>
+<td>用 <code>inline static</code>（C++17）或在源文件定义</td>
+</tr>
+<tr>
+<td>用对象访问静态成员</td>
+<td>合法</td>
+<td>用 <code>类名::</code>，语义更清晰</td>
+</tr>
+</tbody></table></div>
+<hr>
+<h2 id="h13">本章小结<a class="heading-anchor" href="#h13" aria-label="锚点">#</a></h2>
+<ul>
+<li>类是用户定义类型，封装数据与操作；<code>class</code> 与 <code>struct</code> 唯一区别是默认访问级别。</li>
+<li>访问控制三级：<code>public</code>（任何人）、<code>private</code>（本类与友元）、<code>protected</code>（再加派生类）。</li>
+<li>成员函数可类内定义（隐式 <code>inline</code>）或类外定义（用 <code>类名::</code>）；工程上声明放头文件、定义放源文件。</li>
+<li><code>this</code> 指向当前对象，常用于返回 <code>*this</code> 做链式调用。</li>
+<li>常量成员函数加 <code>const</code>，常量对象只能调用它；不修改对象的函数应一律加 <code>const</code>。</li>
+<li>友元授权外部函数/类访问私有成员，不是成员函数、不传递、不对称，主要服务于第 13 章的运算符重载。</li>
+<li>静态成员属于类：静态数据成员全类共享、需类外定义；静态成员函数无 <code>this</code>、不能访问非静态成员。</li>
+</ul>
+<hr>
+<h2 id="h14">练习<a class="heading-anchor" href="#h14" aria-label="锚点">#</a></h2>
+<ol>
+<li>定义一个 <code>Circle</code> 类，含私有成员半径 <code>radius_</code>，公开成员函数 <code>getArea()</code>（<code>const</code>）返回面积、<code>setRadius(double)</code> 设置半径。写 <code>main</code> 测试。</li>
+<li>比较：把 <code>Circle</code> 用 <code>class</code> 和用 <code>struct</code> 分别写，观察默认访问级别差异导致的编译结果。</li>
+<li>给 <code>Point</code> 类加一个 <code>static int count;</code>，在构造函数里 <code>++count</code>，验证所有对象共享同一个计数，并用 <code>Point::count</code> 访问。</li>
+<li>写一个 <code>static</code> 成员函数，尝试在它内部访问某个非静态数据成员，记录编译错误并解释为什么。</li>
+<li>给一个类写友元函数打印其私有成员，然后论证：为什么普通情况应该用公开成员函数而不是友元？</li>
+<li>解释为什么&quot;常量对象只能调用 <code>const</code> 成员函数&quot;是合理的类型安全设计。</li>
+</ol>
+<hr>
+<blockquote>
+<p><strong>本节主要出处汇总</strong>：<a href="https://zh.cppreference.com/w/cpp/language/classes" target="_blank" rel="noopener noreferrer">Classes</a> · <a href="https://zh.cppreference.com/w/cpp/language/access" target="_blank" rel="noopener noreferrer">Access specifiers</a> · <a href="https://zh.cppreference.com/w/cpp/language/member_functions" target="_blank" rel="noopener noreferrer">Member functions</a> · <a href="https://zh.cppreference.com/w/cpp/language/this" target="_blank" rel="noopener noreferrer">this</a> · <a href="https://zh.cppreference.com/w/cpp/language/friend" target="_blank" rel="noopener noreferrer">friend</a> · <a href="https://zh.cppreference.com/w/cpp/language/static" target="_blank" rel="noopener noreferrer">static members</a> · <a href="https://zh.cppreference.com/w/cpp/language/operator_member_access" target="_blank" rel="noopener noreferrer">Member access operators</a></p>
+<p>内容依据 CppReference 整理，为便于学习做了顺序重排、删减与中文解释；如需权威完整表述请点击上述链接查阅原文。</p>
+</blockquote>
+</article><nav class="chapter-nav"><a class="chapter-nav-link prev" href="08.html"><span>← 上一篇</span><strong>08 作用域、存储期与对象生命周期（含静态局部变量与内部链接、作用域枚举 enum class）</strong></a><a class="chapter-nav-link next" href="10.html"><span>下一篇 →</span><strong>10 构造函数与析构函数</strong></a></nav></main>
+  <aside class="toc-panel"><div class="toc-title">本页目录</div><nav class="toc-list"><a href="#h2" class="toc-item toc-depth-2">9.1 类与对象：从 struct 说起</a><a href="#h3" class="toc-item toc-depth-2">9.2 访问控制：public / private / protected</a><a href="#h4" class="toc-item toc-depth-2">9.3 成员函数的定义：类内 vs 类外</a><a href="#h5" class="toc-item toc-depth-2">9.4 this 指针</a><a href="#h6" class="toc-item toc-depth-2">9.5 常量成员函数（const member function）</a><a href="#h7" class="toc-item toc-depth-2">9.6 友元（friend）</a><a href="#h8" class="toc-item toc-depth-2">9.7 静态成员（static member）</a><a href="#h9" class="toc-item toc-depth-3">静态数据成员（static data member）</a><a href="#h10" class="toc-item toc-depth-3">静态成员函数（static member function）</a><a href="#h11" class="toc-item toc-depth-2">9.8 成员访问运算符：. 与 -</a><a href="#h12" class="toc-item toc-depth-2">语法考点 vs 工程实践</a><a href="#h13" class="toc-item toc-depth-2">本章小结</a><a href="#h14" class="toc-item toc-depth-2">练习</a></nav></aside>
+</div>
+<script src="assets/app.js"></script>
+</body>
+</html>

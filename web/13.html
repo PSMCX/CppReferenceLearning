@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="C++ 学习手册在线阅读版：按顺序整理的语言基础、面向对象、泛型编程与标准库、语言机制及进阶主题。">
+<title>13 运算符重载与类型转换（含 explicit 防止隐式转换、转换运算符；friend 作为运算符重载配套写法回指第 09 章） · C++ 学习手册</title>
+<link rel="stylesheet" href="assets/style.css">
+<script>try{var t=localStorage.getItem('cpp-theme');document.documentElement.dataset.theme=t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(e){document.documentElement.dataset.theme='light'}</script>
+<script>try{if(localStorage.getItem('cpp-sidebar-hidden')==='1')document.documentElement.classList.add('sidebar-hidden')}catch(e){}</script>
+<script async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@latest/lib/analytics.global.js"></script>
+</head>
+<body>
+<div class="progress" id="progress"></div>
+<header class="topbar">
+  <div class="topbar-inner">
+    <button class="icon-btn menu-btn" id="menuBtn" aria-label="打开目录">☰</button>
+    <a class="brand" href="index.html"><span class="brand-mark">C++</span><span>学习手册</span></a>
+    <div class="search-wrap">
+      <span class="search-icon">⌕</span>
+      <input id="searchInput" type="search" placeholder="搜索所有章节内容… 按 / 聚焦" autocomplete="off" spellcheck="false">
+      <kbd>/</kbd>
+      <div class="search-results" id="searchResults" hidden></div>
+    </div>
+    <button class="icon-btn sidebar-toggle" id="sidebarToggle" title="隐藏章节目录" aria-label="隐藏章节目录">隐藏目录</button>
+    <button class="icon-btn theme-btn" id="themeBtn" title="切换明暗主题" aria-label="切换明暗主题">◐</button>
+  </div>
+</header>
+<div class="mobile-overlay" id="mobileOverlay"></div>
+<div class="shell">
+  <aside class="sidebar" id="sidebar"><div class="sidebar-head"><a class="sidebar-home" href="index.html">📚 总览与学习路线</a><button class="sidebar-collapse" id="sidebarCollapse" title="隐藏章节目录" aria-label="隐藏章节目录">«</button></div><nav class="nav-list"><div class="nav-group"><div class="nav-group-title">导览</div><a class="nav-link" href="00.html" data-file="00.html"><span class="nav-num">00</span><span class="nav-title">00 目录与学习路线</span></a></div><div class="nav-group"><div class="nav-group-title">第一部分 · 入门基础</div><a class="nav-link" href="01.html" data-file="01.html"><span class="nav-num">01</span><span class="nav-title">01 C++ 入门：从零写出第一个程序</span></a><a class="nav-link" href="02.html" data-file="02.html"><span class="nav-num">02</span><span class="nav-title">02 基本类型、变量与常量</span></a><a class="nav-link" href="03.html" data-file="03.html"><span class="nav-num">03</span><span class="nav-title">03 运算符与表达式</span></a><a class="nav-link" href="04.html" data-file="04.html"><span class="nav-num">04</span><span class="nav-title">04 语句与控制流</span></a><a class="nav-link" href="05.html" data-file="05.html"><span class="nav-num">05</span><span class="nav-title">05 函数</span></a><a class="nav-link" href="06.html" data-file="06.html"><span class="nav-num">06</span><span class="nav-title">06 数组与 C 风格字符串</span></a><a class="nav-link" href="07.html" data-file="07.html"><span class="nav-num">07</span><span class="nav-title">07 指针与引用</span></a><a class="nav-link" href="08.html" data-file="08.html"><span class="nav-num">08</span><span class="nav-title">08 作用域、存储期与对象生命周期（含静态局部变量与内部链接、作用域枚举 enum class）</span></a></div><div class="nav-group"><div class="nav-group-title">第二部分 · 面向对象</div><a class="nav-link" href="09.html" data-file="09.html"><span class="nav-num">09</span><span class="nav-title">09 类与对象基础（含访问控制、friend 友元、静态成员 static）</span></a><a class="nav-link" href="10.html" data-file="10.html"><span class="nav-num">10</span><span class="nav-title">10 构造函数与析构函数</span></a><a class="nav-link" href="11.html" data-file="11.html"><span class="nav-num">11</span><span class="nav-title">11 拷贝控制、移动语义与 Rule of 3/5/0（含右值引用、std::move / std::forward 完美转发）</span></a><a class="nav-link" href="12.html" data-file="12.html"><span class="nav-num">12</span><span class="nav-title">12 继承与多态（含虚继承解决菱形继承、final / override）</span></a><a class="nav-link" href="13.html" data-file="13.html"><span class="nav-num">13</span><span class="nav-title">13 运算符重载与类型转换（含 explicit 防止隐式转换、转换运算符；friend 作为运算符重载配套写法回指第 09 章）</span></a></div><div class="nav-group"><div class="nav-group-title">第三部分 · 泛型编程与标准库</div><a class="nav-link" href="14.html" data-file="14.html"><span class="nav-num">14</span><span class="nav-title">14 模板基础：函数模板与类模板（static assert 编译期断言从第 02 章直接引用，用于约束模板参数）</span></a><a class="nav-link" href="15.html" data-file="15.html"><span class="nav-num">15</span><span class="nav-title">15 模板进阶：特化、SFINAE、变参模板与 Concepts</span><span class="nav-badge">了</span></a><a class="nav-link" href="16.html" data-file="16.html"><span class="nav-num">16</span><span class="nav-title">16 STL 容器</span></a><a class="nav-link" href="17.html" data-file="17.html"><span class="nav-num">17</span><span class="nav-title">17 迭代器与算法（正式引入 lambda 表达式）</span></a><a class="nav-link" href="18.html" data-file="18.html"><span class="nav-num">18</span><span class="nav-title">18 智能指针与 RAII</span></a></div><div class="nav-group"><div class="nav-group-title">第四部分 · 语言机制</div><a class="nav-link" href="19.html" data-file="19.html"><span class="nav-num">19</span><span class="nav-title">19 异常处理（exception handling）</span></a><a class="nav-link" href="20.html" data-file="20.html"><span class="nav-num">20</span><span class="nav-title">20 文件流与格式化输出（进阶 IO）</span></a><a class="nav-link" href="21.html" data-file="21.html"><span class="nav-num">21</span><span class="nav-title">21 命名空间、预处理与头文件</span></a></div><div class="nav-group"><div class="nav-group-title">第五部分 · 拓展与进阶</div><a class="nav-link" href="22.html" data-file="22.html"><span class="nav-num">22</span><span class="nav-title">22 时间与随机：chrono、random</span><span class="nav-badge">了</span></a><a class="nav-link" href="23.html" data-file="23.html"><span class="nav-num">23</span><span class="nav-title">23 现代工具类型：optional、variant、any、filesystem</span><span class="nav-badge">了</span></a><a class="nav-link" href="24.html" data-file="24.html"><span class="nav-num">24</span><span class="nav-title">24 字符编码、本地化与正则表达式</span><span class="nav-badge">了</span></a><a class="nav-link" href="25.html" data-file="25.html"><span class="nav-num">25</span><span class="nav-title">25 并发与多线程</span><span class="nav-badge">了</span></a><a class="nav-link" href="26.html" data-file="26.html"><span class="nav-num">26</span><span class="nav-title">26 C++14/17/20/23 新特性速览</span><span class="nav-badge">了</span></a><a class="nav-link" href="27.html" data-file="27.html"><span class="nav-num">27</span><span class="nav-title">27 惯用法与设计模式：CRTP、PIMPL</span><span class="nav-badge">了</span></a><a class="nav-link" href="28.html" data-file="28.html"><span class="nav-num">28</span><span class="nav-title">28 语言语义与底层主题：as-if、零开销、UB、对齐、union</span><span class="nav-badge">了</span></a></div><div class="nav-group"><div class="nav-group-title">附录</div><a class="nav-link" href="29.html" data-file="29.html"><span class="nav-num">29</span><span class="nav-title">29 附录：C 与 C++ 差异对照</span><span class="nav-badge">了</span></a></div></nav><div class="sidebar-foot">C++ 学习手册 · 离线可用</div></aside>
+  <main class="content"><article class="article"><div class="article-meta"><a href="index.html">全部章节</a><span>/</span><span>13</span><span class="meta-badge core">核心章节</span></div><h1 id="h1">13 运算符重载与类型转换（含 <code>explicit</code> 防止隐式转换、转换运算符；<code>friend</code> 作为运算符重载配套写法回指第 09 章）<a class="heading-anchor" href="#h1" aria-label="锚点">#</a></h1>
+<blockquote>
+<p><strong>学习目标</strong></p>
+<ul>
+<li>理解运算符重载（operator overloading）的本质与限制；</li>
+<li>掌握成员函数形式与非成员函数（<code>friend</code>）形式的运算符重载；</li>
+<li>掌握常见运算符的重载：<code>&lt;&lt;</code>、<code>+</code>、<code>==</code>、<code>[]</code>、<code>()</code> 等；</li>
+<li>理解转换运算符（conversion operator）与 <code>explicit</code> 在其中的作用；</li>
+<li>理解运算符重载的&quot;合理边界&quot;——何时该重载、何时不该。</li>
+</ul>
+</blockquote>
+<blockquote>
+<p><strong>约定</strong>：本文用中文讲解，关键术语首次出现时用括号标注英文。所有代码均可直接编译运行；&quot;考点&quot;表示考试常考但工程中未必推荐。</p>
+</blockquote>
+<blockquote>
+<p><strong>前置引用</strong>：本章承接第 09 章的 <code>friend</code>（友元是运算符重载的常用配套）、第 10 章的 <code>explicit</code>（那里讲的是&quot;转换构造函数的 explicit&quot;，本章讲&quot;转换运算符的 explicit&quot;，两者是一体的两面）、第 12 章的常量成员函数。字符串输出 <code>std::ostream</code> 来自第 01、20 章，这里只用作重载示例。模板化的运算符重载见第 14 章。</p>
+</blockquote>
+<hr>
+<h2 id="h2">13.1 运算符重载的本质<a class="heading-anchor" href="#h2" aria-label="锚点">#</a></h2>
+<p>运算符重载就是写一个特殊名字的函数——<code>operator@</code>（<code>@</code> 是运算符）——让它能作用于自定义类型：</p>
+<pre><code class="language-cpp"><span class="hljs-keyword">class</span> <span class="hljs-title class_">Vec</span> {
+<span class="hljs-keyword">public</span>:
+    <span class="hljs-type">int</span> x, y;
+    Vec <span class="hljs-keyword">operator</span>+(<span class="hljs-type">const</span> Vec&amp; other) <span class="hljs-type">const</span> {       <span class="hljs-comment">// 重载 +</span>
+        <span class="hljs-keyword">return</span> {x + other.x, y + other.y};
+    }
+};
+
+Vec a{<span class="hljs-number">1</span>, <span class="hljs-number">2</span>}, b{<span class="hljs-number">3</span>, <span class="hljs-number">4</span>};
+Vec c = a + b;          <span class="hljs-comment">// 等价于 a.operator+(b)，c = {4, 6}</span>
+</code></pre><p>本质：<strong>运算符重载只是函数调用的语法糖</strong>。<code>a + b</code> 对自定义类型就是调用 <code>operator+</code>。它不会改变运算符的优先级、结合性、操作数个数，也不能发明新运算符。</p>
+<p><strong>可重载与不可重载</strong>：</p>
+<ul>
+<li>可重载：大多数运算符，如 <code>+ - * / % == &lt; &gt; &lt;&lt; &gt;&gt; [] () ++ -- -&gt;</code> 等；</li>
+<li><strong>不可重载</strong>：<code>.</code>、<code>.*</code>、<code>::</code>、<code>?:</code>、<code>sizeof</code>，以及 <code>typeid</code> 等——它们作用于语言结构本身，不能自定义。</li>
+</ul>
+<blockquote>
+<p><strong>出处</strong>：<a href="https://zh.cppreference.com/w/cpp/language/operators" target="_blank" rel="noopener noreferrer">Operator overloading</a></p>
+</blockquote>
+<hr>
+<h2 id="h3">13.2 成员函数形式 vs 非成员函数（<code>friend</code>）形式<a class="heading-anchor" href="#h3" aria-label="锚点">#</a></h2>
+<p>运算符重载有两种写法：</p>
+<p><strong>成员函数形式</strong>：左操作数是对象自身，作为 <code>this</code> 传入。</p>
+<pre><code class="language-cpp"><span class="hljs-keyword">class</span> <span class="hljs-title class_">Vec</span> {
+<span class="hljs-keyword">public</span>:
+    Vec <span class="hljs-keyword">operator</span>+(<span class="hljs-type">const</span> Vec&amp; rhs) <span class="hljs-type">const</span>;   <span class="hljs-comment">// 左操作数 = *this，右操作数 = rhs</span>
+};
+</code></pre><p><strong>非成员函数形式</strong>：两个操作数都作为普通参数传入；若需访问私有成员，就声明为 <code>friend</code>（第 09 章）。</p>
+<pre><code class="language-cpp"><span class="hljs-keyword">class</span> <span class="hljs-title class_">Vec</span> {
+    <span class="hljs-type">int</span> x, y;
+    <span class="hljs-keyword">friend</span> Vec <span class="hljs-keyword">operator</span>+(<span class="hljs-type">const</span> Vec&amp; lhs, <span class="hljs-type">const</span> Vec&amp; rhs);   <span class="hljs-comment">// 友元</span>
+};
+Vec <span class="hljs-keyword">operator</span>+(<span class="hljs-type">const</span> Vec&amp; a, <span class="hljs-type">const</span> Vec&amp; b) {
+    <span class="hljs-keyword">return</span> {a.x + b.x, a.y + b.y};       <span class="hljs-comment">// 友元可访问私有成员</span>
+}
+</code></pre><p>选择原则：</p>
+<ul>
+<li>成员运算符：左操作数必须是本类型（如 <code>Vec + Vec</code>）；<code>+=</code>、<code>[]</code>、<code>()</code>、<code>-&gt;</code> 等必须写成成员；</li>
+<li>非成员运算符：需要左操作数可隐式转换（如 <code>2 + vec</code>，左操作数是 <code>int</code>），或要重载流运算符 <code>&lt;&lt;</code> / <code>&gt;&gt;</code>；</li>
+<li>对称的二元运算符（如 <code>+</code>）常写成非成员 <code>friend</code>，让左右操作数地位一致。</li>
+</ul>
+<blockquote>
+<p><strong>考点</strong>：<code>operator&lt;&lt;</code>、<code>operator&gt;&gt;</code> 的第一个参数是流（<code>std::ostream&amp;</code> / <code>std::istream&amp;</code>），不可能成为自定义类的 <code>this</code>，所以<strong>必须写成非成员函数</strong>，且为了访问私有成员常写成 <code>friend</code>。</p>
+</blockquote>
+<blockquote>
+<p><strong>出处</strong>：<a href="https://zh.cppreference.com/w/cpp/language/operators#Overloaded_operators" target="_blank" rel="noopener noreferrer">Operator overloading — Member vs non-member</a></p>
+</blockquote>
+<hr>
+<h2 id="h4">13.3 常见运算符重载示例<a class="heading-anchor" href="#h4" aria-label="锚点">#</a></h2>
+<h3 id="h5">流插入运算符 <code>&lt;&lt;</code><a class="heading-anchor" href="#h5" aria-label="锚点">#</a></h3>
+<pre><code class="language-cpp"><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;iostream&gt;</span></span>
+
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">Point</span> {
+    <span class="hljs-type">int</span> x_, y_;
+<span class="hljs-keyword">public</span>:
+    <span class="hljs-built_in">Point</span>(<span class="hljs-type">int</span> x, <span class="hljs-type">int</span> y) : <span class="hljs-built_in">x_</span>(x), <span class="hljs-built_in">y_</span>(y) {}
+    <span class="hljs-keyword">friend</span> std::ostream&amp; <span class="hljs-keyword">operator</span>&lt;&lt;(std::ostream&amp; os, <span class="hljs-type">const</span> Point&amp; p) {
+        <span class="hljs-keyword">return</span> os &lt;&lt; <span class="hljs-string">&#x27;(&#x27;</span> &lt;&lt; p.x_ &lt;&lt; <span class="hljs-string">&quot;, &quot;</span> &lt;&lt; p.y_ &lt;&lt; <span class="hljs-string">&#x27;)&#x27;</span>;
+    }
+};
+
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span> </span>{
+    Point p{<span class="hljs-number">3</span>, <span class="hljs-number">4</span>};
+    std::cout &lt;&lt; p &lt;&lt; <span class="hljs-string">&#x27;\n&#x27;</span>;      <span class="hljs-comment">// 输出 (3, 4)</span>
+}
+</code></pre><p>返回 <code>std::ostream&amp;</code> 是为了支持链式输出 <code>std::cout &lt;&lt; a &lt;&lt; b</code>。</p>
+<h3 id="h6">下标运算符 <code>[]</code> 与函数调用运算符 <code>()</code><a class="heading-anchor" href="#h6" aria-label="锚点">#</a></h3>
+<pre><code class="language-cpp"><span class="hljs-keyword">class</span> <span class="hljs-title class_">Index</span> {
+    <span class="hljs-type">int</span> data[<span class="hljs-number">5</span>]{};
+<span class="hljs-keyword">public</span>:
+    <span class="hljs-type">int</span>&amp; <span class="hljs-keyword">operator</span>[](<span class="hljs-type">int</span> i) { <span class="hljs-keyword">return</span> data[i]; }              <span class="hljs-comment">// 可写</span>
+    <span class="hljs-type">const</span> <span class="hljs-type">int</span>&amp; <span class="hljs-keyword">operator</span>[](<span class="hljs-type">int</span> i) <span class="hljs-type">const</span> { <span class="hljs-keyword">return</span> data[i]; }  <span class="hljs-comment">// const 版本只读</span>
+
+    <span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">operator</span><span class="hljs-params">()</span><span class="hljs-params">(<span class="hljs-type">int</span> a, <span class="hljs-type">int</span> b)</span> <span class="hljs-type">const</span> </span>{ <span class="hljs-keyword">return</span> a + b; }    <span class="hljs-comment">// 像函数一样调用</span>
+};
+
+Index idx;
+idx[<span class="hljs-number">0</span>] = <span class="hljs-number">10</span>;                 <span class="hljs-comment">// 调用非 const 版本</span>
+std::cout &lt;&lt; <span class="hljs-built_in">idx</span>(<span class="hljs-number">3</span>, <span class="hljs-number">4</span>);      <span class="hljs-comment">// 调用 operator()，输出 7</span>
+</code></pre><p><code>operator()</code> 让对象可以&quot;像函数一样调用&quot;，这类对象叫<strong>函数对象（functor）</strong>，是 STL 算法（第 17 章）的基础。C++11 的 lambda（第 17 章）本质就是编译器生成的函数对象。</p>
+<blockquote>
+<p><strong>出处</strong>：<a href="https://zh.cppreference.com/w/cpp/language/operator_arithmetic#Bitwise_shift_operators" target="_blank" rel="noopener noreferrer">Bitwise shift operators</a>、<a href="https://zh.cppreference.com/w/cpp/io/basic_ostream/operator_ltlt" target="_blank" rel="noopener noreferrer">std::ostream::operator&lt;&lt;</a>、<a href="https://zh.cppreference.com/w/cpp/language/operator_member_access#Built-in_subscript_operator" target="_blank" rel="noopener noreferrer">Member access / subscript operator</a>、<a href="https://zh.cppreference.com/w/cpp/language/operators#Function_call_operator" target="_blank" rel="noopener noreferrer">Function call operator</a></p>
+</blockquote>
+<hr>
+<h2 id="h7">13.4 转换构造函数与转换运算符<a class="heading-anchor" href="#h7" aria-label="锚点">#</a></h2>
+<p>类与基本类型（或其他类）之间的转换有两个方向：</p>
+<p><strong>转换构造函数（converting constructor）</strong>：从别的类型<strong>构造</strong>本类型——<code>T x = 其他类型</code>。第 10 章 10.5 已讲，并强调单参数构造函数应加 <code>explicit</code> 防止意外的隐式转换。</p>
+<p><strong>转换运算符（conversion operator）</strong>：把本类型<strong>转换</strong>为别的类型——形式 <code>operator 目标类型() const</code>：</p>
+<pre><code class="language-cpp"><span class="hljs-keyword">class</span> <span class="hljs-title class_">Score</span> {
+    <span class="hljs-type">int</span> value_;
+<span class="hljs-keyword">public</span>:
+    <span class="hljs-built_in">Score</span>(<span class="hljs-type">int</span> v) : <span class="hljs-built_in">value_</span>(v) {}
+    <span class="hljs-function"><span class="hljs-keyword">operator</span> <span class="hljs-title">int</span><span class="hljs-params">()</span> <span class="hljs-type">const</span> </span>{ <span class="hljs-keyword">return</span> value_; }      <span class="hljs-comment">// 转换成 int</span>
+};
+
+Score s{<span class="hljs-number">90</span>};
+<span class="hljs-type">int</span> n = s;                    <span class="hljs-comment">// 隐式调用 s.operator int()</span>
+</code></pre><p>转换运算符没有返回类型（由目标类型体现），通常应是 <code>const</code> 成员函数（不修改对象）。</p>
+<p><strong><code>explicit</code> 用于转换运算符</strong>（C++11）：与第 10 章构造函数的 <code>explicit</code> 对应，它禁止隐式转换，只允许显式转换：</p>
+<pre><code class="language-cpp"><span class="hljs-keyword">class</span> <span class="hljs-title class_">Score</span> {
+<span class="hljs-keyword">public</span>:
+    <span class="hljs-function"><span class="hljs-keyword">explicit</span> <span class="hljs-keyword">operator</span> <span class="hljs-title">int</span><span class="hljs-params">()</span> <span class="hljs-type">const</span> </span>{ <span class="hljs-keyword">return</span> value_; }
+};
+<span class="hljs-type">int</span> n = s;                          <span class="hljs-comment">// 错误：隐式转换被禁止</span>
+<span class="hljs-type">int</span> m = <span class="hljs-keyword">static_cast</span>&lt;<span class="hljs-type">int</span>&gt;(s);        <span class="hljs-comment">// OK：显式转换</span>
+std::cout &lt;&lt; <span class="hljs-keyword">static_cast</span>&lt;<span class="hljs-type">bool</span>&gt;(fileStream);   <span class="hljs-comment">// 典型应用：流的状态检查</span>
+</code></pre><p>一个经典应用是标准库的流：<code>explicit operator bool()</code> 让 <code>if (std::cin) { ... }</code> 合法，但阻止 <code>bool b = std::cin;</code> 这种无意的转换。第 10 章的 <code>explicit</code> 构造函数 + 本章的 <code>explicit</code> 转换运算符，共同构成&quot;类型不意外转换&quot;的完整防线。</p>
+<blockquote>
+<p><strong>出处</strong>：<a href="https://zh.cppreference.com/w/cpp/language/converting_constructor" target="_blank" rel="noopener noreferrer">Converting constructor</a>、<a href="https://zh.cppreference.com/w/cpp/language/operators#Conversion_operator" target="_blank" rel="noopener noreferrer">Conversion operator / User-defined conversion function</a>、<a href="https://zh.cppreference.com/w/cpp/language/explicit" target="_blank" rel="noopener noreferrer">explicit specifier</a></p>
+</blockquote>
+<hr>
+<h2 id="h8">13.5 运算符重载的限制与合理边界<a class="heading-anchor" href="#h8" aria-label="锚点">#</a></h2>
+<p><strong>必须遵守的规则</strong>：</p>
+<ol>
+<li>不能改变运算符的操作数个数与优先级；</li>
+<li>至少一个操作数必须是用户定义类型（不能给两个 <code>int</code> 重载 <code>+</code>）；</li>
+<li>不能重载 <code>.</code>、<code>.*</code>、<code>::</code>、<code>?:</code>、<code>sizeof</code>；</li>
+<li><code>new</code>、<code>delete</code>、<code>++</code>、<code>--</code> 等有特殊的语法要求（如前置/后置 <code>++</code> 用哑元参数区分）。</li>
+</ol>
+<p><strong>工程上的&quot;合理边界&quot;</strong>：</p>
+<ul>
+<li>重载应当<strong>符合直觉</strong>：<code>+</code> 就该做&quot;加法式&quot;的合并，<code>==</code> 就该判等。让 <code>+</code> 去删除文件会让人崩溃；</li>
+<li>只在语义清晰时重载，<code>++</code>、<code>--</code>、<code>-&gt;</code> 这类尽量克制；</li>
+<li>重载 <code>==</code> 通常也该重载 <code>!=</code>（C++20 可由 <code>&lt;=&gt;</code> 自动生成，见第 *26 章）；</li>
+<li>不确定时，用有名字的成员函数往往比重载运算符更可读。</li>
+</ul>
+<blockquote>
+<p><strong>考点</strong>：运算符重载&quot;不能改变优先级/结合性/操作数个数&quot;、&quot;不能重载 <code>.</code> / <code>::</code>&quot;、&quot;<code>&lt;&lt;</code> 必须用非成员函数&quot;都是高频辨析题。</p>
+</blockquote>
+<blockquote>
+<p><strong>出处</strong>：<a href="https://zh.cppreference.com/w/cpp/language/operators#Restrictions" target="_blank" rel="noopener noreferrer">Operator overloading — restrictions</a></p>
+</blockquote>
+<hr>
+<h2 id="h9">语法考点 vs 工程实践<a class="heading-anchor" href="#h9" aria-label="锚点">#</a></h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>议题</th>
+<th>语法上</th>
+<th>工程中</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>重载 <code>.</code> / <code>::</code></td>
+<td>不允许</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>operator&lt;&lt;</code> 写成成员函数</td>
+<td>能编译但用不了 <code>cout &lt;&lt; obj</code></td>
+<td>写成非成员 <code>friend</code></td>
+</tr>
+<tr>
+<td>单参数构造函数不加 <code>explicit</code></td>
+<td>允许隐式转换</td>
+<td>默认加 <code>explicit</code>（第 10 章）</td>
+</tr>
+<tr>
+<td>转换运算符不加 <code>explicit</code></td>
+<td>允许隐式转换</td>
+<td>若转换有代价或易误解，加 <code>explicit</code></td>
+</tr>
+<tr>
+<td><code>operator[]</code> 只写非 const 版本</td>
+<td>合法</td>
+<td>const 对象也需要，补 const 重载</td>
+</tr>
+<tr>
+<td>重载运算符做反直觉的事</td>
+<td>语法允许</td>
+<td>绝不，运算符语义必须符合直觉</td>
+</tr>
+</tbody></table></div>
+<hr>
+<h2 id="h10">本章小结<a class="heading-anchor" href="#h10" aria-label="锚点">#</a></h2>
+<ul>
+<li>运算符重载是 <code>operator@</code> 函数，不改变优先级、结合性与操作数个数，不能发明新运算符。</li>
+<li>成员函数形式以左操作数为 <code>this</code>；非成员形式（常配合 <code>friend</code>）用于对称运算符与流运算符。</li>
+<li><code>operator&lt;&lt;</code> 返回流引用支持链式输出，<code>operator[]</code> / <code>operator()</code> 是常用重载。</li>
+<li>转换构造函数（第 10 章）向内转换，转换运算符 <code>operator T()</code> 向外转换；两者都可用 <code>explicit</code> 禁止隐式转换。</li>
+<li>重载要符合直觉，克制使用，必要时用有名字的函数代替。</li>
+</ul>
+<hr>
+<h2 id="h11">练习<a class="heading-anchor" href="#h11" aria-label="锚点">#</a></h2>
+<ol>
+<li>定义 <code>Vec2</code> 类，重载 <code>+</code>、<code>-</code>、<code>==</code>、<code>&lt;&lt;</code>，并用 <code>Vec2 a{1,2}, b{3,4}; std::cout &lt;&lt; (a + b);</code> 测试。</li>
+<li>重载 <code>operator[]</code>，分别提供 <code>int&amp;</code> 与 <code>const int&amp;</code> 版本，验证 const 对象只能读不能写。</li>
+<li>定义 <code>operator()</code> 实现一个&quot;求两数较大者&quot;的函数对象，用 <code>maxOf(3, 5)</code> 调用。</li>
+<li>写一个带 <code>explicit operator bool()</code> 的类，验证 <code>if (obj)</code> 合法但 <code>bool b = obj;</code> 编译失败。</li>
+<li>解释为什么 <code>operator&lt;&lt;</code> 必须写成非成员函数，以及为什么它常写成 <code>friend</code>。</li>
+</ol>
+<hr>
+<blockquote>
+<p><strong>本节主要出处汇总</strong>：<a href="https://zh.cppreference.com/w/cpp/language/operators" target="_blank" rel="noopener noreferrer">Operator overloading</a> · <a href="https://zh.cppreference.com/w/cpp/language/friend" target="_blank" rel="noopener noreferrer">Friend declaration</a> · <a href="https://zh.cppreference.com/w/cpp/language/operators#Function_call_operator" target="_blank" rel="noopener noreferrer">Function call operator</a> · <a href="https://zh.cppreference.com/w/cpp/language/converting_constructor" target="_blank" rel="noopener noreferrer">Converting constructor</a> · <a href="https://zh.cppreference.com/w/cpp/language/explicit" target="_blank" rel="noopener noreferrer">Conversion operator / explicit</a> · <a href="https://zh.cppreference.com/w/cpp/language/default_comparisons" target="_blank" rel="noopener noreferrer">Default comparisons</a></p>
+<p>内容依据 CppReference 整理，为便于学习做了顺序重排、删减与中文解释；如需权威完整表述请点击上述链接查阅原文。</p>
+</blockquote>
+</article><nav class="chapter-nav"><a class="chapter-nav-link prev" href="12.html"><span>← 上一篇</span><strong>12 继承与多态（含虚继承解决菱形继承、final / override）</strong></a><a class="chapter-nav-link next" href="14.html"><span>下一篇 →</span><strong>14 模板基础：函数模板与类模板（static assert 编译期断言从第 02 章直接引用，用于约束模板参数）</strong></a></nav></main>
+  <aside class="toc-panel"><div class="toc-title">本页目录</div><nav class="toc-list"><a href="#h2" class="toc-item toc-depth-2">13.1 运算符重载的本质</a><a href="#h3" class="toc-item toc-depth-2">13.2 成员函数形式 vs 非成员函数（friend）形式</a><a href="#h4" class="toc-item toc-depth-2">13.3 常见运算符重载示例</a><a href="#h5" class="toc-item toc-depth-3">流插入运算符 &lt;&lt;</a><a href="#h6" class="toc-item toc-depth-3">下标运算符 [] 与函数调用运算符 ()</a><a href="#h7" class="toc-item toc-depth-2">13.4 转换构造函数与转换运算符</a><a href="#h8" class="toc-item toc-depth-2">13.5 运算符重载的限制与合理边界</a><a href="#h9" class="toc-item toc-depth-2">语法考点 vs 工程实践</a><a href="#h10" class="toc-item toc-depth-2">本章小结</a><a href="#h11" class="toc-item toc-depth-2">练习</a></nav></aside>
+</div>
+<script src="assets/app.js"></script>
+</body>
+</html>

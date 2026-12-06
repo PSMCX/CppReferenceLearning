@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="C++ 学习手册在线阅读版：按顺序整理的语言基础、面向对象、泛型编程与标准库、语言机制及进阶主题。">
+<title>01 C++ 入门：从零写出第一个程序 · C++ 学习手册</title>
+<link rel="stylesheet" href="assets/style.css">
+<script>try{var t=localStorage.getItem('cpp-theme');document.documentElement.dataset.theme=t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(e){document.documentElement.dataset.theme='light'}</script>
+<script>try{if(localStorage.getItem('cpp-sidebar-hidden')==='1')document.documentElement.classList.add('sidebar-hidden')}catch(e){}</script>
+<script async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@latest/lib/analytics.global.js"></script>
+</head>
+<body>
+<div class="progress" id="progress"></div>
+<header class="topbar">
+  <div class="topbar-inner">
+    <button class="icon-btn menu-btn" id="menuBtn" aria-label="打开目录">☰</button>
+    <a class="brand" href="index.html"><span class="brand-mark">C++</span><span>学习手册</span></a>
+    <div class="search-wrap">
+      <span class="search-icon">⌕</span>
+      <input id="searchInput" type="search" placeholder="搜索所有章节内容… 按 / 聚焦" autocomplete="off" spellcheck="false">
+      <kbd>/</kbd>
+      <div class="search-results" id="searchResults" hidden></div>
+    </div>
+    <button class="icon-btn sidebar-toggle" id="sidebarToggle" title="隐藏章节目录" aria-label="隐藏章节目录">隐藏目录</button>
+    <button class="icon-btn theme-btn" id="themeBtn" title="切换明暗主题" aria-label="切换明暗主题">◐</button>
+  </div>
+</header>
+<div class="mobile-overlay" id="mobileOverlay"></div>
+<div class="shell">
+  <aside class="sidebar" id="sidebar"><div class="sidebar-head"><a class="sidebar-home" href="index.html">📚 总览与学习路线</a><button class="sidebar-collapse" id="sidebarCollapse" title="隐藏章节目录" aria-label="隐藏章节目录">«</button></div><nav class="nav-list"><div class="nav-group"><div class="nav-group-title">导览</div><a class="nav-link" href="00.html" data-file="00.html"><span class="nav-num">00</span><span class="nav-title">00 目录与学习路线</span></a></div><div class="nav-group"><div class="nav-group-title">第一部分 · 入门基础</div><a class="nav-link" href="01.html" data-file="01.html"><span class="nav-num">01</span><span class="nav-title">01 C++ 入门：从零写出第一个程序</span></a><a class="nav-link" href="02.html" data-file="02.html"><span class="nav-num">02</span><span class="nav-title">02 基本类型、变量与常量</span></a><a class="nav-link" href="03.html" data-file="03.html"><span class="nav-num">03</span><span class="nav-title">03 运算符与表达式</span></a><a class="nav-link" href="04.html" data-file="04.html"><span class="nav-num">04</span><span class="nav-title">04 语句与控制流</span></a><a class="nav-link" href="05.html" data-file="05.html"><span class="nav-num">05</span><span class="nav-title">05 函数</span></a><a class="nav-link" href="06.html" data-file="06.html"><span class="nav-num">06</span><span class="nav-title">06 数组与 C 风格字符串</span></a><a class="nav-link" href="07.html" data-file="07.html"><span class="nav-num">07</span><span class="nav-title">07 指针与引用</span></a><a class="nav-link" href="08.html" data-file="08.html"><span class="nav-num">08</span><span class="nav-title">08 作用域、存储期与对象生命周期（含静态局部变量与内部链接、作用域枚举 enum class）</span></a></div><div class="nav-group"><div class="nav-group-title">第二部分 · 面向对象</div><a class="nav-link" href="09.html" data-file="09.html"><span class="nav-num">09</span><span class="nav-title">09 类与对象基础（含访问控制、friend 友元、静态成员 static）</span></a><a class="nav-link" href="10.html" data-file="10.html"><span class="nav-num">10</span><span class="nav-title">10 构造函数与析构函数</span></a><a class="nav-link" href="11.html" data-file="11.html"><span class="nav-num">11</span><span class="nav-title">11 拷贝控制、移动语义与 Rule of 3/5/0（含右值引用、std::move / std::forward 完美转发）</span></a><a class="nav-link" href="12.html" data-file="12.html"><span class="nav-num">12</span><span class="nav-title">12 继承与多态（含虚继承解决菱形继承、final / override）</span></a><a class="nav-link" href="13.html" data-file="13.html"><span class="nav-num">13</span><span class="nav-title">13 运算符重载与类型转换（含 explicit 防止隐式转换、转换运算符；friend 作为运算符重载配套写法回指第 09 章）</span></a></div><div class="nav-group"><div class="nav-group-title">第三部分 · 泛型编程与标准库</div><a class="nav-link" href="14.html" data-file="14.html"><span class="nav-num">14</span><span class="nav-title">14 模板基础：函数模板与类模板（static assert 编译期断言从第 02 章直接引用，用于约束模板参数）</span></a><a class="nav-link" href="15.html" data-file="15.html"><span class="nav-num">15</span><span class="nav-title">15 模板进阶：特化、SFINAE、变参模板与 Concepts</span><span class="nav-badge">了</span></a><a class="nav-link" href="16.html" data-file="16.html"><span class="nav-num">16</span><span class="nav-title">16 STL 容器</span></a><a class="nav-link" href="17.html" data-file="17.html"><span class="nav-num">17</span><span class="nav-title">17 迭代器与算法（正式引入 lambda 表达式）</span></a><a class="nav-link" href="18.html" data-file="18.html"><span class="nav-num">18</span><span class="nav-title">18 智能指针与 RAII</span></a></div><div class="nav-group"><div class="nav-group-title">第四部分 · 语言机制</div><a class="nav-link" href="19.html" data-file="19.html"><span class="nav-num">19</span><span class="nav-title">19 异常处理（exception handling）</span></a><a class="nav-link" href="20.html" data-file="20.html"><span class="nav-num">20</span><span class="nav-title">20 文件流与格式化输出（进阶 IO）</span></a><a class="nav-link" href="21.html" data-file="21.html"><span class="nav-num">21</span><span class="nav-title">21 命名空间、预处理与头文件</span></a></div><div class="nav-group"><div class="nav-group-title">第五部分 · 拓展与进阶</div><a class="nav-link" href="22.html" data-file="22.html"><span class="nav-num">22</span><span class="nav-title">22 时间与随机：chrono、random</span><span class="nav-badge">了</span></a><a class="nav-link" href="23.html" data-file="23.html"><span class="nav-num">23</span><span class="nav-title">23 现代工具类型：optional、variant、any、filesystem</span><span class="nav-badge">了</span></a><a class="nav-link" href="24.html" data-file="24.html"><span class="nav-num">24</span><span class="nav-title">24 字符编码、本地化与正则表达式</span><span class="nav-badge">了</span></a><a class="nav-link" href="25.html" data-file="25.html"><span class="nav-num">25</span><span class="nav-title">25 并发与多线程</span><span class="nav-badge">了</span></a><a class="nav-link" href="26.html" data-file="26.html"><span class="nav-num">26</span><span class="nav-title">26 C++14/17/20/23 新特性速览</span><span class="nav-badge">了</span></a><a class="nav-link" href="27.html" data-file="27.html"><span class="nav-num">27</span><span class="nav-title">27 惯用法与设计模式：CRTP、PIMPL</span><span class="nav-badge">了</span></a><a class="nav-link" href="28.html" data-file="28.html"><span class="nav-num">28</span><span class="nav-title">28 语言语义与底层主题：as-if、零开销、UB、对齐、union</span><span class="nav-badge">了</span></a></div><div class="nav-group"><div class="nav-group-title">附录</div><a class="nav-link" href="29.html" data-file="29.html"><span class="nav-num">29</span><span class="nav-title">29 附录：C 与 C++ 差异对照</span><span class="nav-badge">了</span></a></div></nav><div class="sidebar-foot">C++ 学习手册 · 离线可用</div></aside>
+  <main class="content"><article class="article"><div class="article-meta"><a href="index.html">全部章节</a><span>/</span><span>01</span><span class="meta-badge core">核心章节</span></div><h1 id="h1">01 C++ 入门：从零写出第一个程序<a class="heading-anchor" href="#h1" aria-label="锚点">#</a></h1>
+<blockquote>
+<p><strong>学习目标</strong></p>
+<ul>
+<li>理解 C++ 的定位、编译运行的基本流程；</li>
+<li>能独立写出、编译并运行一个最简单的 C++ 程序；</li>
+<li>理解 <code>main</code> 函数、注释、标识符、命名空间、输入输出等&quot;第一层&quot;概念；</li>
+<li>初步区分&quot;语法上合法&quot;与&quot;工程上推荐&quot;的做法。</li>
+</ul>
+</blockquote>
+<blockquote>
+<p><strong>约定</strong>：本文用中文讲解，关键术语在首次出现时用括号标注英文，例如：变量（variable）、函数（function）。文中所有代码均可直接编译运行；标注&quot;考点&quot;的地方表示考试常考但工程中未必推荐。</p>
+<p><strong>前置引用</strong>：本章为了写出第一个程序，会提前用到 <code>std::cout</code> / <code>std::cin</code>、<code>std::</code> 命名空间限定、字符串字面量等写法。这里只讲&quot;照着用&quot;的最小必要知识，完整体系分别见<strong>第 20 章（文件流与格式化输出，进阶 IO）</strong>、<strong>第 21 章（命名空间与预处理）</strong>。文中凡标注&quot;见第 X 章&quot;处，均表示本章只做基本使用、不在本章展开。</p>
+</blockquote>
+<hr>
+<h2 id="h2">1.1 C++ 是什么<a class="heading-anchor" href="#h2" aria-label="锚点">#</a></h2>
+<p>C++ 是一门静态类型（statically typed）、编译型（compiled）的通用编程语言，支持过程式（procedural）、面向对象（object-oriented）、泛型（generic）等多种编程范式。它起源于 C 语言，保留了 C 的低层内存操作能力，同时引入了类（class）、模板（template）、异常（exception）等机制。</p>
+<p>一个常见的误解是&quot;C++ 是 C 的超集&quot;。绝大多数 C 代码能被 C++ 编译，但并非全部：例如 C 中允许隐式地把 <code>void*</code> 赋给任意对象指针，C++ 不允许；C 中 <code>int</code> 与枚举的某些转换规则在 C++ 中更严格。因此更准确的说法是：C++ 与 C 高度兼容，但不是严格超集。本系列专门准备了附录 29「C 与 C++ 差异对照」，你正在学 C，遇到&quot;这样写在 C 里没错、C++ 为什么报错&quot;时可以先查它。</p>
+<p>实际标准由 ISO 发布，常见版本代号为 C++98、C++03、C++11、C++14、C++17、C++20、C++23。编译时要通过选项指定标准，例如 <code>g++ -std=c++17 main.cpp -o main</code>。不指定时使用编译器的默认标准，不同编译器、不同版本默认值不同，这正是&quot;同样代码在不同环境结果不同&quot;的来源之一。</p>
+<blockquote>
+<p><strong>出处</strong>：<a href="https://zh.cppreference.com/w/cpp/language" target="_blank" rel="noopener noreferrer">C++ language — cppreference</a>、<a href="https://zh.cppreference.com/w/cpp/language/history" target="_blank" rel="noopener noreferrer">History of C++</a>、<a href="https://zh.cppreference.com/w/cpp/language/translation_phases" target="_blank" rel="noopener noreferrer">Phases of translation</a></p>
+</blockquote>
+<hr>
+<h2 id="h3">1.2 从源文件到可执行程序：编译流程<a class="heading-anchor" href="#h3" aria-label="锚点">#</a></h2>
+<p>写好的文本叫源文件（source file），通常以 <code>.cpp</code>、<code>.cc</code>、<code>.cxx</code> 为扩展名。它不能被 CPU 直接执行，要经过一条流水线：</p>
+<pre><code>main.cpp  ──预处理──&gt;  main.ii  ──编译──&gt;  main.s  ──汇编──&gt;  main.o  ──链接──&gt;  main.exe
+</code></pre><ol>
+<li><strong>预处理（preprocessing）</strong>：处理以 <code>#</code> 开头的预处理指令（preprocessor directive），如 <code>#include</code> 把头文件内容文本插入进来、<code>#define</code> 做宏替换、<code>#if</code> 做条件编译。预处理不理解 C++ 语法，它只做文本级替换。</li>
+<li><strong>编译（compilation）</strong>：编译器（compiler）把预处理后的文本翻译成汇编代码（assembly），同时做语法检查、类型检查和优化。你遇到的大部分&quot;错误信息&quot;在这一阶段产生。</li>
+<li><strong>汇编（assembly）</strong>：汇编器（assembler）把汇编代码变成目标文件（object file），Linux 下是 <code>.o</code>，Windows 下常见 <code>.obj</code>。目标文件里机器码已经生成，但外部函数（如 <code>std::cout</code> 的实现）的地址还没有填进去。</li>
+<li><strong>链接（linking）</strong>：链接器（linker）把一个或多个目标文件与库（library）合并，解决符号（symbol）的引用，生成可执行文件（executable）。这一阶段的典型错误是 <code>undefined reference</code>（找不到函数定义）和 <code>multiple definition</code>（重复定义）。</li>
+</ol>
+<p>理解这四步很重要：看到报错时要先判断它属于哪个阶段。<code>expected &#39;;&#39;</code> 是编译错误；<code>undefined reference to foo</code> 是链接错误，说明声明有了但定义没找到。</p>
+<p>CppReference 把这个过程描述为九个翻译阶段（phases of translation），比上面的四步划分更细：物理字符映射、行拼接、记号化与注释替换、预处理、字符集转换、字符串字面量拼接、翻译、模板实例化、链接。日常开发中记住&quot;预处理 → 编译 → 汇编 → 链接&quot;即可，但需要深究语法细节时（例如注释何时被替换、宏何时展开），九阶段的划分更精确。</p>
+<blockquote>
+<p><strong>出处</strong>：<a href="https://zh.cppreference.com/w/cpp/language/translation_phases" target="_blank" rel="noopener noreferrer">Phases of translation</a>、<a href="https://zh.cppreference.com/w/cpp/preprocessor" target="_blank" rel="noopener noreferrer">Preprocessor</a></p>
+</blockquote>
+<hr>
+<h2 id="h4">1.3 第一个程序：逐行拆解<a class="heading-anchor" href="#h4" aria-label="锚点">#</a></h2>
+<pre><code class="language-cpp"><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;iostream&gt;</span></span>
+
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span>
+</span>{
+    std::cout &lt;&lt; <span class="hljs-string">&quot;Hello, C++!&quot;</span> &lt;&lt; <span class="hljs-string">&#x27;\n&#x27;</span>;
+    <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;
+}
+</code></pre><p>逐行说明：</p>
+<ul>
+<li><code>#include &lt;iostream&gt;</code>：预处理指令，把标准库的 <code>iostream</code> 头文件（header）内容包含进来。<code>iostream</code> 提供标准输入输出对象 <code>std::cout</code>、<code>std::cin</code> 等。尖括号 <code>&lt;&gt;</code> 表示从系统头文件路径查找；引号 <code>&quot;...&quot;</code> 通常先查当前目录——这个区别会在第 21 章详细讲。</li>
+<li><code>int main()</code>：定义主函数（main function），返回类型是 <code>int</code>。<code>()</code> 表示不接受参数。</li>
+<li><code>{ ... }</code>：函数体（function body），由复合语句（compound statement）构成。</li>
+<li><code>std::cout &lt;&lt; &quot;Hello, C++!&quot; &lt;&lt; &#39;\n&#39;;</code>：<code>std::cout</code> 是标准输出流（standard output stream）对象；<code>&lt;&lt;</code> 是流插入运算符（stream insertion operator），把右侧内容写入左侧流。字符串字面量（string literal）用双引号包裹；<code>&#39;\n&#39;</code> 是字符字面量（character literal），表示换行符。<code>std::</code> 是命名空间限定符，见 1.7。</li>
+<li><code>return 0;</code>：从 <code>main</code> 返回整数 0，表示程序正常结束。操作系统据此判断退出状态（exit status），0 通常代表成功。</li>
+</ul>
+<p><strong>编译并运行</strong>（以 g++/MinGW 为例，在终端中执行）：</p>
+<pre><code class="language-bash">g++ -std=c++17 -Wall -Wextra -pedantic main.cpp -o main
+./main          <span class="hljs-comment"># Windows 下为 main.exe</span>
+</code></pre><p><code>-Wall -Wextra</code> 打开常用警告（warning），<code>-pedantic</code> 要求严格遵循标准。初学者也应该养成打开警告的习惯——很多隐蔽错误在警告阶段就能被发现。Dev-C++ 本质上调用的就是这类命令行工具，只是把流程包装成了图形界面。</p>
+<blockquote>
+<p><strong>出处</strong>：<a href="https://zh.cppreference.com/w/cpp/language/main_function" target="_blank" rel="noopener noreferrer">The main function</a>、<a href="https://zh.cppreference.com/w/cpp/language/operator_other" target="_blank" rel="noopener noreferrer">Expressions — stream operators</a>、<a href="https://zh.cppreference.com/w/cpp/language/string_literal" target="_blank" rel="noopener noreferrer">String literal</a></p>
+</blockquote>
+<hr>
+<h2 id="h5">1.4 main 函数：程序的入口<a class="heading-anchor" href="#h5" aria-label="锚点">#</a></h2>
+<p><code>main</code> 是程序开始执行时被调用的函数。关于它有几条必须记住的规则：</p>
+<ul>
+<li><p><strong>返回类型必须是 <code>int</code></strong>。<code>void main()</code> 在部分编译器（如某些版本的 MSVC、Dev-C++ 使用的 MinGW 扩展）下可能通过，但不符合标准，属于编译器扩展（compiler extension）。这是典型的语法考点：写 <code>void main()</code> 在标准 C++ 中是错误的。</p>
+</li>
+<li><p><strong>标准只规定两种形式</strong>：</p>
+<pre><code class="language-cpp"><span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span></span>;                          <span class="hljs-comment">// 无参数</span>
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">(<span class="hljs-type">int</span> argc, <span class="hljs-type">char</span>* argv[])</span></span>;    <span class="hljs-comment">// 带命令行参数</span>
+</code></pre><p>其他形式（如带第三个参数 <code>envp</code>）属于实现定义（implementation-defined），可移植代码不应依赖。</p>
+</li>
+<li><p><strong>可以省略末尾的 <code>return 0;</code></strong>。C++ 标准特别规定：如果控制流到达 <code>main</code> 函数体末尾而没有遇到 <code>return</code> 语句，效果等价于执行 <code>return 0;</code>。注意这条规则<strong>只对 <code>main</code> 成立</strong>；对任何其他返回非 <code>void</code> 的函数，控制流&quot;掉出末尾&quot;是未定义行为（undefined behavior, UB）。这是 C++ 与 C 的一个重要区别——C 中 <code>main</code> 掉出末尾返回的却是不确定值。</p>
+</li>
+<li><p><strong><code>main</code> 不能被显式调用、不能取地址、不能重载、不能声明为 <code>static</code> 或 <code>inline</code></strong>。它是语言层面特殊对待的函数。</p>
+</li>
+</ul>
+<p>带参数版本的两个参数含义：<code>argc</code>（argument count）是参数个数，<code>argv</code>（argument vector）是字符串数组，其中 <code>argv[0]</code> 通常是程序名。</p>
+<pre><code class="language-cpp"><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;iostream&gt;</span></span>
+
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">(<span class="hljs-type">int</span> argc, <span class="hljs-type">char</span>* argv[])</span>
+</span>{
+    std::cout &lt;&lt; <span class="hljs-string">&quot;argc = &quot;</span> &lt;&lt; argc &lt;&lt; <span class="hljs-string">&#x27;\n&#x27;</span>;
+    <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">0</span>; i &lt; argc; ++i)
+    {
+        std::cout &lt;&lt; <span class="hljs-string">&quot;argv[&quot;</span> &lt;&lt; i &lt;&lt; <span class="hljs-string">&quot;] = &quot;</span> &lt;&lt; argv[i] &lt;&lt; <span class="hljs-string">&#x27;\n&#x27;</span>;
+    }
+}
+</code></pre><blockquote>
+<p><strong>出处</strong>：<a href="https://zh.cppreference.com/w/cpp/language/main_function" target="_blank" rel="noopener noreferrer">The main function</a>、<a href="https://zh.cppreference.com/w/cpp/language/return" target="_blank" rel="noopener noreferrer">Statements — return</a></p>
+</blockquote>
+<hr>
+<h2 id="h6">1.5 注释（comment）<a class="heading-anchor" href="#h6" aria-label="锚点">#</a></h2>
+<p>C++ 支持两种注释：</p>
+<pre><code class="language-cpp"><span class="hljs-comment">// 单行注释：从 // 一直到本行结束</span>
+
+<span class="hljs-comment">/*
+ * 多行注释：可以跨行
+ * 注意：多行注释不能嵌套
+ */</span>
+</code></pre><p>几个容易考的细节：</p>
+<ul>
+<li>注释在翻译的第 3 阶段被替换为一个空格（space），因此 <code>int/*x*/a;</code> 合法，等价于 <code>int a;</code>。这也意味着注释不会在字符串字面量内部生效：<code>&quot;a//b&quot;</code> 中的 <code>//</code> 只是普通字符。</li>
+<li><code>/* ... */</code> <strong>不能嵌套</strong>；第一个 <code>*/</code> 就结束了注释。想&quot;注释掉一段本来含多行注释的代码&quot;，用 <code>#if 0 ... #endif</code> 更安全。</li>
+<li>注释不参与编译，不会产生任何运行时开销，也不会进入可执行文件。</li>
+<li>工程中注释用于解释&quot;为什么这么做&quot;（意图、约束、坑），而不是复述代码&quot;做了什么&quot;。好的命名往往比注释更有效。</li>
+</ul>
+<blockquote>
+<p><strong>出处</strong>：<a href="https://zh.cppreference.com/w/cpp/comment" target="_blank" rel="noopener noreferrer">Comments</a>、<a href="https://zh.cppreference.com/w/cpp/language/translation_phases" target="_blank" rel="noopener noreferrer">Phases of translation</a></p>
+</blockquote>
+<hr>
+<h2 id="h7">1.6 名字、标识符与关键字<a class="heading-anchor" href="#h7" aria-label="锚点">#</a></h2>
+<p>标识符（identifier）是用来给变量、函数、类、命名空间等命名的记号。规则：</p>
+<ul>
+<li>由字母、数字、下划线组成，<strong>首字符不能是数字</strong>；</li>
+<li>区分大小写：<code>Count</code> 与 <code>count</code> 是两个不同的名字；</li>
+<li>不能与关键字（keyword）同名，如 <code>int</code>、<code>class</code>、<code>return</code>、<code>for</code> 等；</li>
+<li>以下划线开头的名字有特殊保留规则：以下划线加大写字母开头、或含连续两个下划线的标识符，被标准保留给实现使用。<strong>自己写代码时不要用下划线开头命名</strong>，这是最容易踩的坑之一。</li>
+</ul>
+<p>C++ 是大小写敏感（case-sensitive）的语言，且对空格不敏感——但良好的缩进与空格不是装饰，而是可读性的基础。</p>
+<blockquote>
+<p><strong>出处</strong>：<a href="https://zh.cppreference.com/w/cpp/language/identifiers" target="_blank" rel="noopener noreferrer">Names and identifiers</a>、<a href="https://zh.cppreference.com/w/cpp/keyword" target="_blank" rel="noopener noreferrer">Keywords</a></p>
+</blockquote>
+<hr>
+<h2 id="h8">1.7 命名空间（namespace）与 <code>std</code><a class="heading-anchor" href="#h8" aria-label="锚点">#</a></h2>
+<p>标准库中的所有名字都放在命名空间 <code>std</code> 中。因此使用 <code>std::cout</code> 而不是裸写 <code>cout</code>。<code>::</code> 是作用域解析运算符（scope resolution operator）。</p>
+<p>有三种常见写法：</p>
+<pre><code class="language-cpp"><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;iostream&gt;</span></span>
+
+<span class="hljs-comment">// 写法一：完全限定，工程中推荐</span>
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span>
+</span>{
+    std::cout &lt;&lt; <span class="hljs-string">&quot;recommended&quot;</span> &lt;&lt; <span class="hljs-string">&#x27;\n&#x27;</span>;
+}
+
+<span class="hljs-comment">// 写法二：using 声明（using declaration），只引入一个名字</span>
+<span class="hljs-comment">// using std::cout;</span>
+<span class="hljs-comment">// cout &lt;&lt; &quot;ok&quot;;</span>
+
+<span class="hljs-comment">// 写法三：using 指令（using directive），引入整个命名空间</span>
+<span class="hljs-comment">// using namespace std;</span>
+<span class="hljs-comment">// cout &lt;&lt; &quot;works, but see below&quot;;</span>
+</code></pre><ul>
+<li><strong>写法一</strong>最安全，没有任何名字冲突风险。</li>
+<li><strong>写法二</strong>在局部作用域（如函数内部）使用比较可控。</li>
+<li><strong>写法三</strong>把 <code>std</code> 中所有名字都引入当前作用域，在小型练习程序里方便，但在<strong>头文件（header）中绝对不要写</strong>——它会污染所有包含该头文件的源文件，引发名字冲突。这是考点也是工程铁律。</li>
+</ul>
+<p>命名空间本身是 C++ 组织代码的基本工具，第 21 章会系统展开，包括嵌套命名空间、匿名命名空间、<code>namespace alias</code> 等。</p>
+<blockquote>
+<p><strong>出处</strong>：<a href="https://zh.cppreference.com/w/cpp/language/namespace" target="_blank" rel="noopener noreferrer">Namespace declaration</a>、<a href="https://zh.cppreference.com/w/cpp/language/using_declaration" target="_blank" rel="noopener noreferrer">Using declaration</a>、<a href="https://zh.cppreference.com/w/cpp/language/lookup" target="_blank" rel="noopener noreferrer">Name lookup</a></p>
+</blockquote>
+<hr>
+<h2 id="h9">1.8 输入输出初探：<code>cout</code> / <code>cin</code> / <code>endl</code><a class="heading-anchor" href="#h9" aria-label="锚点">#</a></h2>
+<p><code>&lt;iostream&gt;</code> 提供四个常用流对象：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>对象</th>
+<th>含义</th>
+<th>典型用途</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>std::cout</code></td>
+<td>标准输出（standard output）</td>
+<td>正常结果输出</td>
+</tr>
+<tr>
+<td><code>std::cin</code></td>
+<td>标准输入（standard input）</td>
+<td>从键盘读数据</td>
+</tr>
+<tr>
+<td><code>std::cerr</code></td>
+<td>标准错误（standard error），不缓冲</td>
+<td>错误信息</td>
+</tr>
+<tr>
+<td><code>std::clog</code></td>
+<td>标准日志（standard log），缓冲</td>
+<td>日志信息</td>
+</tr>
+</tbody></table></div>
+<p><code>&gt;&gt;</code> 是流提取运算符（stream extraction operator），从输入流读取数据：</p>
+<pre><code class="language-cpp"><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;iostream&gt;</span></span>
+
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span>
+</span>{
+    <span class="hljs-type">int</span> age = <span class="hljs-number">0</span>;
+    std::cout &lt;&lt; <span class="hljs-string">&quot;请输入年龄：&quot;</span>;
+    std::cin &gt;&gt; age;                       <span class="hljs-comment">// 读取一个整数</span>
+    std::cout &lt;&lt; <span class="hljs-string">&quot;年龄是：&quot;</span> &lt;&lt; age &lt;&lt; <span class="hljs-string">&#x27;\n&#x27;</span>;
+}
+</code></pre><p>关于换行：</p>
+<ul>
+<li><code>&#39;\n&#39;</code> 只插入换行符；</li>
+<li><code>std::endl</code> 插入换行<strong>并刷新（flush）输出缓冲区</strong>。刷新是有代价的系统调用，频繁使用会拖慢程序。</li>
+</ul>
+<p>因此<strong>默认用 <code>&#39;\n&#39;</code></strong>，只有在确实需要立刻看到输出（如调试长时间运行的程序、交互式提示）时才用 <code>std::endl</code>。很多教材通篇用 <code>endl</code>，那是历史习惯，不代表最佳实践。</p>
+<p>注意：<code>&lt;iostream&gt;</code> 与 C 风格的 <code>&lt;stdio.h&gt;</code> / <code>&lt;cstdio&gt;</code>（<code>printf</code>/<code>scanf</code>）是两套体系。初学阶段建议只用 <code>iostream</code>，避免混用导致输出顺序不符合预期（涉及同步设置，见 <code>std::ios::sync_with_stdio</code>）。</p>
+<p>本节只涉及控制台（console）输入输出。做练习或小工具时常用的<strong>文件读写</strong>（文件流 <code>fstream</code>）会在第 06 章给出&quot;快速上手&quot;小节，够用即可；完整体系（流状态、二进制模式、随机访问等）见第 20 章「文件流与格式化输出（进阶 IO）」。</p>
+<blockquote>
+<p><strong>出处</strong>：<a href="https://zh.cppreference.com/w/cpp/io/cout" target="_blank" rel="noopener noreferrer">std::cout, std::cerr, std::clog</a>、<a href="https://zh.cppreference.com/w/cpp/io/cin" target="_blank" rel="noopener noreferrer">std::cin</a>、<a href="https://zh.cppreference.com/w/cpp/io/manip/endl" target="_blank" rel="noopener noreferrer">std::endl</a></p>
+</blockquote>
+<hr>
+<h2 id="h10">1.9 常见错误与排错思路<a class="heading-anchor" href="#h10" aria-label="锚点">#</a></h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>现象</th>
+<th>可能原因</th>
+<th>所属阶段</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>expected &#39;;&#39; before ...</code></td>
+<td>上一行漏写分号</td>
+<td>编译</td>
+</tr>
+<tr>
+<td><code>&#39;cout&#39; was not declared</code></td>
+<td>漏写 <code>#include &lt;iostream&gt;</code> 或漏写 <code>std::</code></td>
+<td>编译</td>
+</tr>
+<tr>
+<td><code>undefined reference to main</code></td>
+<td>没有 <code>main</code> 函数，或链接时选错了入口</td>
+<td>链接</td>
+</tr>
+<tr>
+<td><code>stray &#39;\xxx&#39; in program</code></td>
+<td>中文标点（如全角分号、全角引号）混入代码</td>
+<td>编译</td>
+</tr>
+<tr>
+<td>程序一闪而过</td>
+<td>在 IDE 中运行结束后控制台自动关闭</td>
+<td>运行时环境</td>
+</tr>
+</tbody></table></div>
+<p>排错的基本原则：</p>
+<ol>
+<li><strong>先读第一条错误</strong>。后面的错误经常是第一条错误的连锁反应。</li>
+<li><strong>看错误行号，但不要只看那一行</strong>。漏分号、漏括号通常报错在下一行甚至更后面。</li>
+<li><strong>区分编译错误与链接错误</strong>：前者是代码本身不合语法或类型不对；后者是&quot;声明找到了，定义没找到&quot;。</li>
+<li><strong>打开警告</strong>（<code>-Wall -Wextra</code>），把警告当成潜在错误处理。</li>
+</ol>
+<blockquote>
+<p><strong>出处</strong>：<a href="https://zh.cppreference.com/w/cpp/language/translation_phases" target="_blank" rel="noopener noreferrer">Phases of translation</a>、<a href="https://zh.cppreference.com/w/cpp/language/definition" target="_blank" rel="noopener noreferrer">Definition and ODR</a></p>
+</blockquote>
+<hr>
+<h2 id="h11">1.10 语法考点 vs 工程实践<a class="heading-anchor" href="#h11" aria-label="锚点">#</a></h2>
+<p>这一栏贯穿整个系列，用来提醒&quot;考试怎么写&quot;和&quot;项目怎么写&quot;的区别：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>议题</th>
+<th>语法上</th>
+<th>工程中</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>void main()</code></td>
+<td>部分编译器接受，标准不允许</td>
+<td>永远写 <code>int main()</code></td>
+</tr>
+<tr>
+<td>省略 <code>main</code> 的 <code>return 0</code></td>
+<td>合法，编译器自动补</td>
+<td>显式写出更清晰、更可移植</td>
+</tr>
+<tr>
+<td><code>using namespace std;</code></td>
+<td>合法</td>
+<td>源文件里尽量少用，头文件中禁止</td>
+</tr>
+<tr>
+<td><code>std::endl</code> 换行</td>
+<td>合法</td>
+<td>优先 <code>&#39;\n&#39;</code>，除非需要刷新</td>
+</tr>
+<tr>
+<td>用下划线开头命名</td>
+<td>部分合法</td>
+<td>不用，避免与实现保留名冲突</td>
+</tr>
+</tbody></table></div>
+<p>记住： compiler 接受某个写法，不代表标准允许；标准允许某个写法，也不代表它是好习惯。</p>
+<hr>
+<h2 id="h12">本章小结<a class="heading-anchor" href="#h12" aria-label="锚点">#</a></h2>
+<ul>
+<li>C++ 是编译型、静态类型语言；源码经预处理、编译、汇编、链接四步变成可执行文件。</li>
+<li><code>main</code> 是程序入口，返回 <code>int</code>；只有 <code>main</code> 允许&quot;掉出末尾等价于 <code>return 0</code>&quot;。</li>
+<li>注释在翻译阶段被替换为空格，多行注释不能嵌套。</li>
+<li>标识符区分大小写，不要自己定义下划线开头的名字。</li>
+<li>标准库名字都在 <code>std</code> 命名空间中；头文件中禁止 <code>using namespace std;</code>。</li>
+<li>输出优先 <code>&#39;\n&#39;</code> 而不是 <code>std::endl</code>。</li>
+</ul>
+<hr>
+<h2 id="h13">练习<a class="heading-anchor" href="#h13" aria-label="锚点">#</a></h2>
+<ol>
+<li>写出一个程序，输出三行：你的名字、当前日期、一句自我介绍。</li>
+<li>写出带命令行参数版本的 <code>main</code>，编译后传入三个参数运行，观察 <code>argc</code> 和 <code>argv</code> 的输出。</li>
+<li>故意删掉 <code>main</code> 函数后编译，记录错误信息；再故意把 <code>std::cout</code> 写成 <code>cout</code>，记录错误信息。说明它们分别属于哪个阶段。</li>
+<li>查资料回答：为什么 <code>/* ... /* ... */ ... */</code> 会编译失败？<code>#if 0</code> 为什么能用来&quot;注释掉含注释的代码&quot;？</li>
+</ol>
+<hr>
+<blockquote>
+<p><strong>本节主要出处汇总</strong>：<a href="https://zh.cppreference.com/w/cpp/language" target="_blank" rel="noopener noreferrer">C++ language</a> · <a href="https://zh.cppreference.com/w/cpp/language/translation_phases" target="_blank" rel="noopener noreferrer">Phases of translation</a> · <a href="https://zh.cppreference.com/w/cpp/language/main_function" target="_blank" rel="noopener noreferrer">The main function</a> · <a href="https://zh.cppreference.com/w/cpp/comment" target="_blank" rel="noopener noreferrer">Comments</a> · <a href="https://zh.cppreference.com/w/cpp/language/identifiers" target="_blank" rel="noopener noreferrer">Names and identifiers</a> · <a href="https://zh.cppreference.com/w/cpp/language/namespace" target="_blank" rel="noopener noreferrer">Namespace declaration</a> · <a href="https://zh.cppreference.com/w/cpp/io/cout" target="_blank" rel="noopener noreferrer">std::cout</a> · <a href="https://zh.cppreference.com/w/cpp/io/manip/endl" target="_blank" rel="noopener noreferrer">std::endl</a> · <a href="https://zh.cppreference.com/w/cpp/preprocessor" target="_blank" rel="noopener noreferrer">Preprocessor</a></p>
+<p>内容依据 CppReference 整理，为便于学习做了顺序重排、删减与中文解释；如需权威完整表述请点击上述链接查阅原文。</p>
+</blockquote>
+</article><nav class="chapter-nav"><a class="chapter-nav-link prev" href="00.html"><span>← 上一篇</span><strong>00 目录与学习路线</strong></a><a class="chapter-nav-link next" href="02.html"><span>下一篇 →</span><strong>02 基本类型、变量与常量</strong></a></nav></main>
+  <aside class="toc-panel"><div class="toc-title">本页目录</div><nav class="toc-list"><a href="#h2" class="toc-item toc-depth-2">1.1 C++ 是什么</a><a href="#h3" class="toc-item toc-depth-2">1.2 从源文件到可执行程序：编译流程</a><a href="#h4" class="toc-item toc-depth-2">1.3 第一个程序：逐行拆解</a><a href="#h5" class="toc-item toc-depth-2">1.4 main 函数：程序的入口</a><a href="#h6" class="toc-item toc-depth-2">1.5 注释（comment）</a><a href="#h7" class="toc-item toc-depth-2">1.6 名字、标识符与关键字</a><a href="#h8" class="toc-item toc-depth-2">1.7 命名空间（namespace）与 std</a><a href="#h9" class="toc-item toc-depth-2">1.8 输入输出初探：cout / cin / endl</a><a href="#h10" class="toc-item toc-depth-2">1.9 常见错误与排错思路</a><a href="#h11" class="toc-item toc-depth-2">1.10 语法考点 vs 工程实践</a><a href="#h12" class="toc-item toc-depth-2">本章小结</a><a href="#h13" class="toc-item toc-depth-2">练习</a></nav></aside>
+</div>
+<script src="assets/app.js"></script>
+</body>
+</html>

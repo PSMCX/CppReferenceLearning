@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="C++ 学习手册在线阅读版：按顺序整理的语言基础、面向对象、泛型编程与标准库、语言机制及进阶主题。">
+<title>04 语句与控制流 · C++ 学习手册</title>
+<link rel="stylesheet" href="assets/style.css">
+<script>try{var t=localStorage.getItem('cpp-theme');document.documentElement.dataset.theme=t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(e){document.documentElement.dataset.theme='light'}</script>
+<script>try{if(localStorage.getItem('cpp-sidebar-hidden')==='1')document.documentElement.classList.add('sidebar-hidden')}catch(e){}</script>
+<script async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@latest/lib/analytics.global.js"></script>
+</head>
+<body>
+<div class="progress" id="progress"></div>
+<header class="topbar">
+  <div class="topbar-inner">
+    <button class="icon-btn menu-btn" id="menuBtn" aria-label="打开目录">☰</button>
+    <a class="brand" href="index.html"><span class="brand-mark">C++</span><span>学习手册</span></a>
+    <div class="search-wrap">
+      <span class="search-icon">⌕</span>
+      <input id="searchInput" type="search" placeholder="搜索所有章节内容… 按 / 聚焦" autocomplete="off" spellcheck="false">
+      <kbd>/</kbd>
+      <div class="search-results" id="searchResults" hidden></div>
+    </div>
+    <button class="icon-btn sidebar-toggle" id="sidebarToggle" title="隐藏章节目录" aria-label="隐藏章节目录">隐藏目录</button>
+    <button class="icon-btn theme-btn" id="themeBtn" title="切换明暗主题" aria-label="切换明暗主题">◐</button>
+  </div>
+</header>
+<div class="mobile-overlay" id="mobileOverlay"></div>
+<div class="shell">
+  <aside class="sidebar" id="sidebar"><div class="sidebar-head"><a class="sidebar-home" href="index.html">📚 总览与学习路线</a><button class="sidebar-collapse" id="sidebarCollapse" title="隐藏章节目录" aria-label="隐藏章节目录">«</button></div><nav class="nav-list"><div class="nav-group"><div class="nav-group-title">导览</div><a class="nav-link" href="00.html" data-file="00.html"><span class="nav-num">00</span><span class="nav-title">00 目录与学习路线</span></a></div><div class="nav-group"><div class="nav-group-title">第一部分 · 入门基础</div><a class="nav-link" href="01.html" data-file="01.html"><span class="nav-num">01</span><span class="nav-title">01 C++ 入门：从零写出第一个程序</span></a><a class="nav-link" href="02.html" data-file="02.html"><span class="nav-num">02</span><span class="nav-title">02 基本类型、变量与常量</span></a><a class="nav-link" href="03.html" data-file="03.html"><span class="nav-num">03</span><span class="nav-title">03 运算符与表达式</span></a><a class="nav-link" href="04.html" data-file="04.html"><span class="nav-num">04</span><span class="nav-title">04 语句与控制流</span></a><a class="nav-link" href="05.html" data-file="05.html"><span class="nav-num">05</span><span class="nav-title">05 函数</span></a><a class="nav-link" href="06.html" data-file="06.html"><span class="nav-num">06</span><span class="nav-title">06 数组与 C 风格字符串</span></a><a class="nav-link" href="07.html" data-file="07.html"><span class="nav-num">07</span><span class="nav-title">07 指针与引用</span></a><a class="nav-link" href="08.html" data-file="08.html"><span class="nav-num">08</span><span class="nav-title">08 作用域、存储期与对象生命周期（含静态局部变量与内部链接、作用域枚举 enum class）</span></a></div><div class="nav-group"><div class="nav-group-title">第二部分 · 面向对象</div><a class="nav-link" href="09.html" data-file="09.html"><span class="nav-num">09</span><span class="nav-title">09 类与对象基础（含访问控制、friend 友元、静态成员 static）</span></a><a class="nav-link" href="10.html" data-file="10.html"><span class="nav-num">10</span><span class="nav-title">10 构造函数与析构函数</span></a><a class="nav-link" href="11.html" data-file="11.html"><span class="nav-num">11</span><span class="nav-title">11 拷贝控制、移动语义与 Rule of 3/5/0（含右值引用、std::move / std::forward 完美转发）</span></a><a class="nav-link" href="12.html" data-file="12.html"><span class="nav-num">12</span><span class="nav-title">12 继承与多态（含虚继承解决菱形继承、final / override）</span></a><a class="nav-link" href="13.html" data-file="13.html"><span class="nav-num">13</span><span class="nav-title">13 运算符重载与类型转换（含 explicit 防止隐式转换、转换运算符；friend 作为运算符重载配套写法回指第 09 章）</span></a></div><div class="nav-group"><div class="nav-group-title">第三部分 · 泛型编程与标准库</div><a class="nav-link" href="14.html" data-file="14.html"><span class="nav-num">14</span><span class="nav-title">14 模板基础：函数模板与类模板（static assert 编译期断言从第 02 章直接引用，用于约束模板参数）</span></a><a class="nav-link" href="15.html" data-file="15.html"><span class="nav-num">15</span><span class="nav-title">15 模板进阶：特化、SFINAE、变参模板与 Concepts</span><span class="nav-badge">了</span></a><a class="nav-link" href="16.html" data-file="16.html"><span class="nav-num">16</span><span class="nav-title">16 STL 容器</span></a><a class="nav-link" href="17.html" data-file="17.html"><span class="nav-num">17</span><span class="nav-title">17 迭代器与算法（正式引入 lambda 表达式）</span></a><a class="nav-link" href="18.html" data-file="18.html"><span class="nav-num">18</span><span class="nav-title">18 智能指针与 RAII</span></a></div><div class="nav-group"><div class="nav-group-title">第四部分 · 语言机制</div><a class="nav-link" href="19.html" data-file="19.html"><span class="nav-num">19</span><span class="nav-title">19 异常处理（exception handling）</span></a><a class="nav-link" href="20.html" data-file="20.html"><span class="nav-num">20</span><span class="nav-title">20 文件流与格式化输出（进阶 IO）</span></a><a class="nav-link" href="21.html" data-file="21.html"><span class="nav-num">21</span><span class="nav-title">21 命名空间、预处理与头文件</span></a></div><div class="nav-group"><div class="nav-group-title">第五部分 · 拓展与进阶</div><a class="nav-link" href="22.html" data-file="22.html"><span class="nav-num">22</span><span class="nav-title">22 时间与随机：chrono、random</span><span class="nav-badge">了</span></a><a class="nav-link" href="23.html" data-file="23.html"><span class="nav-num">23</span><span class="nav-title">23 现代工具类型：optional、variant、any、filesystem</span><span class="nav-badge">了</span></a><a class="nav-link" href="24.html" data-file="24.html"><span class="nav-num">24</span><span class="nav-title">24 字符编码、本地化与正则表达式</span><span class="nav-badge">了</span></a><a class="nav-link" href="25.html" data-file="25.html"><span class="nav-num">25</span><span class="nav-title">25 并发与多线程</span><span class="nav-badge">了</span></a><a class="nav-link" href="26.html" data-file="26.html"><span class="nav-num">26</span><span class="nav-title">26 C++14/17/20/23 新特性速览</span><span class="nav-badge">了</span></a><a class="nav-link" href="27.html" data-file="27.html"><span class="nav-num">27</span><span class="nav-title">27 惯用法与设计模式：CRTP、PIMPL</span><span class="nav-badge">了</span></a><a class="nav-link" href="28.html" data-file="28.html"><span class="nav-num">28</span><span class="nav-title">28 语言语义与底层主题：as-if、零开销、UB、对齐、union</span><span class="nav-badge">了</span></a></div><div class="nav-group"><div class="nav-group-title">附录</div><a class="nav-link" href="29.html" data-file="29.html"><span class="nav-num">29</span><span class="nav-title">29 附录：C 与 C++ 差异对照</span><span class="nav-badge">了</span></a></div></nav><div class="sidebar-foot">C++ 学习手册 · 离线可用</div></aside>
+  <main class="content"><article class="article"><div class="article-meta"><a href="index.html">全部章节</a><span>/</span><span>04</span><span class="meta-badge core">核心章节</span></div><h1 id="h1">04 语句与控制流<a class="heading-anchor" href="#h1" aria-label="锚点">#</a></h1>
+<blockquote>
+<p><strong>学习目标</strong></p>
+<ul>
+<li>掌握表达式语句、复合语句、空语句等基本语句形式；</li>
+<li>熟练使用 <code>if</code> / <code>else</code>、<code>switch</code>、<code>?:</code> 实现分支；</li>
+<li>熟练使用 <code>for</code>、<code>while</code>、<code>do-while</code> 实现循环，理解 <code>break</code> / <code>continue</code>；</li>
+<li>掌握范围 <code>for</code>（range-based <code>for</code>）的初步形式，能遍历数组和容器；</li>
+<li>学会避免控制流中的常见陷阱（悬空 <code>else</code>、漏 <code>break</code>、<code>switch</code> 穿透、循环变量失效等）。</li>
+</ul>
+</blockquote>
+<blockquote>
+<p><strong>约定</strong>：本文用中文讲解，关键术语首次出现时用括号标注英文。所有代码均可直接编译运行；&quot;考点&quot;表示考试常考但工程中未必推荐。</p>
+</blockquote>
+<blockquote>
+<p><strong>前置引用</strong>：本章的范围 <code>for</code> 会用到数组（第 06 章）与容器（第 16 章），这里只给&quot;能遍历&quot;的初步形式，正式语法与原理在第 06 章展开；<code>if constexpr</code>（C++17）与模板相关，见第 14 章。</p>
+</blockquote>
+<hr>
+<h2 id="h2">4.1 语句（statement）概览<a class="heading-anchor" href="#h2" aria-label="锚点">#</a></h2>
+<p>C++ 程序由语句组成。常见语句类型：</p>
+<ul>
+<li><strong>表达式语句（expression statement）</strong>：表达式后加分号，如 <code>a = b + 1;</code>、<code>std::cout &lt;&lt; a;</code>；</li>
+<li><strong>复合语句（compound statement）</strong>，又称块（block）：<code>{ ... }</code>，把多条语句组织成一个作用域（第 08 章讲作用域）；</li>
+<li><strong>空语句（null statement）</strong>：单独一个 <code>;</code>，表示&quot;什么也不做&quot;，有时用于空循环体；</li>
+<li><strong>声明语句（declaration statement）</strong>：如 <code>int x = 0;</code>（第 02 章）；</li>
+<li><strong>控制流语句</strong>：分支（<code>if</code>、<code>switch</code>）、循环（<code>for</code>、<code>while</code>、<code>do</code>）、跳转（<code>break</code>、<code>continue</code>、<code>return</code>、<code>goto</code>）。</li>
+</ul>
+<p>语句与表达式的区别：<strong>表达式有值，语句没有</strong>。分号是语句的结束标志，不是表达式的一部分。</p>
+<blockquote>
+<p><strong>出处</strong>：<a href="https://zh.cppreference.com/w/cpp/language/statements" target="_blank" rel="noopener noreferrer">Statements</a></p>
+</blockquote>
+<hr>
+<h2 id="h3">4.2 分支：<code>if</code> / <code>else</code><a class="heading-anchor" href="#h3" aria-label="锚点">#</a></h2>
+<pre><code class="language-cpp"><span class="hljs-type">int</span> score = <span class="hljs-number">85</span>;
+<span class="hljs-keyword">if</span> (score &gt;= <span class="hljs-number">90</span>) {
+    std::cout &lt;&lt; <span class="hljs-string">&quot;优秀\n&quot;</span>;
+} <span class="hljs-keyword">else</span> <span class="hljs-keyword">if</span> (score &gt;= <span class="hljs-number">60</span>) {
+    std::cout &lt;&lt; <span class="hljs-string">&quot;及格\n&quot;</span>;
+} <span class="hljs-keyword">else</span> {
+    std::cout &lt;&lt; <span class="hljs-string">&quot;不及格\n&quot;</span>;
+}
+</code></pre><p>条件必须是可转换为 <code>bool</code> 的表达式。多个 <code>else if</code> 形成分支链，从上到下匹配，命中即停止。</p>
+<p><strong>悬空 else（dangling else）问题</strong>：<code>else</code> 总是与<strong>最近的、尚未匹配的 <code>if</code></strong> 配对：</p>
+<pre><code class="language-cpp"><span class="hljs-keyword">if</span> (a)
+    <span class="hljs-keyword">if</span> (b)
+        <span class="hljs-built_in">foo</span>();
+<span class="hljs-keyword">else</span>              <span class="hljs-comment">// 这个 else 属于内层 if (b)，不是外层 if (a)！</span>
+    <span class="hljs-built_in">bar</span>();
+</code></pre><p>缩进会误导人——编译器不看缩进。<strong>永远用大括号</strong>写清层次，这是防止此类 bug 的唯一可靠方法。</p>
+<p><strong>C++17 的 <code>if constexpr</code></strong>：在编译期判断条件，不满足的分支会被丢弃（不实例化）。它主要用于模板（第 14 章），普通代码里用 <code>if</code> 即可。</p>
+<blockquote>
+<p><strong>出处</strong>：<a href="https://zh.cppreference.com/w/cpp/language/if" target="_blank" rel="noopener noreferrer">if statement</a></p>
+</blockquote>
+<hr>
+<h2 id="h4">4.3 分支：<code>switch</code><a class="heading-anchor" href="#h4" aria-label="锚点">#</a></h2>
+<p><code>switch</code> 根据整数表达式的值跳转到匹配的 <code>case</code> 标签：</p>
+<pre><code class="language-cpp"><span class="hljs-type">int</span> day = <span class="hljs-number">3</span>;
+<span class="hljs-keyword">switch</span> (day) {
+<span class="hljs-keyword">case</span> <span class="hljs-number">1</span>: std::cout &lt;&lt; <span class="hljs-string">&quot;周一\n&quot;</span>; <span class="hljs-keyword">break</span>;
+<span class="hljs-keyword">case</span> <span class="hljs-number">2</span>: std::cout &lt;&lt; <span class="hljs-string">&quot;周二\n&quot;</span>; <span class="hljs-keyword">break</span>;
+<span class="hljs-keyword">case</span> <span class="hljs-number">3</span>: std::cout &lt;&lt; <span class="hljs-string">&quot;周三\n&quot;</span>; <span class="hljs-keyword">break</span>;
+<span class="hljs-keyword">default</span>: std::cout &lt;&lt; <span class="hljs-string">&quot;其他\n&quot;</span>; <span class="hljs-keyword">break</span>;
+}
+</code></pre><p>关键规则与陷阱：</p>
+<ol>
+<li><strong>条件必须是整型或枚举</strong>（或能隐式转换为整型的类类型）——不能用 <code>double</code>、字符串，<code>switch (std::string)</code> 非法。</li>
+<li><strong><code>case</code> 标签必须是编译期常量</strong>，不能是变量。</li>
+<li><strong>穿透（fall-through）</strong>：匹配到某个 <code>case</code> 后，若没有 <code>break</code>，会<strong>继续执行后面所有 <code>case</code> 的代码</strong>，直到遇到 <code>break</code> 或 <code>switch</code> 结束。这是最常见的 <code>switch</code> bug。</li>
+<li>C++17 引入 <code>[[fallthrough]]</code> 属性（见第 *26 章）来显式标记&quot;我故意要穿透&quot;，以消除编译器警告。</li>
+</ol>
+<p><code>switch</code> 适合离散取值的多路分支（如枚举状态机）；连续范围判断用 <code>if-else if</code> 更合适。</p>
+<blockquote>
+<p><strong>出处</strong>：<a href="https://zh.cppreference.com/w/cpp/language/switch" target="_blank" rel="noopener noreferrer">switch statement</a></p>
+</blockquote>
+<hr>
+<h2 id="h5">4.4 循环：<code>while</code> / <code>do-while</code> / <code>for</code><a class="heading-anchor" href="#h5" aria-label="锚点">#</a></h2>
+<h3 id="h6">4.4.1 <code>while</code>：先判断后执行<a class="heading-anchor" href="#h6" aria-label="锚点">#</a></h3>
+<pre><code class="language-cpp"><span class="hljs-type">int</span> i = <span class="hljs-number">0</span>;
+<span class="hljs-keyword">while</span> (i &lt; <span class="hljs-number">5</span>) {
+    std::cout &lt;&lt; i &lt;&lt; <span class="hljs-string">&#x27;\n&#x27;</span>;
+    ++i;
+}
+</code></pre><p>条件在每次迭代前检查；一开始为假则循环体一次都不执行。</p>
+<h3 id="h7">4.4.2 <code>do-while</code>：先执行后判断<a class="heading-anchor" href="#h7" aria-label="锚点">#</a></h3>
+<pre><code class="language-cpp"><span class="hljs-type">int</span> i = <span class="hljs-number">0</span>;
+<span class="hljs-keyword">do</span> {
+    std::cout &lt;&lt; i &lt;&lt; <span class="hljs-string">&#x27;\n&#x27;</span>;
+    ++i;
+} <span class="hljs-keyword">while</span> (i &lt; <span class="hljs-number">5</span>);   <span class="hljs-comment">// 注意结尾分号</span>
+</code></pre><p>循环体<strong>至少执行一次</strong>，即使条件一开始为假。适合&quot;至少要执行一次&quot;的场景（如反复询问用户输入直到合法）。</p>
+<h3 id="h8">4.4.3 <code>for</code>：计数循环的瑞士军刀<a class="heading-anchor" href="#h8" aria-label="锚点">#</a></h3>
+<pre><code class="language-cpp"><span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">0</span>; i &lt; <span class="hljs-number">10</span>; ++i) {
+    std::cout &lt;&lt; i &lt;&lt; <span class="hljs-string">&#x27;\n&#x27;</span>;
+}
+</code></pre><p><code>for (初始化; 条件; 迭代表达式)</code> 的执行顺序：初始化一次 → 检查条件 → 执行循环体 → 执行迭代表达式 → 回到条件检查。三个部分都可省略（<code>for (;;)</code> 是无限循环）。</p>
+<p>在 <code>for (int i = 0; ...)</code> 中声明的 <code>i</code> 作用域仅限于循环内（第 08 章），循环结束后不可见——这通常是好事，避免污染外部作用域。</p>
+<blockquote>
+<p><strong>考点</strong>：<code>for</code> 循环里比较用 <code>&lt;</code> 而非 <code>&lt;=</code> 是通用惯例（配合从 0 开始的计数），能自然处理空范围；边界条件写错（off-by-one）是循环最常见的 bug。</p>
+</blockquote>
+<blockquote>
+<p><strong>出处</strong>：<a href="https://zh.cppreference.com/w/cpp/language/while" target="_blank" rel="noopener noreferrer">while statement</a>、<a href="https://zh.cppreference.com/w/cpp/language/do" target="_blank" rel="noopener noreferrer">do-while statement</a>、<a href="https://zh.cppreference.com/w/cpp/language/for" target="_blank" rel="noopener noreferrer">for statement</a></p>
+</blockquote>
+<hr>
+<h2 id="h9">4.5 跳转语句：<code>break</code> / <code>continue</code> / <code>return</code> / <code>goto</code><a class="heading-anchor" href="#h9" aria-label="锚点">#</a></h2>
+<ul>
+<li><strong><code>break</code></strong>：跳出最近的 <code>for</code> / <code>while</code> / <code>do</code> / <code>switch</code>；</li>
+<li><strong><code>continue</code></strong>：跳过本次循环剩余部分，直接进入下一次迭代；</li>
+<li><strong><code>return</code></strong>：从函数返回（第 05 章），可带返回值；</li>
+<li><strong><code>goto</code></strong>：无条件跳转到同一函数内的标签。</li>
+</ul>
+<blockquote>
+<p><strong>工程立场</strong>：<code>goto</code> 几乎从不在现代 C++ 业务代码中使用——它让控制流难以追踪。仅极少数场景（如深层嵌套的错误清理）有讨论价值，初学阶段直接忽略即可。<code>break</code> / <code>continue</code> 滥用同样会损害可读性，能用清晰的条件表达时优先不用。</p>
+</blockquote>
+<blockquote>
+<p><strong>出处</strong>：<a href="https://zh.cppreference.com/w/cpp/language/jump_statement" target="_blank" rel="noopener noreferrer">break / continue / goto statements</a></p>
+</blockquote>
+<hr>
+<h2 id="h10">4.6 范围 <code>for</code>（初步形式）<a class="heading-anchor" href="#h10" aria-label="锚点">#</a></h2>
+<p>C++11 引入的范围 <code>for</code>（range-based <code>for</code>）提供了一种简洁的遍历写法：</p>
+<pre><code class="language-cpp"><span class="hljs-type">int</span> arr[] = {<span class="hljs-number">1</span>, <span class="hljs-number">2</span>, <span class="hljs-number">3</span>, <span class="hljs-number">4</span>, <span class="hljs-number">5</span>};
+<span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> x : arr) {          <span class="hljs-comment">// 依次取出 arr 的每个元素</span>
+    std::cout &lt;&lt; x &lt;&lt; <span class="hljs-string">&#x27;\n&#x27;</span>;
+}
+</code></pre><p>读法：&quot;对 <code>arr</code> 中的每一个元素 <code>x</code>，执行循环体&quot;。相比传统下标循环，它不需要关心长度、不会越界、意图更清晰。</p>
+<p>结合 <code>auto</code>（第 02 章）可省略元素类型：</p>
+<pre><code class="language-cpp"><span class="hljs-keyword">for</span> (<span class="hljs-keyword">auto</span> x : arr) { <span class="hljs-comment">/* ... */</span> }
+</code></pre><p>若想在循环中修改元素，用引用形式（引用的完整讲解在第 07 章）：</p>
+<pre><code class="language-cpp"><span class="hljs-keyword">for</span> (<span class="hljs-type">int</span>&amp; x : arr) {
+    x *= <span class="hljs-number">2</span>;                   <span class="hljs-comment">// 直接修改原数组元素</span>
+}
+</code></pre><blockquote>
+<p><strong>前置引用</strong>：本章只要求&quot;会用&quot;范围 <code>for</code> 遍历数组和容器。它的展开规则（依赖 <code>begin()</code> / <code>end()</code>、迭代器）、<code>auto&amp;</code> 与 <code>auto&amp;&amp;</code> 的区别、以及遍历 <code>map</code> 时的用法（结构化绑定，第 16 章），统一在第 06 章正式讲解。这里只需记住三种常用写法：值 <code>x</code>、引用 <code>x&amp;</code>、自动类型 <code>auto</code>。</p>
+</blockquote>
+<blockquote>
+<p><strong>出处</strong>：<a href="https://zh.cppreference.com/w/cpp/language/range-for" target="_blank" rel="noopener noreferrer">Range-based for loop</a></p>
+</blockquote>
+<hr>
+<h2 id="h11">4.7 控制流常见陷阱小结<a class="heading-anchor" href="#h11" aria-label="锚点">#</a></h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>陷阱</th>
+<th>后果</th>
+<th>对策</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>if</code> 漏大括号导致悬空 <code>else</code></td>
+<td>逻辑与缩进不符</td>
+<td>一律加大括号</td>
+</tr>
+<tr>
+<td><code>switch</code> 漏 <code>break</code></td>
+<td>意外穿透执行后续 case</td>
+<td>每个 case 写 <code>break</code>，或标 <code>[[fallthrough]]</code></td>
+</tr>
+<tr>
+<td><code>switch</code> 条件用 <code>double</code></td>
+<td>编译失败</td>
+<td>改用 <code>if</code> 或转成整型</td>
+</tr>
+<tr>
+<td><code>while (i = 0)</code> 误写赋值</td>
+<td>条件恒假或恒真</td>
+<td>常量放左侧 <code>if (0 == i)</code>，或开警告</td>
+</tr>
+<tr>
+<td>循环变量边界写错</td>
+<td>off-by-one</td>
+<td>用 <code>&lt;</code> + 从 0 开始，或范围 <code>for</code></td>
+</tr>
+<tr>
+<td>循环内改迭代器/容器</td>
+<td>迭代器失效、UB</td>
+<td>遵循容器的修改规则（第 16 章）</td>
+</tr>
+</tbody></table></div>
+<hr>
+<h2 id="h12">语法考点 vs 工程实践<a class="heading-anchor" href="#h12" aria-label="锚点">#</a></h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>议题</th>
+<th>语法上</th>
+<th>工程中</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>if</code> 不写大括号</td>
+<td>单语句时合法</td>
+<td>一律写大括号，防悬空 else 与后续改动出错</td>
+</tr>
+<tr>
+<td><code>switch</code> 依赖穿透</td>
+<td>合法</td>
+<td>显式 <code>break</code>，故意穿透要标注</td>
+</tr>
+<tr>
+<td><code>goto</code></td>
+<td>合法</td>
+<td>几乎不用，控制流应保持清晰</td>
+</tr>
+<tr>
+<td>下标循环 vs 范围 <code>for</code></td>
+<td>都合法</td>
+<td>遍历全容器优先范围 <code>for</code>，意图清晰且不易越界</td>
+</tr>
+<tr>
+<td><code>for (;;)</code> 无限循环</td>
+<td>合法</td>
+<td>常用，但循环体内须有明确的退出条件</td>
+</tr>
+</tbody></table></div>
+<hr>
+<h2 id="h13">本章小结<a class="heading-anchor" href="#h13" aria-label="锚点">#</a></h2>
+<ul>
+<li>语句组成程序；表达式有值、语句没有，分号结束语句。</li>
+<li><code>if-else</code> 分支要加大括号；<code>else</code> 与最近的未匹配 <code>if</code> 配对。</li>
+<li><code>switch</code> 条件必须是整型/枚举，<code>case</code> 标签必须是常量，漏 <code>break</code> 会穿透。</li>
+<li><code>while</code> 先判断、<code>do-while</code> 至少执行一次、<code>for</code> 适合计数循环。</li>
+<li><code>break</code> 跳出、<code>continue</code> 进入下一轮、<code>goto</code> 工程中基本不用。</li>
+<li>范围 <code>for</code> 是遍历容器/数组的推荐写法，<code>auto&amp;</code> 可修改元素，原理在第 06 章展开。</li>
+</ul>
+<hr>
+<h2 id="h14">练习<a class="heading-anchor" href="#h14" aria-label="锚点">#</a></h2>
+<ol>
+<li>写一个程序：输入一个 0~6 的整数表示星期几，用 <code>switch</code> 输出对应中文星期名，包含 <code>default</code> 分支处理非法输入。故意删掉某个 <code>break</code>，观察穿透现象。</li>
+<li>用三种循环（<code>while</code>、<code>do-while</code>、<code>for</code>）分别实现&quot;打印 1 到 10&quot;，体会它们的差异。</li>
+<li>写一个 <code>while</code> 循环反复要求用户输入正数，输入非正数就继续要求，直到输入合法为止（提示：用 <code>continue</code>）。</li>
+<li>用范围 <code>for</code> 遍历 <code>int arr[] = {1,2,3,4,5}</code>，先打印每个元素，再用 <code>int&amp;</code> 把它们全部翻倍后再打印一次。</li>
+<li>分析下面代码的输出，并解释为什么 <code>else</code> 属于内层 <code>if</code>：<pre><code class="language-cpp"><span class="hljs-type">int</span> a = <span class="hljs-number">0</span>, b = <span class="hljs-number">1</span>;
+<span class="hljs-keyword">if</span> (a)
+    <span class="hljs-keyword">if</span> (b)
+        std::cout &lt;&lt; <span class="hljs-string">&quot;A&quot;</span>;
+<span class="hljs-keyword">else</span>
+    std::cout &lt;&lt; <span class="hljs-string">&quot;B&quot;</span>;
+</code></pre></li>
+</ol>
+<hr>
+<blockquote>
+<p><strong>本节主要出处汇总</strong>：<a href="https://zh.cppreference.com/w/cpp/language/statements" target="_blank" rel="noopener noreferrer">Statements</a> · <a href="https://zh.cppreference.com/w/cpp/language/if" target="_blank" rel="noopener noreferrer">if</a> · <a href="https://zh.cppreference.com/w/cpp/language/switch" target="_blank" rel="noopener noreferrer">switch</a> · <a href="https://zh.cppreference.com/w/cpp/language/while" target="_blank" rel="noopener noreferrer">while</a> · <a href="https://zh.cppreference.com/w/cpp/language/do" target="_blank" rel="noopener noreferrer">do-while</a> · <a href="https://zh.cppreference.com/w/cpp/language/for" target="_blank" rel="noopener noreferrer">for</a> · <a href="https://zh.cppreference.com/w/cpp/language/jump_statement" target="_blank" rel="noopener noreferrer">Jump statements</a> · <a href="https://zh.cppreference.com/w/cpp/language/range-for" target="_blank" rel="noopener noreferrer">Range-based for</a></p>
+<p>内容依据 CppReference 整理，为便于学习做了顺序重排、删减与中文解释；如需权威完整表述请点击上述链接查阅原文。</p>
+</blockquote>
+</article><nav class="chapter-nav"><a class="chapter-nav-link prev" href="03.html"><span>← 上一篇</span><strong>03 运算符与表达式</strong></a><a class="chapter-nav-link next" href="05.html"><span>下一篇 →</span><strong>05 函数</strong></a></nav></main>
+  <aside class="toc-panel"><div class="toc-title">本页目录</div><nav class="toc-list"><a href="#h2" class="toc-item toc-depth-2">4.1 语句（statement）概览</a><a href="#h3" class="toc-item toc-depth-2">4.2 分支：if / else</a><a href="#h4" class="toc-item toc-depth-2">4.3 分支：switch</a><a href="#h5" class="toc-item toc-depth-2">4.4 循环：while / do-while / for</a><a href="#h6" class="toc-item toc-depth-3">4.4.1 while：先判断后执行</a><a href="#h7" class="toc-item toc-depth-3">4.4.2 do-while：先执行后判断</a><a href="#h8" class="toc-item toc-depth-3">4.4.3 for：计数循环的瑞士军刀</a><a href="#h9" class="toc-item toc-depth-2">4.5 跳转语句：break / continue / return / goto</a><a href="#h10" class="toc-item toc-depth-2">4.6 范围 for（初步形式）</a><a href="#h11" class="toc-item toc-depth-2">4.7 控制流常见陷阱小结</a><a href="#h12" class="toc-item toc-depth-2">语法考点 vs 工程实践</a><a href="#h13" class="toc-item toc-depth-2">本章小结</a><a href="#h14" class="toc-item toc-depth-2">练习</a></nav></aside>
+</div>
+<script src="assets/app.js"></script>
+</body>
+</html>

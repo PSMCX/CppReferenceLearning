@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="C++ 学习手册在线阅读版：按顺序整理的语言基础、面向对象、泛型编程与标准库、语言机制及进阶主题。">
+<title>24 字符编码、本地化与正则表达式 · C++ 学习手册</title>
+<link rel="stylesheet" href="assets/style.css">
+<script>try{var t=localStorage.getItem('cpp-theme');document.documentElement.dataset.theme=t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(e){document.documentElement.dataset.theme='light'}</script>
+<script>try{if(localStorage.getItem('cpp-sidebar-hidden')==='1')document.documentElement.classList.add('sidebar-hidden')}catch(e){}</script>
+<script async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@latest/lib/analytics.global.js"></script>
+</head>
+<body>
+<div class="progress" id="progress"></div>
+<header class="topbar">
+  <div class="topbar-inner">
+    <button class="icon-btn menu-btn" id="menuBtn" aria-label="打开目录">☰</button>
+    <a class="brand" href="index.html"><span class="brand-mark">C++</span><span>学习手册</span></a>
+    <div class="search-wrap">
+      <span class="search-icon">⌕</span>
+      <input id="searchInput" type="search" placeholder="搜索所有章节内容… 按 / 聚焦" autocomplete="off" spellcheck="false">
+      <kbd>/</kbd>
+      <div class="search-results" id="searchResults" hidden></div>
+    </div>
+    <button class="icon-btn sidebar-toggle" id="sidebarToggle" title="隐藏章节目录" aria-label="隐藏章节目录">隐藏目录</button>
+    <button class="icon-btn theme-btn" id="themeBtn" title="切换明暗主题" aria-label="切换明暗主题">◐</button>
+  </div>
+</header>
+<div class="mobile-overlay" id="mobileOverlay"></div>
+<div class="shell">
+  <aside class="sidebar" id="sidebar"><div class="sidebar-head"><a class="sidebar-home" href="index.html">📚 总览与学习路线</a><button class="sidebar-collapse" id="sidebarCollapse" title="隐藏章节目录" aria-label="隐藏章节目录">«</button></div><nav class="nav-list"><div class="nav-group"><div class="nav-group-title">导览</div><a class="nav-link" href="00.html" data-file="00.html"><span class="nav-num">00</span><span class="nav-title">00 目录与学习路线</span></a></div><div class="nav-group"><div class="nav-group-title">第一部分 · 入门基础</div><a class="nav-link" href="01.html" data-file="01.html"><span class="nav-num">01</span><span class="nav-title">01 C++ 入门：从零写出第一个程序</span></a><a class="nav-link" href="02.html" data-file="02.html"><span class="nav-num">02</span><span class="nav-title">02 基本类型、变量与常量</span></a><a class="nav-link" href="03.html" data-file="03.html"><span class="nav-num">03</span><span class="nav-title">03 运算符与表达式</span></a><a class="nav-link" href="04.html" data-file="04.html"><span class="nav-num">04</span><span class="nav-title">04 语句与控制流</span></a><a class="nav-link" href="05.html" data-file="05.html"><span class="nav-num">05</span><span class="nav-title">05 函数</span></a><a class="nav-link" href="06.html" data-file="06.html"><span class="nav-num">06</span><span class="nav-title">06 数组与 C 风格字符串</span></a><a class="nav-link" href="07.html" data-file="07.html"><span class="nav-num">07</span><span class="nav-title">07 指针与引用</span></a><a class="nav-link" href="08.html" data-file="08.html"><span class="nav-num">08</span><span class="nav-title">08 作用域、存储期与对象生命周期（含静态局部变量与内部链接、作用域枚举 enum class）</span></a></div><div class="nav-group"><div class="nav-group-title">第二部分 · 面向对象</div><a class="nav-link" href="09.html" data-file="09.html"><span class="nav-num">09</span><span class="nav-title">09 类与对象基础（含访问控制、friend 友元、静态成员 static）</span></a><a class="nav-link" href="10.html" data-file="10.html"><span class="nav-num">10</span><span class="nav-title">10 构造函数与析构函数</span></a><a class="nav-link" href="11.html" data-file="11.html"><span class="nav-num">11</span><span class="nav-title">11 拷贝控制、移动语义与 Rule of 3/5/0（含右值引用、std::move / std::forward 完美转发）</span></a><a class="nav-link" href="12.html" data-file="12.html"><span class="nav-num">12</span><span class="nav-title">12 继承与多态（含虚继承解决菱形继承、final / override）</span></a><a class="nav-link" href="13.html" data-file="13.html"><span class="nav-num">13</span><span class="nav-title">13 运算符重载与类型转换（含 explicit 防止隐式转换、转换运算符；friend 作为运算符重载配套写法回指第 09 章）</span></a></div><div class="nav-group"><div class="nav-group-title">第三部分 · 泛型编程与标准库</div><a class="nav-link" href="14.html" data-file="14.html"><span class="nav-num">14</span><span class="nav-title">14 模板基础：函数模板与类模板（static assert 编译期断言从第 02 章直接引用，用于约束模板参数）</span></a><a class="nav-link" href="15.html" data-file="15.html"><span class="nav-num">15</span><span class="nav-title">15 模板进阶：特化、SFINAE、变参模板与 Concepts</span><span class="nav-badge">了</span></a><a class="nav-link" href="16.html" data-file="16.html"><span class="nav-num">16</span><span class="nav-title">16 STL 容器</span></a><a class="nav-link" href="17.html" data-file="17.html"><span class="nav-num">17</span><span class="nav-title">17 迭代器与算法（正式引入 lambda 表达式）</span></a><a class="nav-link" href="18.html" data-file="18.html"><span class="nav-num">18</span><span class="nav-title">18 智能指针与 RAII</span></a></div><div class="nav-group"><div class="nav-group-title">第四部分 · 语言机制</div><a class="nav-link" href="19.html" data-file="19.html"><span class="nav-num">19</span><span class="nav-title">19 异常处理（exception handling）</span></a><a class="nav-link" href="20.html" data-file="20.html"><span class="nav-num">20</span><span class="nav-title">20 文件流与格式化输出（进阶 IO）</span></a><a class="nav-link" href="21.html" data-file="21.html"><span class="nav-num">21</span><span class="nav-title">21 命名空间、预处理与头文件</span></a></div><div class="nav-group"><div class="nav-group-title">第五部分 · 拓展与进阶</div><a class="nav-link" href="22.html" data-file="22.html"><span class="nav-num">22</span><span class="nav-title">22 时间与随机：chrono、random</span><span class="nav-badge">了</span></a><a class="nav-link" href="23.html" data-file="23.html"><span class="nav-num">23</span><span class="nav-title">23 现代工具类型：optional、variant、any、filesystem</span><span class="nav-badge">了</span></a><a class="nav-link" href="24.html" data-file="24.html"><span class="nav-num">24</span><span class="nav-title">24 字符编码、本地化与正则表达式</span><span class="nav-badge">了</span></a><a class="nav-link" href="25.html" data-file="25.html"><span class="nav-num">25</span><span class="nav-title">25 并发与多线程</span><span class="nav-badge">了</span></a><a class="nav-link" href="26.html" data-file="26.html"><span class="nav-num">26</span><span class="nav-title">26 C++14/17/20/23 新特性速览</span><span class="nav-badge">了</span></a><a class="nav-link" href="27.html" data-file="27.html"><span class="nav-num">27</span><span class="nav-title">27 惯用法与设计模式：CRTP、PIMPL</span><span class="nav-badge">了</span></a><a class="nav-link" href="28.html" data-file="28.html"><span class="nav-num">28</span><span class="nav-title">28 语言语义与底层主题：as-if、零开销、UB、对齐、union</span><span class="nav-badge">了</span></a></div><div class="nav-group"><div class="nav-group-title">附录</div><a class="nav-link" href="29.html" data-file="29.html"><span class="nav-num">29</span><span class="nav-title">29 附录：C 与 C++ 差异对照</span><span class="nav-badge">了</span></a></div></nav><div class="sidebar-foot">C++ 学习手册 · 离线可用</div></aside>
+  <main class="content"><article class="article"><div class="article-meta"><a href="index.html">全部章节</a><span>/</span><span>24</span><span class="meta-badge">了解即可</span></div><h1 id="h1">*24 字符编码、本地化与正则表达式<a class="heading-anchor" href="#h1" aria-label="锚点">#</a></h1>
+<blockquote>
+<p><strong>本章定位</strong>：了解即可。中文编码问题是实际开发的高频坑，本章重点建立&quot;编码/本地化的基本概念 + C++ 提供了哪些工具&quot;的印象。</p>
+</blockquote>
+<blockquote>
+<p><strong>约定</strong>：中文讲解，关键名词首次出现括注英文。代码为<strong>示意片段</strong>（省略 <code>#include</code> 与 <code>main</code> 等外围代码），完整编译需自行补齐；需要编译验证时可用 <code>g++ -std=c++17 -Wall -Wextra -pedantic</code>。</p>
+</blockquote>
+<blockquote>
+<p><strong>前置引用</strong>：第 06 章的 C 风格字符串与第 16 章的 <code>std::string</code> 是本章的基础。第 23 章 <code>filesystem</code> 处理文件路径时会遇到本章的编码问题。</p>
+</blockquote>
+<hr>
+<h2 id="h2">24.1 字符集与编码的基本概念<a class="heading-anchor" href="#h2" aria-label="锚点">#</a></h2>
+<p>几个容易混淆的术语：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>术语</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>字符集（character set）</strong></td>
+<td>字符的集合（如 Unicode 收录所有文字）</td>
+</tr>
+<tr>
+<td><strong>编码（encoding）</strong></td>
+<td>把字符映射为字节的规则（UTF-8、GBK、UTF-16）</td>
+</tr>
+<tr>
+<td><strong>码点（code point）</strong></td>
+<td>Unicode 中字符的编号，如 <code>U+4E2D</code> 是&quot;中&quot;</td>
+</tr>
+<tr>
+<td><strong>字节序标记 BOM</strong></td>
+<td>文件开头的标记，指示 UTF-16/32 的字节序</td>
+</tr>
+</tbody></table></div>
+<p><strong>UTF-8</strong>：变长编码，ASCII 字符占 1 字节、中文通常 3 字节，兼容 ASCII，是互联网与源文件的主流编码。<strong>GBK/GB2312</strong>：中文国标编码，一个中文 2 字节，与 UTF-8 不兼容——<strong>同一个字节序列在不同编码下含义不同，这是乱码的根源</strong>。</p>
+<blockquote>
+<p><strong>工程提醒</strong>：源码文件保存为 UTF-8、编译器按 UTF-8 解释（<code>-finput-charset=UTF-8</code>），运行时字符串字面量的编码（普通字面量 vs <code>u8&quot;...&quot;</code>）也要一致。Windows 中文系统默认编码常是 GBK（代码页 936），跨平台读中文文件必须明确编码，不能依赖系统默认。</p>
+</blockquote>
+<blockquote>
+<p><strong>出处</strong>：<a href="https://zh.cppreference.com/w/cpp/language/string_literal" target="_blank" rel="noopener noreferrer">Character encoding</a> · <a href="https://zh.cppreference.com/w/cpp/language/string_literal#Wide_string_literals" target="_blank" rel="noopener noreferrer">Unicode</a></p>
+</blockquote>
+<hr>
+<h2 id="h3">24.2 宽字符与 <code>wchar_t</code> / <code>char16_t</code> / <code>char32_t</code><a class="heading-anchor" href="#h3" aria-label="锚点">#</a></h2>
+<p>C++ 提供宽字符类型应对非 ASCII 字符：</p>
+<ul>
+<li><code>wchar_t</code>：宽字符，宽度平台相关（Windows 上 2 字节 UTF-16，Linux 上 4 字节 UTF-32）——<strong>跨平台陷阱</strong>；</li>
+<li><code>char16_t</code> / <code>char32_t</code>（C++11）：明确 16/32 位，对应 UTF-16/UTF-32；</li>
+<li>字符串字面量前缀：<code>L&quot;...&quot;</code>（<code>wchar_t</code>）、<code>u8&quot;...&quot;</code>（UTF-8）、<code>u&quot;...&quot;</code>（UTF-16）、<code>U&quot;...&quot;</code>（UTF-32）。</li>
+</ul>
+<p>C++20 引入 <code>char8_t</code> 作为 <code>u8</code> 字面量的元素类型（此前 <code>u8&quot;...&quot;</code> 是 <code>const char[]</code>）。</p>
+<blockquote>
+<p><strong>出处</strong>：<a href="https://zh.cppreference.com/w/cpp/language/string_literal#Wide_string_literals" target="_blank" rel="noopener noreferrer">Wide string literal</a> · <a href="https://zh.cppreference.com/w/cpp/language/types#Character_types" target="_blank" rel="noopener noreferrer">char16_t / char32_t</a></p>
+</blockquote>
+<hr>
+<h2 id="h4">24.3 本地化 <code>&lt;locale&gt;</code><a class="heading-anchor" href="#h4" aria-label="锚点">#</a></h2>
+<p><strong>本地化（locale）</strong> 让程序按地区习惯处理数字、货币、日期、排序等。C++ 用 <code>std::locale</code> 与 <strong>facet（刻面）</strong> 组织。</p>
+<pre><code class="language-cpp"><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;locale&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;iostream&gt;</span></span>
+
+std::locale::<span class="hljs-built_in">global</span>(std::<span class="hljs-built_in">locale</span>(<span class="hljs-string">&quot;&quot;</span>));   <span class="hljs-comment">// 采用系统默认本地化</span>
+<span class="hljs-comment">// 此后 iostream 的数字/货币格式按地区习惯</span>
+</code></pre><p>常见 facet：<code>std::ctype&lt;char&gt;</code>（字符分类）、<code>std::num_put</code> / <code>std::num_get</code>（数字格式）、<code>std::collate</code>（排序）、<code>std::moneypunct</code>（货币）。</p>
+<p>实际项目更常用专门的库（如 ICU）做复杂国际化，标准库的 <code>&lt;locale&gt;</code> 能力有限且实现差异大。</p>
+<blockquote>
+<p><strong>出处</strong>：<a href="https://zh.cppreference.com/w/cpp/header/locale" target="_blank" rel="noopener noreferrer"><code>&lt;locale&gt;</code></a> · <a href="https://zh.cppreference.com/w/cpp/locale/locale" target="_blank" rel="noopener noreferrer">std::locale</a></p>
+</blockquote>
+<hr>
+<h2 id="h5">24.4 C 的 <code>ctype.h</code> 与字节分类陷阱<a class="heading-anchor" href="#h5" aria-label="锚点">#</a></h2>
+<p>C 风格 <code>&lt;cctype&gt;</code> 的 <code>isalpha</code> / <code>isdigit</code> / <code>tolower</code> 只对单字节且要求是 <code>unsigned char</code>（或 EOF），传入中文 UTF-8 字节（&gt;127）会有未定义行为或错误结果：</p>
+<pre><code class="language-cpp"><span class="hljs-type">char</span> c = <span class="hljs-keyword">static_cast</span>&lt;<span class="hljs-type">char</span>&gt;(<span class="hljs-number">0xE4</span>);   <span class="hljs-comment">// UTF-8 中文首字节</span>
+<span class="hljs-comment">// std::isalpha(c);                 // 错误：负值 char 传给 isalpha 是 UB</span>
+std::<span class="hljs-built_in">isalpha</span>(<span class="hljs-keyword">static_cast</span>&lt;<span class="hljs-type">unsigned</span> <span class="hljs-type">char</span>&gt;(c));   <span class="hljs-comment">// 正确做法</span>
+</code></pre><p>多字节字符（中文）不能按单字节分类，需要专门的 Unicode 库。</p>
+<blockquote>
+<p><strong>出处</strong>：<a href="https://zh.cppreference.com/w/c/header/ctype" target="_blank" rel="noopener noreferrer"><code>&lt;cctype&gt;</code></a></p>
+</blockquote>
+<hr>
+<h2 id="h6">24.5 正则表达式 <code>&lt;regex&gt;</code><a class="heading-anchor" href="#h6" aria-label="锚点">#</a></h2>
+<p>C++11 的 <code>&lt;regex&gt;</code> 提供正则表达式支持：</p>
+<pre><code class="language-cpp"><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;regex&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;string&gt;</span></span>
+
+<span class="hljs-function">std::regex <span class="hljs-title">re</span><span class="hljs-params">(<span class="hljs-string">R&quot;(\d{4}-\d{2}-\d{2})&quot;</span>)</span></span>;   <span class="hljs-comment">// 日期格式</span>
+std::string s = <span class="hljs-string">&quot;today is 2026-12-06&quot;</span>;
+<span class="hljs-keyword">if</span> (std::<span class="hljs-built_in">regex_search</span>(s, re)) {
+    std::cout &lt;&lt; <span class="hljs-string">&quot;matched\n&quot;</span>;
+}
+
+<span class="hljs-comment">// 提取全部匹配</span>
+<span class="hljs-keyword">for</span> (std::sregex_iterator <span class="hljs-built_in">it</span>(s.<span class="hljs-built_in">begin</span>(), s.<span class="hljs-built_in">end</span>(), re), end; it != end; ++it)
+    std::cout &lt;&lt; it-&gt;<span class="hljs-built_in">str</span>() &lt;&lt; <span class="hljs-string">&#x27;\n&#x27;</span>;
+</code></pre><p>主要组件：<code>std::regex</code>（正则对象）、<code>std::regex_match</code>（全匹配）、<code>std::regex_search</code>（子串搜索）、<code>std::regex_replace</code>（替换）、<code>std::smatch</code>（匹配结果）。语法默认 ECMAScript（可用 <code>std::regex::extended</code> 等切换）。</p>
+<blockquote>
+<p><strong>考点 vs 工程</strong>：<code>std::regex</code> 编译期开销较大，性能敏感场景谨慎；CppReference 也提醒过某些实现的历史性能问题。简单的字符串处理用 <code>find</code> / <code>string_view</code> 更轻。</p>
+</blockquote>
+<blockquote>
+<p><strong>出处</strong>：<a href="https://zh.cppreference.com/w/cpp/header/regex" target="_blank" rel="noopener noreferrer"><code>&lt;regex&gt;</code></a> · <a href="https://zh.cppreference.com/w/cpp/basic_regex" target="_blank" rel="noopener noreferrer">std::regex</a></p>
+</blockquote>
+<hr>
+<h2 id="h7">语法考点 vs 工程实践<a class="heading-anchor" href="#h7" aria-label="锚点">#</a></h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>考点</th>
+<th>工程实践</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>wchar_t</code> 宽度平台相关</td>
+<td>跨平台用 <code>char16_t</code>/<code>char32_t</code> 或 UTF-8 的 <code>char</code></td>
+</tr>
+<tr>
+<td><code>isalpha(char)</code> 需先转 <code>unsigned char</code></td>
+<td>处理 Unicode 文本用专门库，别逐字节分类</td>
+</tr>
+<tr>
+<td><code>std::locale(&quot;&quot;)</code> 采用系统本地化</td>
+<td>服务器/跨平台程序显式指定编码，不依赖系统默认</td>
+</tr>
+<tr>
+<td><code>std::regex</code> 语法</td>
+<td>性能敏感场景评估开销，简单匹配用字符串操作</td>
+</tr>
+</tbody></table></div>
+<hr>
+<h2 id="h8">本章小结<a class="heading-anchor" href="#h8" aria-label="锚点">#</a></h2>
+<ul>
+<li>字符集 vs 编码：UTF-8 变长、兼容 ASCII；GBK 与 UTF-8 不兼容，混用导致乱码。</li>
+<li><code>wchar_t</code> 宽度平台相关，<code>char16_t</code>/<code>char32_t</code> 明确宽度；字面量前缀 <code>u8</code>/<code>u</code>/<code>U</code>。</li>
+<li><code>&lt;locale&gt;</code> 按地区格式化，能力有限；复杂国际化用 ICU 等库。</li>
+<li><code>std::regex</code> 提供正则，注意性能；<code>&lt;cctype&gt;</code> 函数传 <code>unsigned char</code>。</li>
+</ul>
+<hr>
+<h2 id="h9">练习<a class="heading-anchor" href="#h9" aria-label="锚点">#</a></h2>
+<ol>
+<li>把一段中文字符串分别用 UTF-8 和 GBK 保存，观察在只按一种编码解释时的乱码现象。</li>
+<li>用 <code>std::regex</code> 提取一段文本中所有邮箱地址。</li>
+<li>查文档了解 <code>char8_t</code>（C++20）与 <code>u8&quot;...&quot;</code> 字面量类型的变化。</li>
+</ol>
+<blockquote>
+<p><strong>本节主要出处汇总</strong>：<a href="https://zh.cppreference.com/w/cpp/language/string_literal" target="_blank" rel="noopener noreferrer">String literals</a> · <a href="https://zh.cppreference.com/w/cpp/language/types" target="_blank" rel="noopener noreferrer">Fundamental types</a> · <a href="https://zh.cppreference.com/w/cpp/header/locale" target="_blank" rel="noopener noreferrer"><code>&lt;locale&gt;</code></a> · <a href="https://zh.cppreference.com/w/cpp/header/regex" target="_blank" rel="noopener noreferrer"><code>&lt;regex&gt;</code></a> · <a href="https://zh.cppreference.com/w/c/header/ctype" target="_blank" rel="noopener noreferrer"><code>&lt;cctype&gt;</code></a></p>
+<p>内容依据 CppReference 整理，为便于学习做了顺序重排、删减与中文解释；如需权威完整表述请点击上述链接查阅原文。</p>
+</blockquote>
+</article><nav class="chapter-nav"><a class="chapter-nav-link prev" href="23.html"><span>← 上一篇</span><strong>23 现代工具类型：optional、variant、any、filesystem</strong></a><a class="chapter-nav-link next" href="25.html"><span>下一篇 →</span><strong>25 并发与多线程</strong></a></nav></main>
+  <aside class="toc-panel"><div class="toc-title">本页目录</div><nav class="toc-list"><a href="#h2" class="toc-item toc-depth-2">24.1 字符集与编码的基本概念</a><a href="#h3" class="toc-item toc-depth-2">24.2 宽字符与 wchar t / char16 t / char32 t</a><a href="#h4" class="toc-item toc-depth-2">24.3 本地化</a><a href="#h5" class="toc-item toc-depth-2">24.4 C 的 ctype.h 与字节分类陷阱</a><a href="#h6" class="toc-item toc-depth-2">24.5 正则表达式</a><a href="#h7" class="toc-item toc-depth-2">语法考点 vs 工程实践</a><a href="#h8" class="toc-item toc-depth-2">本章小结</a><a href="#h9" class="toc-item toc-depth-2">练习</a></nav></aside>
+</div>
+<script src="assets/app.js"></script>
+</body>
+</html>

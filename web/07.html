@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="C++ 学习手册在线阅读版：按顺序整理的语言基础、面向对象、泛型编程与标准库、语言机制及进阶主题。">
+<title>07 指针与引用 · C++ 学习手册</title>
+<link rel="stylesheet" href="assets/style.css">
+<script>try{var t=localStorage.getItem('cpp-theme');document.documentElement.dataset.theme=t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(e){document.documentElement.dataset.theme='light'}</script>
+<script>try{if(localStorage.getItem('cpp-sidebar-hidden')==='1')document.documentElement.classList.add('sidebar-hidden')}catch(e){}</script>
+<script async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@latest/lib/analytics.global.js"></script>
+</head>
+<body>
+<div class="progress" id="progress"></div>
+<header class="topbar">
+  <div class="topbar-inner">
+    <button class="icon-btn menu-btn" id="menuBtn" aria-label="打开目录">☰</button>
+    <a class="brand" href="index.html"><span class="brand-mark">C++</span><span>学习手册</span></a>
+    <div class="search-wrap">
+      <span class="search-icon">⌕</span>
+      <input id="searchInput" type="search" placeholder="搜索所有章节内容… 按 / 聚焦" autocomplete="off" spellcheck="false">
+      <kbd>/</kbd>
+      <div class="search-results" id="searchResults" hidden></div>
+    </div>
+    <button class="icon-btn sidebar-toggle" id="sidebarToggle" title="隐藏章节目录" aria-label="隐藏章节目录">隐藏目录</button>
+    <button class="icon-btn theme-btn" id="themeBtn" title="切换明暗主题" aria-label="切换明暗主题">◐</button>
+  </div>
+</header>
+<div class="mobile-overlay" id="mobileOverlay"></div>
+<div class="shell">
+  <aside class="sidebar" id="sidebar"><div class="sidebar-head"><a class="sidebar-home" href="index.html">📚 总览与学习路线</a><button class="sidebar-collapse" id="sidebarCollapse" title="隐藏章节目录" aria-label="隐藏章节目录">«</button></div><nav class="nav-list"><div class="nav-group"><div class="nav-group-title">导览</div><a class="nav-link" href="00.html" data-file="00.html"><span class="nav-num">00</span><span class="nav-title">00 目录与学习路线</span></a></div><div class="nav-group"><div class="nav-group-title">第一部分 · 入门基础</div><a class="nav-link" href="01.html" data-file="01.html"><span class="nav-num">01</span><span class="nav-title">01 C++ 入门：从零写出第一个程序</span></a><a class="nav-link" href="02.html" data-file="02.html"><span class="nav-num">02</span><span class="nav-title">02 基本类型、变量与常量</span></a><a class="nav-link" href="03.html" data-file="03.html"><span class="nav-num">03</span><span class="nav-title">03 运算符与表达式</span></a><a class="nav-link" href="04.html" data-file="04.html"><span class="nav-num">04</span><span class="nav-title">04 语句与控制流</span></a><a class="nav-link" href="05.html" data-file="05.html"><span class="nav-num">05</span><span class="nav-title">05 函数</span></a><a class="nav-link" href="06.html" data-file="06.html"><span class="nav-num">06</span><span class="nav-title">06 数组与 C 风格字符串</span></a><a class="nav-link" href="07.html" data-file="07.html"><span class="nav-num">07</span><span class="nav-title">07 指针与引用</span></a><a class="nav-link" href="08.html" data-file="08.html"><span class="nav-num">08</span><span class="nav-title">08 作用域、存储期与对象生命周期（含静态局部变量与内部链接、作用域枚举 enum class）</span></a></div><div class="nav-group"><div class="nav-group-title">第二部分 · 面向对象</div><a class="nav-link" href="09.html" data-file="09.html"><span class="nav-num">09</span><span class="nav-title">09 类与对象基础（含访问控制、friend 友元、静态成员 static）</span></a><a class="nav-link" href="10.html" data-file="10.html"><span class="nav-num">10</span><span class="nav-title">10 构造函数与析构函数</span></a><a class="nav-link" href="11.html" data-file="11.html"><span class="nav-num">11</span><span class="nav-title">11 拷贝控制、移动语义与 Rule of 3/5/0（含右值引用、std::move / std::forward 完美转发）</span></a><a class="nav-link" href="12.html" data-file="12.html"><span class="nav-num">12</span><span class="nav-title">12 继承与多态（含虚继承解决菱形继承、final / override）</span></a><a class="nav-link" href="13.html" data-file="13.html"><span class="nav-num">13</span><span class="nav-title">13 运算符重载与类型转换（含 explicit 防止隐式转换、转换运算符；friend 作为运算符重载配套写法回指第 09 章）</span></a></div><div class="nav-group"><div class="nav-group-title">第三部分 · 泛型编程与标准库</div><a class="nav-link" href="14.html" data-file="14.html"><span class="nav-num">14</span><span class="nav-title">14 模板基础：函数模板与类模板（static assert 编译期断言从第 02 章直接引用，用于约束模板参数）</span></a><a class="nav-link" href="15.html" data-file="15.html"><span class="nav-num">15</span><span class="nav-title">15 模板进阶：特化、SFINAE、变参模板与 Concepts</span><span class="nav-badge">了</span></a><a class="nav-link" href="16.html" data-file="16.html"><span class="nav-num">16</span><span class="nav-title">16 STL 容器</span></a><a class="nav-link" href="17.html" data-file="17.html"><span class="nav-num">17</span><span class="nav-title">17 迭代器与算法（正式引入 lambda 表达式）</span></a><a class="nav-link" href="18.html" data-file="18.html"><span class="nav-num">18</span><span class="nav-title">18 智能指针与 RAII</span></a></div><div class="nav-group"><div class="nav-group-title">第四部分 · 语言机制</div><a class="nav-link" href="19.html" data-file="19.html"><span class="nav-num">19</span><span class="nav-title">19 异常处理（exception handling）</span></a><a class="nav-link" href="20.html" data-file="20.html"><span class="nav-num">20</span><span class="nav-title">20 文件流与格式化输出（进阶 IO）</span></a><a class="nav-link" href="21.html" data-file="21.html"><span class="nav-num">21</span><span class="nav-title">21 命名空间、预处理与头文件</span></a></div><div class="nav-group"><div class="nav-group-title">第五部分 · 拓展与进阶</div><a class="nav-link" href="22.html" data-file="22.html"><span class="nav-num">22</span><span class="nav-title">22 时间与随机：chrono、random</span><span class="nav-badge">了</span></a><a class="nav-link" href="23.html" data-file="23.html"><span class="nav-num">23</span><span class="nav-title">23 现代工具类型：optional、variant、any、filesystem</span><span class="nav-badge">了</span></a><a class="nav-link" href="24.html" data-file="24.html"><span class="nav-num">24</span><span class="nav-title">24 字符编码、本地化与正则表达式</span><span class="nav-badge">了</span></a><a class="nav-link" href="25.html" data-file="25.html"><span class="nav-num">25</span><span class="nav-title">25 并发与多线程</span><span class="nav-badge">了</span></a><a class="nav-link" href="26.html" data-file="26.html"><span class="nav-num">26</span><span class="nav-title">26 C++14/17/20/23 新特性速览</span><span class="nav-badge">了</span></a><a class="nav-link" href="27.html" data-file="27.html"><span class="nav-num">27</span><span class="nav-title">27 惯用法与设计模式：CRTP、PIMPL</span><span class="nav-badge">了</span></a><a class="nav-link" href="28.html" data-file="28.html"><span class="nav-num">28</span><span class="nav-title">28 语言语义与底层主题：as-if、零开销、UB、对齐、union</span><span class="nav-badge">了</span></a></div><div class="nav-group"><div class="nav-group-title">附录</div><a class="nav-link" href="29.html" data-file="29.html"><span class="nav-num">29</span><span class="nav-title">29 附录：C 与 C++ 差异对照</span><span class="nav-badge">了</span></a></div></nav><div class="sidebar-foot">C++ 学习手册 · 离线可用</div></aside>
+  <main class="content"><article class="article"><div class="article-meta"><a href="index.html">全部章节</a><span>/</span><span>07</span><span class="meta-badge core">核心章节</span></div><h1 id="h1">07 指针与引用<a class="heading-anchor" href="#h1" aria-label="锚点">#</a></h1>
+<blockquote>
+<p><strong>学习目标</strong></p>
+<ul>
+<li>理解地址（address）与指针（pointer）的概念，掌握指针的声明、初始化、解引用；</li>
+<li>理解指针与数组的关系，掌握指针运算；</li>
+<li>辨析 <code>nullptr</code> / <code>NULL</code> / <code>0</code>，理解为什么现代 C++ 只用 <code>nullptr</code>；</li>
+<li>掌握引用（reference）的定义、规则与典型用途；</li>
+<li>理解指针与引用的区别，能在参数传递中正确选择；</li>
+<li>理解 <code>const</code> 与指针/引用组合的含义（顶层 <code>const</code> 与底层 <code>const</code>）。</li>
+</ul>
+</blockquote>
+<blockquote>
+<p><strong>约定</strong>：本文用中文讲解，关键术语首次出现时用括号标注英文。所有代码均可直接编译运行；&quot;考点&quot;表示考试常考但工程中未必推荐。</p>
+</blockquote>
+<blockquote>
+<p><strong>前置引用</strong>：本章会用到 <code>new</code> / <code>delete</code> 动态内存管理，这里只讲&quot;分配/释放&quot;的基本形式并强调&quot;优先用智能指针&quot;；动态数组的析构、异常安全等留到第 18 章。智能指针（<code>std::unique_ptr</code> 等）是管理裸指针的现代方式，见第 18 章。你有 C 基础，注意 C++ 中 <code>void*</code> 不能隐式转回具体指针（附录 29）。</p>
+</blockquote>
+<hr>
+<h2 id="h2">7.1 地址与指针<a class="heading-anchor" href="#h2" aria-label="锚点">#</a></h2>
+<p>内存的每个字节都有地址（address）。**指针（pointer）**是存放地址的变量：</p>
+<pre><code class="language-cpp"><span class="hljs-type">int</span> x = <span class="hljs-number">42</span>;
+<span class="hljs-type">int</span>* p = &amp;x;         <span class="hljs-comment">// p 存 x 的地址，&quot;int*&quot; 表示指向 int 的指针</span>
+std::cout &lt;&lt; *p;      <span class="hljs-comment">// 解引用，得到 x 的值 42</span>
+</code></pre><ul>
+<li><code>&amp;x</code>：取地址运算符（address-of），得到 <code>x</code> 的地址；</li>
+<li><code>*p</code>：解引用运算符（dereference），得到指针所指对象；</li>
+<li><code>int* p</code>：<code>p</code> 是指向 <code>int</code> 的指针。</li>
+</ul>
+<p>比喻：<code>p</code> 是一张写着&quot;某房间号&quot;的纸条，<code>*p</code> 是&quot;进那个房间拿东西&quot;。</p>
+<p>指针的类型很重要：<code>int*</code> 指向 <code>int</code>，<code>double*</code> 指向 <code>double</code>。它们的大小在同一平台通常相同，但<strong>解引用时解释内存的方式不同</strong>——类型决定了读取多少字节、如何解释。</p>
+<blockquote>
+<p><strong>出处</strong>：<a href="https://zh.cppreference.com/w/cpp/language/pointer" target="_blank" rel="noopener noreferrer">Pointer declaration</a></p>
+</blockquote>
+<hr>
+<h2 id="h3">7.2 指针的初始化与空指针<a class="heading-anchor" href="#h3" aria-label="锚点">#</a></h2>
+<p>指针在使用前必须初始化。<strong>未初始化的指针</strong>（野指针，wild pointer）指向随机地址，解引用是 UB。</p>
+<p>指针可以初始化为：某个对象的地址、另一个同类型指针、<code>nullptr</code>，或通过 <code>new</code> 分配的内存：</p>
+<pre><code class="language-cpp"><span class="hljs-type">int</span> x = <span class="hljs-number">5</span>;
+<span class="hljs-type">int</span>* p = &amp;x;         <span class="hljs-comment">// 指向已有对象</span>
+<span class="hljs-type">int</span>* q = <span class="hljs-literal">nullptr</span>;    <span class="hljs-comment">// 空指针，不指向任何对象</span>
+<span class="hljs-comment">// int* r;           // 野指针！不要用</span>
+</code></pre><p><strong>解引用空指针是 UB</strong>，通常导致程序崩溃（段错误）。使用前应检查 <code>if (p != nullptr)</code>。</p>
+<blockquote>
+<p><strong>出处</strong>：<a href="https://zh.cppreference.com/w/cpp/language/pointer" target="_blank" rel="noopener noreferrer">Pointer declaration</a></p>
+</blockquote>
+<hr>
+<h2 id="h4">7.3 <code>nullptr</code> vs <code>NULL</code> vs <code>0</code> ⭐<a class="heading-anchor" href="#h4" aria-label="锚点">#</a></h2>
+<p>这是本章的核心辨析，也是高频考点。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>写法</th>
+<th>本质</th>
+<th>问题</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>nullptr</code></td>
+<td><code>std::nullptr_t</code> 类型的字面量（C++11）</td>
+<td>无，推荐</td>
+</tr>
+<tr>
+<td><code>NULL</code></td>
+<td>通常是宏 <code>0</code> 或 <code>(void*)0</code></td>
+<td>是整数或 <code>void*</code>，类型不安全</td>
+</tr>
+<tr>
+<td><code>0</code></td>
+<td>整数字面量</td>
+<td>可隐式转指针，但易与整数重载混淆</td>
+</tr>
+</tbody></table></div>
+<p><strong>为什么 <code>nullptr</code> 更好：</strong></p>
+<pre><code class="language-cpp"><span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">f</span><span class="hljs-params">(<span class="hljs-type">int</span>)</span></span>;
+<span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">f</span><span class="hljs-params">(<span class="hljs-type">int</span>*)</span></span>;
+
+<span class="hljs-built_in">f</span>(<span class="hljs-number">0</span>);        <span class="hljs-comment">// 调用 f(int)，不是 f(int*)！因为 0 是整数</span>
+<span class="hljs-built_in">f</span>(<span class="hljs-literal">nullptr</span>);  <span class="hljs-comment">// 明确调用 f(int*)</span>
+</code></pre><p><code>0</code>、<code>NULL</code> 会被当作整数，匹配到错误的重载；<code>nullptr</code> 有专门类型 <code>std::nullptr_t</code>，只能转换为指针类型，杜绝歧义。此外 <code>NULL</code> 是宏（来自 <code>&lt;cstddef&gt;</code>），可能被定义成 <code>(void*)0</code>，而 C++ <strong>不允许</strong> <code>void*</code> 隐式转换为具体指针，会产生奇怪的编译错误。</p>
+<p><strong>结论：现代 C++ 中，表示空指针一律用 <code>nullptr</code>。</strong> 你在 C 里习惯的 <code>NULL</code> 请改掉。</p>
+<blockquote>
+<p><strong>出处</strong>：<a href="https://zh.cppreference.com/w/cpp/language/nullptr" target="_blank" rel="noopener noreferrer">nullptr</a>、<a href="https://zh.cppreference.com/w/cpp/types/NULL" target="_blank" rel="noopener noreferrer">NULL</a></p>
+</blockquote>
+<hr>
+<h2 id="h5">7.4 指针运算<a class="heading-anchor" href="#h5" aria-label="锚点">#</a></h2>
+<p>指针支持有限的算术运算：</p>
+<ul>
+<li><code>p + n</code> / <code>p - n</code>：按所指类型的大小移动（不是简单加 1 字节）；</li>
+<li><code>++p</code> / <code>--p</code>：移到下一个/上一个元素；</li>
+<li><code>p - q</code>：两个同类型指针之差，得到元素个数（<code>std::ptrdiff_t</code>）；</li>
+<li>指针可比较（<code>==</code>、<code>!=</code>、<code>&lt;</code> 等）。</li>
+</ul>
+<pre><code class="language-cpp"><span class="hljs-type">int</span> a[] = {<span class="hljs-number">10</span>, <span class="hljs-number">20</span>, <span class="hljs-number">30</span>};
+<span class="hljs-type">int</span>* p = a;          <span class="hljs-comment">// 指向 a[0]</span>
+++p;                 <span class="hljs-comment">// 指向 a[1]，地址增加 sizeof(int)</span>
+std::cout &lt;&lt; *p;     <span class="hljs-comment">// 20</span>
+</code></pre><p>指针运算只在<strong>指向同一数组的元素的指针之间</strong>才有定义意义；对别的指针做加减或比较是 UB。</p>
+<blockquote>
+<p><strong>出处</strong>：<a href="https://zh.cppreference.com/w/cpp/language/pointer#Pointer_arithmetic" target="_blank" rel="noopener noreferrer">Pointer declaration — Pointer arithmetic</a></p>
+</blockquote>
+<hr>
+<h2 id="h6">7.5 指针与 <code>const</code>：顶层与底层 <code>const</code><a class="heading-anchor" href="#h6" aria-label="锚点">#</a></h2>
+<p><code>const</code> 与指针组合有两种含义，极易混淆：</p>
+<pre><code class="language-cpp"><span class="hljs-type">const</span> <span class="hljs-type">int</span>* p;      <span class="hljs-comment">// 指向 const int 的指针：不能通过 p 修改所指对象（底层 const）</span>
+<span class="hljs-type">int</span>* <span class="hljs-type">const</span> p;      <span class="hljs-comment">// 指向 int 的 const 指针：p 本身不能改指向（顶层 const）</span>
+<span class="hljs-type">const</span> <span class="hljs-type">int</span>* <span class="hljs-type">const</span> p;<span class="hljs-comment">// 两者都不能改</span>
+</code></pre><p>判断技巧：<strong><code>const</code> 在 <code>*</code> 左边</strong>修饰所指对象（底层 const，pointer to const）；<strong>在 <code>*</code> 右边</strong>修饰指针本身（顶层 const，const pointer）。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>声明</th>
+<th>能否改指向</th>
+<th>能否改所指值</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>const int* p</code></td>
+<td>能</td>
+<td>不能</td>
+</tr>
+<tr>
+<td><code>int* const p</code></td>
+<td>不能</td>
+<td>能</td>
+</tr>
+<tr>
+<td><code>const int* const p</code></td>
+<td>不能</td>
+<td>不能</td>
+</tr>
+</tbody></table></div>
+<p>这与第 02 章 <code>auto</code> 推导&quot;去掉顶层 const&quot;的规则相呼应——<code>auto</code> 去掉的是 <code>int* const</code> 里那个 <code>const</code>，保留 <code>const int*</code> 里的 <code>const</code>。</p>
+<blockquote>
+<p><strong>出处</strong>：<a href="https://zh.cppreference.com/w/cpp/language/cv" target="_blank" rel="noopener noreferrer">cv qualifiers</a></p>
+</blockquote>
+<hr>
+<h2 id="h7">7.6 引用（reference）<a class="heading-anchor" href="#h7" aria-label="锚点">#</a></h2>
+<p><strong>引用（reference）<strong>是已存在对象的</strong>别名</strong>，定义时必须绑定到一个对象，之后不可改绑：</p>
+<pre><code class="language-cpp"><span class="hljs-type">int</span> x = <span class="hljs-number">10</span>;
+<span class="hljs-type">int</span>&amp; r = x;          <span class="hljs-comment">// r 是 x 的别名</span>
+r = <span class="hljs-number">20</span>;              <span class="hljs-comment">// x 变成 20</span>
+<span class="hljs-comment">// int&amp; r2;          // 错误：引用必须初始化</span>
+</code></pre><p>关键规则：</p>
+<ol>
+<li><strong>必须初始化</strong>，且绑定后不能改指向别的对象；</li>
+<li>引用<strong>不是对象</strong>（多数情况下不占额外存储），没有&quot;引用的指针&quot;；</li>
+<li>对引用取地址、赋值，实际是作用于被引用对象；</li>
+<li><code>const int&amp; cr = x;</code> 是常量引用，不能通过它修改 <code>x</code>。</li>
+</ol>
+<p>引用最常见用途是函数参数传递（第 05 章）：避免复制、允许修改实参。第 05 章讲的 <code>T&amp;</code> / <code>const T&amp;</code> 参数就是引用。</p>
+<blockquote>
+<p><strong>出处</strong>：<a href="https://zh.cppreference.com/w/cpp/language/reference" target="_blank" rel="noopener noreferrer">Reference declaration</a></p>
+</blockquote>
+<hr>
+<h2 id="h8">7.7 指针 vs 引用<a class="heading-anchor" href="#h8" aria-label="锚点">#</a></h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>方面</th>
+<th>指针 <code>T*</code></th>
+<th>引用 <code>T&amp;</code></th>
+</tr>
+</thead>
+<tbody><tr>
+<td>能否为空</td>
+<td>能（<code>nullptr</code>）</td>
+<td>不能（必须绑定对象）</td>
+</tr>
+<tr>
+<td>能否改指向</td>
+<td>能</td>
+<td>不能</td>
+</tr>
+<tr>
+<td>是否占存储</td>
+<td>是（存地址）</td>
+<td>通常不是独立对象</td>
+</tr>
+<tr>
+<td>初始化</td>
+<td>可不初始化（但不该）</td>
+<td>必须初始化</td>
+</tr>
+<tr>
+<td>用途</td>
+<td>动态结构、可选参数、数组</td>
+<td>参数传递、别名</td>
+</tr>
+</tbody></table></div>
+<p><strong>工程经验</strong>：能用引用就不用指针（引用更安全，不会为空、不会改绑）；需要&quot;可选&quot;（可为空）或需要重新指向时用指针；涉及动态内存管理时用智能指针（第 18 章）而非裸指针。</p>
+<blockquote>
+<p><strong>出处</strong>：<a href="https://zh.cppreference.com/w/cpp/language/reference" target="_blank" rel="noopener noreferrer">Reference declaration</a>、<a href="https://zh.cppreference.com/w/cpp/language/pointer" target="_blank" rel="noopener noreferrer">Pointer declaration</a></p>
+</blockquote>
+<hr>
+<h2 id="h9">7.8 动态内存：<code>new</code> / <code>delete</code>（初步）<a class="heading-anchor" href="#h9" aria-label="锚点">#</a></h2>
+<p><code>new</code> 在堆（heap，自由存储区）上分配对象并返回指针，<code>delete</code> 释放：</p>
+<pre><code class="language-cpp"><span class="hljs-type">int</span>* p = <span class="hljs-keyword">new</span> <span class="hljs-built_in">int</span>(<span class="hljs-number">42</span>);     <span class="hljs-comment">// 分配一个 int，初值 42</span>
+std::cout &lt;&lt; *p;
+<span class="hljs-keyword">delete</span> p;                 <span class="hljs-comment">// 释放</span>
+p = <span class="hljs-literal">nullptr</span>;              <span class="hljs-comment">// 释放后置空，防重复释放</span>
+</code></pre><p>数组形式 <code>new int[n]</code> / <code>delete[] p</code>。<strong>必须配对</strong>：<code>new</code> 对 <code>delete</code>，<code>new[]</code> 对 <code>delete[]</code>；配对错误是 UB。</p>
+<p><strong>强烈建议</strong>：工程中几乎不要用裸 <code>new</code> / <code>delete</code>——忘记 <code>delete</code> 会内存泄漏，异常路径下也容易泄漏。用 <code>std::unique_ptr</code> / <code>std::shared_ptr</code>（第 18 章）自动管理，遵循 RAII。这里讲 <code>new/delete</code> 只为看懂老代码和笔试考点。</p>
+<blockquote>
+<p><strong>出处</strong>：<a href="https://zh.cppreference.com/w/cpp/language/new" target="_blank" rel="noopener noreferrer">new expression</a>、<a href="https://zh.cppreference.com/w/cpp/language/delete" target="_blank" rel="noopener noreferrer">delete expression</a></p>
+</blockquote>
+<hr>
+<h2 id="h10">7.9 悬垂指针与常见错误<a class="heading-anchor" href="#h10" aria-label="锚点">#</a></h2>
+<ul>
+<li><strong>悬垂指针（dangling pointer）</strong>：指向已销毁对象的指针。解引用是 UB。典型来源是 <code>delete</code> 后继续使用、返回局部变量的地址。</li>
+<li><strong>重复释放（double free）</strong>：对同一指针 <code>delete</code> 两次，破坏堆结构。</li>
+<li><strong>野指针</strong>：未初始化的指针。</li>
+<li><strong>内存泄漏</strong>：分配后未释放。</li>
+</ul>
+<p>规避策略：初始化指针为 <code>nullptr</code>；<code>delete</code> 后置 <code>nullptr</code>；优先智能指针；不返回局部变量地址；避免多个裸指针拥有同一对象。</p>
+<blockquote>
+<p><strong>出处</strong>：<a href="https://zh.cppreference.com/w/cpp/language/ub" target="_blank" rel="noopener noreferrer">Undefined behavior</a>、<a href="https://zh.cppreference.com/w/cpp/memory" target="_blank" rel="noopener noreferrer">Memory management</a></p>
+</blockquote>
+<hr>
+<h2 id="h11">语法考点 vs 工程实践<a class="heading-anchor" href="#h11" aria-label="锚点">#</a></h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>议题</th>
+<th>语法上</th>
+<th>工程中</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>NULL</code> / <code>0</code> 作空指针</td>
+<td>大多能编译</td>
+<td>一律用 <code>nullptr</code></td>
+</tr>
+<tr>
+<td>裸 <code>new</code> / <code>delete</code></td>
+<td>合法</td>
+<td>用智能指针（第 18 章），RAII 管理</td>
+</tr>
+<tr>
+<td>数组作函数参数</td>
+<td>衰退为指针</td>
+<td>用 <code>std::span</code>（C++20）或容器引用传长度</td>
+</tr>
+<tr>
+<td>用引用还是指针</td>
+<td>看语法</td>
+<td>能用引用就不用指针；需&quot;可空&quot;才用指针</td>
+</tr>
+<tr>
+<td><code>delete</code> 后不置空</td>
+<td>能编译</td>
+<td>置 <code>nullptr</code>，防重复释放</td>
+</tr>
+<tr>
+<td>野指针/悬垂指针</td>
+<td>编译器难发现</td>
+<td>初始化 + 智能指针 + 工具检测</td>
+</tr>
+</tbody></table></div>
+<hr>
+<h2 id="h12">陷阱速查：这些代码错在哪？<a class="heading-anchor" href="#h12" aria-label="锚点">#</a></h2>
+<blockquote>
+<ol>
+<li><code>int* p = new int[10]; delete p;</code> —— <code>new[]</code> 必须配 <code>delete[]</code>，否则 UB。</li>
+<li><code>int* p; { int x = 5; p = &amp;x; } /* 之后用 *p */</code> —— 悬垂指针，<code>x</code> 已销毁，所指内存无效。</li>
+<li><code>int* p = nullptr; *p = 1;</code> —— 解引用空指针，UB。</li>
+<li><code>char c = -1; std::isalpha(c);</code> —— 负值 <code>char</code> 传给 <code>isalpha</code> 是 UB，先转 <code>unsigned char</code>。</li>
+</ol>
+</blockquote>
+<hr>
+<h2 id="h13">本章小结<a class="heading-anchor" href="#h13" aria-label="锚点">#</a></h2>
+<ul>
+<li>指针存地址，<code>&amp;</code> 取地址、<code>*</code> 解引用；指针类型决定如何解释所指内存。</li>
+<li>指针必须初始化；空指针用 <code>nullptr</code>，<code>NULL</code> / <code>0</code> 类型不安全。</li>
+<li>指针运算按所指类型大小移动，只在同数组内有意义。</li>
+<li><code>const int*</code> 修饰所指对象，<code>int* const</code> 修饰指针本身。</li>
+<li>引用是对象别名，必须初始化且不可改绑；优先用于参数传递。</li>
+<li><code>new</code> / <code>delete</code> 要配对，工程中改用智能指针；警惕悬垂指针与泄漏。</li>
+</ul>
+<hr>
+<h2 id="h14">练习<a class="heading-anchor" href="#h14" aria-label="锚点">#</a></h2>
+<ol>
+<li>写出下列声明的含义：<code>const int* p</code>、<code>int* const p</code>、<code>const int* const p</code>，并说明每个能否改指向、能否改所指值。</li>
+<li>有 <code>void f(int)</code> 和 <code>void f(int*)</code> 两个重载，分别用 <code>f(0)</code>、<code>f(NULL)</code>、<code>f(nullptr)</code> 调用，观察各选中哪个重载（提示：需要 <code>#include &lt;cstddef&gt;</code>）。</li>
+<li>写函数 <code>void inc(int&amp; x)</code> 用引用让实参加一，再写 <code>void inc(int* p)</code> 用指针实现，对比调用方式。</li>
+<li>分析下面代码的问题并改正：<pre><code class="language-cpp"><span class="hljs-type">int</span>* p;
+*p = <span class="hljs-number">10</span>;
+<span class="hljs-type">int</span>* q = <span class="hljs-keyword">new</span> <span class="hljs-built_in">int</span>(<span class="hljs-number">5</span>);
+<span class="hljs-keyword">delete</span> q;
+<span class="hljs-keyword">delete</span> q;
+</code></pre></li>
+<li>写一个函数返回局部变量的地址有什么后果？为什么会形成悬垂指针？（提示：局部变量在函数返回后已销毁。）</li>
+</ol>
+<hr>
+<blockquote>
+<p><strong>本节主要出处汇总</strong>：<a href="https://zh.cppreference.com/w/cpp/language/pointer" target="_blank" rel="noopener noreferrer">Pointer declaration</a> · <a href="https://zh.cppreference.com/w/cpp/language/nullptr" target="_blank" rel="noopener noreferrer">nullptr</a> · <a href="https://zh.cppreference.com/w/cpp/language/cv" target="_blank" rel="noopener noreferrer">cv qualifiers</a> · <a href="https://zh.cppreference.com/w/cpp/language/reference" target="_blank" rel="noopener noreferrer">Reference declaration</a> · <a href="https://zh.cppreference.com/w/cpp/language/new" target="_blank" rel="noopener noreferrer">new expression</a> · <a href="https://zh.cppreference.com/w/cpp/language/delete" target="_blank" rel="noopener noreferrer">delete expression</a> · <a href="https://zh.cppreference.com/w/cpp/language/ub" target="_blank" rel="noopener noreferrer">Undefined behavior</a></p>
+<p>内容依据 CppReference 整理，为便于学习做了顺序重排、删减与中文解释；如需权威完整表述请点击上述链接查阅原文。</p>
+</blockquote>
+</article><nav class="chapter-nav"><a class="chapter-nav-link prev" href="06.html"><span>← 上一篇</span><strong>06 数组与 C 风格字符串</strong></a><a class="chapter-nav-link next" href="08.html"><span>下一篇 →</span><strong>08 作用域、存储期与对象生命周期（含静态局部变量与内部链接、作用域枚举 enum class）</strong></a></nav></main>
+  <aside class="toc-panel"><div class="toc-title">本页目录</div><nav class="toc-list"><a href="#h2" class="toc-item toc-depth-2">7.1 地址与指针</a><a href="#h3" class="toc-item toc-depth-2">7.2 指针的初始化与空指针</a><a href="#h4" class="toc-item toc-depth-2">7.3 nullptr vs NULL vs 0 ⭐</a><a href="#h5" class="toc-item toc-depth-2">7.4 指针运算</a><a href="#h6" class="toc-item toc-depth-2">7.5 指针与 const：顶层与底层 const</a><a href="#h7" class="toc-item toc-depth-2">7.6 引用（reference）</a><a href="#h8" class="toc-item toc-depth-2">7.7 指针 vs 引用</a><a href="#h9" class="toc-item toc-depth-2">7.8 动态内存：new / delete（初步）</a><a href="#h10" class="toc-item toc-depth-2">7.9 悬垂指针与常见错误</a><a href="#h11" class="toc-item toc-depth-2">语法考点 vs 工程实践</a><a href="#h12" class="toc-item toc-depth-2">陷阱速查：这些代码错在哪？</a><a href="#h13" class="toc-item toc-depth-2">本章小结</a><a href="#h14" class="toc-item toc-depth-2">练习</a></nav></aside>
+</div>
+<script src="assets/app.js"></script>
+</body>
+</html>
