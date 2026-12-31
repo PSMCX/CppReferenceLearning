@@ -25,7 +25,13 @@
 | `std::map<K,V>` | `<map>` | 有序键值对，红黑树 |
 | `std::unordered_map<K,V>` | `<unordered_map>` | 无序键值对，哈希表 |
 | `std::set<T>` | `<set>` | 有序不重复集合 |
+| `std::multimap<K,V>` / `std::multiset<T>` | `<map>` / `<set>` | 允许重复键的有序映射 / 允许重复元素的有序集合 |
+| `std::string_view` | `<string_view>` | C++17：非拥有的只读字符串视图（零拷贝） |
+| `std::span<T>` | `<span>` | C++20：非拥有的连续区间视图（了解） |
 | `std::list<T>` / `std::deque<T>` | `<list>` / `<deque>` | 链表 / 双端队列 |
+| `std::forward_list<T>` | `<forward_list>` | 单向链表，最省空间的链表 |
+| `std::stack<T>` | `<stack>` | 容器适配器：后进先出（LIFO） |
+| `std::queue<T>` / `std::priority_queue<T>` | `<queue>` | 容器适配器：先进先出（FIFO）/ 优先队列（堆） |
 
 STL（Standard Template Library，标准模板库）的核心思想：**容器、算法、迭代器分离**——算法（第 17 章）通过迭代器（第 17 章）操作容器，因此一个算法能作用于多种容器。
 
@@ -94,7 +100,26 @@ int main() {
 
 **工程结论**：现代 C++ 中**一律优先用 `std::string`**，不要自己用 `char[]` 和 `strcpy`/`strcat`。第 06 章的 C 风格字符串是为理解内存与指针，不是推荐写法。
 
-> **出处**：[std::string](https://zh.cppreference.com/w/cpp/string/basic_string)、[std::basic_string](https://zh.cppreference.com/w/cpp/string/basic_string)
+**只读视图 `std::string_view`（C++17）**：它只保存"指针 + 长度"，**不拥有字符内存、零拷贝**，最适合作只读函数参数（`substr` 也只返回视图）：
+
+```cpp
+#include <iostream>
+#include <string>
+#include <string_view>
+
+std::string_view prefix(std::string_view sv) { return sv.substr(0, 3); }
+
+int main() {
+    std::string s = "hello world";
+    std::cout << prefix(s) << '\n';     // hel（未复制 s）
+}
+```
+
+**关键陷阱**：`std::string_view sv = std::string("tmp").c_str();` —— 临时 `std::string` 在语句结束即销毁，`sv` 立刻悬垂。只有底层字符内存确定比视图活得更久时才用 `string_view`。
+
+**连续区间视图 `std::span<T>`（C++20，了解即可）**：同样不拥有内存，把"指针 + 长度"泛化到任意连续区间，`void sum(std::span<const int> a);` 可同时接收 `std::vector<int>`、`std::array<int, N>` 与 C 数组。
+
+> **出处**：[std::string](https://zh.cppreference.com/w/cpp/string/basic_string)、[std::string_view](https://zh.cppreference.com/w/cpp/string/basic_string_view)、[std::span](https://zh.cppreference.com/w/cpp/container/span)
 
 ---
 
@@ -133,7 +158,9 @@ std::cout << scores["Alice"] << '\n'; // 90
 
 **`std::set<T>`**：有序、不重复的元素集合，底层红黑树，自动去重。
 
-> **出处**：[std::map](https://zh.cppreference.com/w/cpp/container/map)、[std::unordered_map](https://zh.cppreference.com/w/cpp/container/unordered_map)、[std::set](https://zh.cppreference.com/w/cpp/container/set)
+**重复键版本 `std::multimap<K,V>` / `std::multiset<T>`**：允许同一键出现多次；用 `equal_range(key)` 取回该键对应的整个区间（`lower_bound` / `upper_bound` 界定）。例如一个键存多条成绩、一个姓名对应多条记录时就需要它们，而非 `map`。
+
+> **出处**：[std::map](https://zh.cppreference.com/w/cpp/container/map)、[std::unordered_map](https://zh.cppreference.com/w/cpp/container/unordered_map)、[std::set](https://zh.cppreference.com/w/cpp/container/set)、[std::multimap](https://zh.cppreference.com/w/cpp/container/multimap)、[std::multiset](https://zh.cppreference.com/w/cpp/container/multiset)
 
 ---
 
@@ -175,7 +202,26 @@ auto [x, y] = p;                     // x=3, y=4
 
 结构化绑定让原本冗长的 `it->first` / `it->second` 变得清晰易懂，是遍历 map 的默认写法。
 
-> **出处**：[Structured binding declaration](https://zh.cppreference.com/w/cpp/language/structured_binding)
+`std::tuple`（`<tuple>`）是 `std::pair` 推广到任意个元素的定长异构容器：
+
+```cpp
+#include <tuple>
+#include <string>
+#include <iostream>
+
+int main() {
+    auto t = std::make_tuple(42, std::string("one"), 3.5);
+    std::cout << std::get<0>(t) << ' ' << std::get<1>(t) << '\n';  // 下标须是编译期常量
+
+    int id; std::string name;
+    std::tie(id, name, std::ignore) = t;      // 批量赋值，std::ignore 跳过第三项
+    std::cout << id << ' ' << name << '\n';   // 42 one
+}
+```
+
+`std::get<i>` 的下标必须是编译期常量；`std::tie` 常用于一次接收函数返回的多个值，配合 C++17 结构化绑定 `auto [id, name, score] = t;` 更简洁（第 05 章提到的"多返回值"即由此实现）。
+
+> **出处**：[Structured binding declaration](https://zh.cppreference.com/w/cpp/language/structured_binding) · [std::tuple](https://zh.cppreference.com/w/cpp/utility/tuple) · [std::tie](https://zh.cppreference.com/w/cpp/utility/tuple/tie)
 
 ---
 
@@ -188,8 +234,15 @@ auto [x, y] = p;                     // x=3, y=4
 | 字符串 | `std::string` |
 | 按键查找、需要有序 | `std::map` |
 | 按键查找、不需顺序、追求快 | `std::unordered_map` |
+| 一个键对应多条记录（允许重复键） | `std::multimap`（集合则 `std::multiset`） |
+| 只读遍历字符串、避免拷贝 | `std::string_view`（须保证底层内存活得更久） |
+| 只读遍历任意连续区间（C++20） | `std::span<const T>`（了解） |
 | 去重、需要有序 | `std::set` |
 | 频繁中间插入/删除 | `std::list`（但随机访问慢，优先考虑 vector） |
+| 头尾都要高效插删、又要随机访问 | `std::deque`（是 `queue` 的默认底层） |
+| 后进先出（撤销栈、表达式求值、DFS） | `std::stack` |
+| 先进先出（BFS、任务排队） | `std::queue` |
+| 每次取优先级最高元素（堆、Top-K） | `std::priority_queue` |
 
 常见陷阱：
 
@@ -198,6 +251,132 @@ auto [x, y] = p;                     // x=3, y=4
 3. **`vector<bool>` 特化**：行为与一般 `vector<T>` 不同（按位存储），有特殊陷阱，了解即可。
 
 > **出处**：[Container library](https://zh.cppreference.com/w/cpp/container)
+
+---
+
+## 16.8 `vector` 内存模型与扩容机制 ⭐
+
+`vector` 内部是一块**连续分配**的原始内存，需要区分两个概念：
+
+- `size()`：已构造的元素个数；
+- `capacity()`：这块内存当前能容纳的元素总数（已分配但未必已构造）。
+
+当 `size() == capacity()` 还要 `push_back` 时，触发**扩容**：分配一块更大的连续内存 → 把旧元素逐个移动（无法移动时拷贝）过去 → 销毁旧内存 → 追加新元素。由于标准库通常按 **1.5～2 倍**增长（具体倍数由实现决定，标准未规定），连续 `push_back` 的均摊复杂度是 O(1)，但**单次扩容可能很慢**。
+
+```cpp
+#include <iostream>
+#include <vector>
+
+int main() {
+    std::vector<int> v;
+    std::cout << v.size() << ' ' << v.capacity() << '\n';  // 0 0
+    v.reserve(8);                       // 预留 8 个槽位，size 不变
+    std::cout << v.size() << ' ' << v.capacity() << '\n';  // 0 8
+    for (int i = 0; i < 5; ++i) v.push_back(i);
+    std::cout << v.size() << ' ' << v.capacity() << '\n';  // 5 8，未扩容
+    v.shrink_to_fit();                  // 请求收缩到 size（非强制）
+    std::cout << v.size() << ' ' << v.capacity() << '\n';  // 通常 5 5
+}
+```
+
+工程要点：
+
+1. **`reserve(n)`**：已知大致元素数量时先预留，避免反复扩容；它只改 `capacity()`，不构造元素，也不改变 `size()`。
+2. **扩容使迭代器/指针/引用全部失效**：旧内存被释放，原因见第 17 章迭代器失效规则。
+3. **`shrink_to_fit()` 是非绑定请求**：实现可以忽略，不要依赖它保证释放内存；确需彻底释放可用 `std::vector<T>(v).swap(v)`。
+4. **`emplace_back(args...)` vs `push_back(x)`**：`emplace_back` 在尾部**原地构造**元素，省一次临时对象的构造与移动；`push_back` 需要先有现成对象。两者在触发扩容时具有相同的失效规则。
+
+> **出处**：[std::vector::capacity](https://zh.cppreference.com/w/cpp/container/vector/capacity) · [reserve](https://zh.cppreference.com/w/cpp/container/vector/reserve) · [shrink_to_fit](https://zh.cppreference.com/w/cpp/container/vector/shrink_to_fit) · [emplace_back](https://zh.cppreference.com/w/cpp/container/vector/emplace_back)
+
+---
+
+## 16.9 序列容器补充与容器适配器（`<stack>` / `<queue>`）⭐
+
+**补充三个序列容器**：
+
+- `std::list<T>`：双向链表，节点分散分配。已持有迭代器时任意位置插删 O(1)，但随机访问 O(n)，且每个节点多两个指针的开销。
+- `std::forward_list<T>`：单向链表，比 `list` 更省内存，只支持从头部或给定迭代器之后插入（`push_front` / `insert_after`）。
+- `std::deque<T>`：**分段连续**（多块定长数组 + 一张索引表），头尾插删 O(1)、随机访问 O(1)、中间插删 O(n)。它比 `vector` 不那么紧凑，却是 `stack` 和 `queue` 的默认底层。
+
+**容器适配器（container adaptor）**不是独立数据结构，而是**封装已有容器、限制其接口**以实现特定访问规则：
+
+| 适配器 | 头文件 | 访问规则 | 默认底层容器 | 常用操作 |
+| --- | --- | --- | --- | --- |
+| `std::stack<T>` | `<stack>` | LIFO（后进先出） | `std::deque<T>` | `push` / `top` / `pop` |
+| `std::queue<T>` | `<queue>` | FIFO（先进先出） | `std::deque<T>` | `push` / `front` / `back` / `pop` |
+| `std::priority_queue<T>` | `<queue>` | 每次取最大（最大堆） | `std::vector<T>` | `push` / `top` / `pop` |
+
+```cpp
+#include <iostream>
+#include <queue>
+#include <stack>
+
+int main() {
+    std::stack<int> st;                 // 后进先出
+    st.push(1); st.push(2);
+    std::cout << st.top() << '\n';      // 2
+    st.pop();
+
+    std::queue<int> q;                  // 先进先出
+    q.push(1); q.push(2);
+    std::cout << q.front() << ' ' << q.back() << '\n';  // 1 2
+    q.pop();
+
+    std::priority_queue<int> pq;        // 默认最大堆
+    for (int x : {3, 1, 5, 2}) pq.push(x);
+    std::cout << pq.top() << '\n';      // 5
+    pq.pop();
+    std::cout << pq.top() << '\n';      // 3
+}
+```
+
+要点：
+
+1. **适配器不提供迭代器，不能遍历**——只能按规定的入口/出口取元素；需要遍历时说明该用底层容器而非适配器。
+2. **底层容器可替换**：如 `std::stack<int, std::vector<int>>`、`std::priority_queue<int, std::vector<int>, std::greater<int>>`（最小堆，需 `<functional>`）。
+3. `pop()` 只删除元素、**不返回**它；要取值须先 `top()`（或 `front()`）再 `pop()`。
+4. BFS 用 `std::queue`，堆与 Top-K 问题用 `std::priority_queue`，撤销/回溯用 `std::stack`——都是算法题与工程里的高频工具。
+
+> **出处**：[std::list](https://zh.cppreference.com/w/cpp/container/list) · [std::deque](https://zh.cppreference.com/w/cpp/container/deque) · [std::forward_list](https://zh.cppreference.com/w/cpp/container/forward_list) · [std::stack](https://zh.cppreference.com/w/cpp/container/stack) · [std::queue](https://zh.cppreference.com/w/cpp/container/queue) · [std::priority_queue](https://zh.cppreference.com/w/cpp/container/priority_queue)
+
+---
+
+## 16.10 字符串与数字互转、读整行输入的陷阱 ⭐
+
+**数字 ↔ 字符串**（都在 `<string>`）：
+
+- `std::to_string(x)`：把 `int` / `long` / `double` 等转成 `std::string`，常用于拼接输出；注意 `double` 默认生成 6 位小数，需要精确格式用 `std::ostringstream` 或 C++20 `std::format`（第 20 章）。
+- `std::stoi(s)` / `std::stol(s)` / `std::stod(s)`：把字符串转成数值；格式非法抛 `std::invalid_argument`，超出范围抛 `std::out_of_range`（第 19 章）。**它只解析前缀、不校验整串**：`std::stoi("12abc")` 返回 `12` 且不抛异常。要判断是否整串合法，传第二个参数 `size_t* pos` 并检查 `pos == s.size()`，同时也能据此继续解析后半段。
+
+**读整行 `std::getline(std::cin, s)` 与换行陷阱**（初学者第一大坑）：
+
+`>>` 读到空白就停，但**不会消费结尾的换行符 `'\n'`**；而 `std::getline` 一遇到换行就结束。所以 `cin >> x;` 之后直接 `getline(cin, s);`，会立刻读到一个空字符串。
+
+```cpp
+#include <iostream>
+#include <limits>
+#include <string>
+
+int main() {
+    int n = std::stoi("42");                       // 字符串 -> 整数
+    std::string out = "count=" + std::to_string(n + 1);  // 数字 -> 字符串
+    std::cout << out << '\n';                      // count=43
+
+    int age = 0;
+    std::cout << "请输入年龄：";
+    std::cin >> age;
+    // 关键：丢弃 >> 留在缓冲区里的换行符，否则下一句 getline 读到空行
+    std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+
+    std::string name;
+    std::getline(std::cin, name);                  // 读整行，允许含空格
+    std::cout << age << ' ' << name << '\n';
+}
+```
+
+两种稳妥写法：**混用 `>>` 与 `getline` 时，中间必须 `cin.ignore(...)` 清掉残留换行**；或者干脆全用 `getline` 读整行，再用 `std::stoi` / `std::stod` 解析数字。文件输入中的 `getline` 见第 06、20 章，规则一致。
+
+> **出处**：[std::to_string](https://zh.cppreference.com/w/cpp/string/basic_string/to_string) · [std::stoi / std::stod](https://zh.cppreference.com/w/cpp/string/basic_string/stol) · [std::getline](https://zh.cppreference.com/w/cpp/string/basic_string/getline) · [std::basic_istream::ignore](https://zh.cppreference.com/w/cpp/io/basic_istream/ignore)
 
 ---
 
@@ -214,6 +393,41 @@ auto [x, y] = p;                     // x=3, y=4
 
 ---
 
+## 实战小案例：成绩管理（vector + map + 结构化绑定）
+
+场景：用 `map` 按姓名存成绩、用 `vector` 指定输出顺序，并用结构化绑定遍历 `map`。
+
+```cpp
+#include <iostream>
+#include <map>
+#include <string>
+#include <vector>
+
+int main() {
+    std::map<std::string, int> scores;
+    scores["Alice"] = 90;
+    scores["Bob"] = 85;
+    std::vector<std::string> order{"Bob", "Alice"};
+    for (const auto& name : order)
+        std::cout << name << ": " << scores.at(name) << '\n';
+    for (const auto& [name, score] : scores)
+        std::cout << "[" << name << "]=" << score << '\n';
+}
+```
+
+查询用 `at()` 而非 `[]`，避免拼错姓名时悄悄插入一条 0 分记录；`const auto& [name, score]` 是遍历 `map` 时既高效又可读的写法。
+
+---
+
+## 陷阱速查：这些代码错在哪？
+
+> 1. `for (auto it = v.begin(); it != v.end(); ++it) if (*it < 0) v.erase(it);` —— `vector::erase` 使 `it` 及之后迭代器失效，`++it` 是 UB；应写 `it = v.erase(it)`。
+> 2. `if (scores["Alice"] > 90) ...` —— `map::operator[]` 在键不存在时会默认插入（对 `int` 是 `0`）；只读查询用 `find()` 或 `at()`。
+> 3. `std::vector<int> v(3); std::cout << v[3];` —— 越界访问 `v[3]` 是 UB；不确定下标时使用 `v.at(3)`（越界抛异常）。
+> 4. `auto [k, v] = *m.begin(); v = 99;` —— 结构化绑定不带 `&` 时解包的是副本，改 `v` 不会改 `map`；要修改元素须 `auto& [k, v]`。
+
+---
+
 ## 本章小结
 
 - STL 容器是存放一组对象的类模板；容器/算法/迭代器分离是 STL 的核心设计。
@@ -222,6 +436,29 @@ auto [x, y] = p;                     // x=3, y=4
 - `std::array` 固定大小；`map`/`unordered_map` 按键查找；`set` 去重。
 - 结构化绑定 `auto [a,b]` 解包 `pair`/`map`/结构体，遍历 `map` 的推荐写法是 `for (const auto& [k,v] : m)`。
 - 注意迭代器失效、`map[]` 默认插入等陷阱；按需求选容器，不一律用 `vector`。
+
+---
+
+## 阶段项目：从本章起做一个中型项目
+
+你已经掌握了 STL 容器和算法，具备了写一个「真正能用」的程序的能力。从本章开始，请**自选一个主题**，做一个**中型项目**并持续做下去，边学后面的章节边往里加功能。
+
+**什么样的项目算「中型」？** 参考下面这类规模：功能完整（能增删改查）、数据量非玩具级、需要用类来组织、最终能拆成多个源文件/头文件并用 CMake 构建。
+
+- **选题方向示例**（仅作启发，请自定）：图书管理、座位预约、通讯录、学生成绩、记账本、待办事项……
+- **建议起步**：先用控制台 + `std::vector` / `std::map` 实现核心功能（数据的增删改查），界面与持久化留到后面章节逐步补。
+
+**贯穿路线（每章前进一步，最终交付一个分文件 + 持久化 + 异常安全 + CMake 构建的程序）**：
+
+| 步骤 | 章节 | 增加的能力 |
+| --- | --- | --- |
+| 第 1 步 | 16（本章） | 控制台增删改查、列出全部 |
+| 第 2 步 | 17 | 按条件筛选 + 排序 |
+| 第 3 步 | 18 | 裸 `new` 换成 `unique_ptr` / `shared_ptr`，去掉手动 `delete` |
+| 第 4 步 | 19 | 非法输入走异常路径并捕获 |
+| 第 5 步 | 20 | 文件持久化（启动读、退出写） |
+| 第 6 步 | 21 | 拆 `include/` + `src/`，CMake 构建 |
+| 可选 | 25 | 后台线程定时保存或统计（TSan 无报告） |
 
 ---
 
@@ -235,6 +472,6 @@ auto [x, y] = p;                     // x=3, y=4
 
 ---
 
-> **本节主要出处汇总**：[Containers library](https://zh.cppreference.com/w/cpp/container) · [std::vector](https://zh.cppreference.com/w/cpp/container/vector) · [std::string](https://zh.cppreference.com/w/cpp/string/basic_string) · [std::array](https://zh.cppreference.com/w/cpp/container/array) · [std::map](https://zh.cppreference.com/w/cpp/container/map) · [std::unordered_map](https://zh.cppreference.com/w/cpp/container/unordered_map) · [std::set](https://zh.cppreference.com/w/cpp/container/set) · [Structured binding](https://zh.cppreference.com/w/cpp/language/structured_binding)
+> **本节主要出处汇总**：[Containers library](https://zh.cppreference.com/w/cpp/container) · [std::vector](https://zh.cppreference.com/w/cpp/container/vector) · [std::string](https://zh.cppreference.com/w/cpp/string/basic_string) · [std::array](https://zh.cppreference.com/w/cpp/container/array) · [std::map](https://zh.cppreference.com/w/cpp/container/map) · [std::unordered_map](https://zh.cppreference.com/w/cpp/container/unordered_map) · [std::set](https://zh.cppreference.com/w/cpp/container/set) · [std::multimap](https://zh.cppreference.com/w/cpp/container/multimap) · [std::multiset](https://zh.cppreference.com/w/cpp/container/multiset) · [std::string_view](https://zh.cppreference.com/w/cpp/string/basic_string_view) · [std::span](https://zh.cppreference.com/w/cpp/container/span) · [Structured binding](https://zh.cppreference.com/w/cpp/language/structured_binding)
 >
 > 内容依据 CppReference 整理，为便于学习做了顺序重排、删减与中文解释；如需权威完整表述请点击上述链接查阅原文。

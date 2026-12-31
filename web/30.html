@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="C++ 学习手册在线阅读版：按顺序整理的语言基础、面向对象、泛型编程与标准库、语言机制及进阶主题。">
+<title>30 附录 B：工程工具链速查 · C++ 学习手册</title>
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<script>try{var t=localStorage.getItem('cpp-theme');document.documentElement.dataset.theme=t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(e){document.documentElement.dataset.theme='light'}</script>
+<script>try{if(localStorage.getItem('cpp-sidebar-hidden')==='1')document.documentElement.classList.add('sidebar-hidden')}catch(e){}</script>
+<script async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@latest/lib/analytics.global.js"></script>
+</head>
+<body>
+<div class="progress" id="progress"></div>
+<header class="topbar">
+  <div class="topbar-inner">
+    <button class="icon-btn menu-btn" id="menuBtn" aria-label="打开目录">☰</button>
+    <a class="brand" href="index.html"><span class="brand-mark">C++</span><span>学习手册</span></a>
+    <div class="search-wrap">
+      <span class="search-icon">⌕</span>
+      <input id="searchInput" type="search" placeholder="搜索所有章节内容… 按 / 聚焦" autocomplete="off" spellcheck="false">
+      <kbd>/</kbd>
+      <div class="search-results" id="searchResults" hidden></div>
+    </div>
+    <button class="icon-btn sidebar-toggle" id="sidebarToggle" title="隐藏章节目录" aria-label="隐藏章节目录">隐藏目录</button>
+    <button class="icon-btn theme-btn" id="themeBtn" title="切换明暗主题" aria-label="切换明暗主题">◐</button>
+  </div>
+</header>
+<div class="mobile-overlay" id="mobileOverlay"></div>
+<div class="shell">
+  <aside class="sidebar" id="sidebar"><div class="sidebar-head"><a class="sidebar-home" href="index.html">📚 总览与学习路线</a><button class="sidebar-collapse" id="sidebarCollapse" title="隐藏章节目录" aria-label="隐藏章节目录">«</button></div><nav class="nav-list"><div class="nav-group"><div class="nav-group-title">导览</div><a class="nav-link" href="00.html" data-file="00.html"><span class="nav-num">00</span><span class="nav-title">00 目录与学习路线</span></a></div><div class="nav-group"><div class="nav-group-title">第一部分 · 入门基础</div><a class="nav-link" href="01.html" data-file="01.html"><span class="nav-num">01</span><span class="nav-title">01 C++ 入门：从零写出第一个程序</span></a><a class="nav-link" href="02.html" data-file="02.html"><span class="nav-num">02</span><span class="nav-title">02 基本类型、变量与常量</span></a><a class="nav-link" href="03.html" data-file="03.html"><span class="nav-num">03</span><span class="nav-title">03 运算符与表达式</span></a><a class="nav-link" href="04.html" data-file="04.html"><span class="nav-num">04</span><span class="nav-title">04 语句与控制流</span></a><a class="nav-link" href="05.html" data-file="05.html"><span class="nav-num">05</span><span class="nav-title">05 函数</span></a><a class="nav-link" href="06.html" data-file="06.html"><span class="nav-num">06</span><span class="nav-title">06 数组与 C 风格字符串</span></a><a class="nav-link" href="07.html" data-file="07.html"><span class="nav-num">07</span><span class="nav-title">07 指针与引用</span></a><a class="nav-link" href="08.html" data-file="08.html"><span class="nav-num">08</span><span class="nav-title">08 作用域、存储期与对象生命周期（含静态局部变量与内部链接、作用域枚举 enum class）</span></a></div><div class="nav-group"><div class="nav-group-title">第二部分 · 面向对象</div><a class="nav-link" href="09.html" data-file="09.html"><span class="nav-num">09</span><span class="nav-title">09 类与对象基础（含访问控制、friend 友元、静态成员 static）</span></a><a class="nav-link" href="10.html" data-file="10.html"><span class="nav-num">10</span><span class="nav-title">10 构造函数与析构函数</span></a><a class="nav-link" href="11.html" data-file="11.html"><span class="nav-num">11</span><span class="nav-title">11 拷贝控制、移动语义与 Rule of 3/5/0（含右值引用、std::move / std::forward 完美转发）</span></a><a class="nav-link" href="12.html" data-file="12.html"><span class="nav-num">12</span><span class="nav-title">12 继承与多态（含虚继承解决菱形继承、final / override）</span></a><a class="nav-link" href="13.html" data-file="13.html"><span class="nav-num">13</span><span class="nav-title">13 运算符重载与类型转换（含 explicit 防止隐式转换、转换运算符；friend 作为运算符重载配套写法回指第 09 章）</span></a></div><div class="nav-group"><div class="nav-group-title">第三部分 · 泛型编程与标准库</div><a class="nav-link" href="14.html" data-file="14.html"><span class="nav-num">14</span><span class="nav-title">14 模板基础：函数模板与类模板（static assert 编译期断言从第 02 章直接引用，用于约束模板参数）</span></a><a class="nav-link" href="15.html" data-file="15.html"><span class="nav-num">15</span><span class="nav-title">15 模板进阶：特化、SFINAE、变参模板与 Concepts</span><span class="nav-badge">了</span></a><a class="nav-link" href="16.html" data-file="16.html"><span class="nav-num">16</span><span class="nav-title">16 STL 容器</span></a><a class="nav-link" href="17.html" data-file="17.html"><span class="nav-num">17</span><span class="nav-title">17 迭代器与算法（正式引入 lambda 表达式）</span></a><a class="nav-link" href="18.html" data-file="18.html"><span class="nav-num">18</span><span class="nav-title">18 智能指针与 RAII</span></a></div><div class="nav-group"><div class="nav-group-title">第四部分 · 语言机制</div><a class="nav-link" href="19.html" data-file="19.html"><span class="nav-num">19</span><span class="nav-title">19 异常处理（exception handling）</span></a><a class="nav-link" href="20.html" data-file="20.html"><span class="nav-num">20</span><span class="nav-title">20 文件流与格式化输出（进阶 IO）</span></a><a class="nav-link" href="21.html" data-file="21.html"><span class="nav-num">21</span><span class="nav-title">21 命名空间、预处理与头文件</span></a></div><div class="nav-group"><div class="nav-group-title">第五部分 · 拓展与进阶</div><a class="nav-link" href="22.html" data-file="22.html"><span class="nav-num">22</span><span class="nav-title">22 时间与随机：chrono、random</span><span class="nav-badge">了</span></a><a class="nav-link" href="23.html" data-file="23.html"><span class="nav-num">23</span><span class="nav-title">23 现代工具类型：optional、variant、any、filesystem</span><span class="nav-badge">了</span></a><a class="nav-link" href="24.html" data-file="24.html"><span class="nav-num">24</span><span class="nav-title">24 字符编码、本地化与正则表达式</span><span class="nav-badge">了</span></a><a class="nav-link" href="25.html" data-file="25.html"><span class="nav-num">25</span><span class="nav-title">25 并发与多线程</span></a><a class="nav-link" href="26.html" data-file="26.html"><span class="nav-num">26</span><span class="nav-title">26 C++14/17/20/23 新特性速览</span><span class="nav-badge">了</span></a><a class="nav-link" href="27.html" data-file="27.html"><span class="nav-num">27</span><span class="nav-title">27 惯用法与设计模式：CRTP、PIMPL</span><span class="nav-badge">了</span></a><a class="nav-link" href="28.html" data-file="28.html"><span class="nav-num">28</span><span class="nav-title">28 语言语义与底层主题：as-if、零开销、UB、对齐、union</span><span class="nav-badge">了</span></a></div><div class="nav-group"><div class="nav-group-title">附录</div><a class="nav-link" href="29.html" data-file="29.html"><span class="nav-num">29</span><span class="nav-title">29 附录：C 与 C++ 差异对照</span></a><a class="nav-link" href="30.html" data-file="30.html"><span class="nav-num">30</span><span class="nav-title">30 附录 B：工程工具链速查</span></a></div></nav><div class="sidebar-foot">C++ 学习手册 · 离线可用</div></aside>
+  <main class="content"><article class="article"><div class="article-meta"><a href="index.html">全部章节</a><span>/</span><span>30</span><span class="meta-badge core">核心章节</span></div><h1 id="h1">30 附录 B：工程工具链速查<a class="heading-anchor" href="#h1" aria-label="锚点">#</a></h1>
+<blockquote>
+<p><strong>本章定位：速查体，按需检索</strong>——不讲编译原理与调试理论，只回答&quot;这条命令干什么&quot;&quot;这个报错怎么看&quot;。写完 21 章的多文件工程后，构建、调试、排错就是日常，建议把本章放在手边。</p>
+</blockquote>
+<blockquote>
+<p><strong>学习目标</strong></p>
+<ul>
+<li>看懂常用 <code>g++</code> / <code>clang++</code> 编译选项，能按场景拼出正确的命令行；</li>
+<li>会用 ASan / UBSan / TSan 抓出越界、未定义行为与数据竞争，能读懂典型报错；</li>
+<li>能复制 CMake 三档模板（单文件、多文件+库、第三方库）并走通标准构建流程；</li>
+<li>掌握 gdb 常用命令与五步排查流程；</li>
+<li>遇到链接/编译高频报错时，能在速查表中定位原因。</li>
+</ul>
+</blockquote>
+<blockquote>
+<p><strong>约定</strong>：命令以 GCC / Clang + CMake 为例（Windows 亦可在 MSYS2 / WSL 下使用）；关键术语首次出现括号标注英文。第 29 章是语言层面的 C/C++ 差异对照，本章是工程层面的工具速查，两者定位不同。</p>
+</blockquote>
+<hr>
+<h2 id="h2">30.1 编译选项总表<a class="heading-anchor" href="#h2" aria-label="锚点">#</a></h2>
+<p>以 <code>g++ -std=c++17 -Wall -Wextra -pedantic -g -O0 main.cpp -o main</code> 为例：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>选项</th>
+<th>干什么</th>
+<th>什么时候加</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>-std=c++17</code></td>
+<td>指定语言标准（本教程基线）</td>
+<td>每个 C++ 项目都显式写，别依赖编译器默认</td>
+</tr>
+<tr>
+<td><code>-Wall</code></td>
+<td>打开一组常用警告（未用变量、漏 <code>return</code> 等）</td>
+<td>始终加</td>
+</tr>
+<tr>
+<td><code>-Wextra</code></td>
+<td>打开更多警告（未用形参、有符号/无符号比较等）</td>
+<td>始终加</td>
+</tr>
+<tr>
+<td><code>-pedantic</code></td>
+<td>严格遵循标准，对编译器扩展发出警告</td>
+<td>写可移植代码、应考或对照标准时加</td>
+</tr>
+<tr>
+<td><code>-Werror</code></td>
+<td>把所有警告当错误</td>
+<td>CI / 团队规范，倒逼零警告</td>
+</tr>
+<tr>
+<td><code>-g</code></td>
+<td>生成调试符号表（gdb / sanitizer 需要行号）</td>
+<td>Debug 构建必加；Release 通常不加</td>
+</tr>
+<tr>
+<td><code>-O0</code></td>
+<td>不优化，断点与源码行一一对应</td>
+<td>调试时加（默认即 <code>-O0</code>）</td>
+</tr>
+<tr>
+<td><code>-O2</code></td>
+<td>开启常用优化，运行快、体积可控</td>
+<td>发布构建加；优化会改变执行顺序，调试易困惑</td>
+</tr>
+<tr>
+<td><code>-pthread</code></td>
+<td>启用线程支持并链接线程库</td>
+<td>用 <code>&lt;thread&gt;</code> / <code>&lt;mutex&gt;</code> / <code>&lt;atomic&gt;</code> 时必加（第 25 章）</td>
+</tr>
+<tr>
+<td><code>-I./include</code></td>
+<td>把 <code>./include</code> 加入头文件搜索路径</td>
+<td>头文件不在源文件同目录或标准路径时加</td>
+</tr>
+<tr>
+<td><code>-L./lib</code></td>
+<td>把 <code>./lib</code> 加入库文件搜索路径</td>
+<td>链接第三方静态/动态库时加</td>
+</tr>
+<tr>
+<td><code>-lfoo</code></td>
+<td>链接名为 <code>foo</code> 的库（<code>-lfoo</code> 找 <code>libfoo.a</code> / <code>libfoo.so</code>）</td>
+<td>用到库里的符号时加；<strong>放在目标文件之后</strong></td>
+</tr>
+<tr>
+<td><code>-fsanitize=...</code></td>
+<td>打开对应 Sanitizer 检测</td>
+<td>调试期抓内存/UB/竞态，见 30.2</td>
+</tr>
+<tr>
+<td><code>-DNAME=1</code></td>
+<td>定义预处理宏（等价于源码里 <code>#define NAME 1</code>）</td>
+<td>切换编译配置、条件编译</td>
+</tr>
+</tbody></table></div>
+<p>一个可复制的调试命令与一个发布命令：</p>
+<div class="code-block"><pre><code class="language-bash"><span class="hljs-comment"># 调试：符号 + 零优化 + 警告 + 内存/UB 检测</span>
+g++ -std=c++17 -Wall -Wextra -pedantic -g -O0 -fsanitize=address,undefined main.cpp -o main_dbg
+
+<span class="hljs-comment"># 发布：优化 + 无调试符号</span>
+g++ -std=c++17 -Wall -Wextra -pedantic -O2 main.cpp -o main
+</code></pre></div><blockquote>
+<p><strong>出处</strong>：<a href="https://gcc.gnu.org/onlinedocs/gcc/Overall-Options.html" target="_blank" rel="noopener noreferrer">GCC Overall Options</a> · <a href="https://gcc.gnu.org/onlinedocs/gcc/Warning-Options.html" target="_blank" rel="noopener noreferrer">GCC Warning Options</a> · <a href="https://gcc.gnu.org/onlinedocs/gcc/Debugging-Options.html" target="_blank" rel="noopener noreferrer">GCC Debugging Options</a> · <a href="https://zh.cppreference.com/w/cpp/language/ub" target="_blank" rel="noopener noreferrer">未定义行为</a></p>
+</blockquote>
+<hr>
+<h2 id="h3">30.2 Sanitizer 实战：把&quot;偶发崩溃&quot;变成精确行号<a class="heading-anchor" href="#h3" aria-label="锚点">#</a></h2>
+<p><strong>Sanitizer（检测器）</strong>是编译器插桩工具：编译时加 <code>-fsanitize=...</code>，运行时在越界、UB、数据竞争发生的<strong>那一刻</strong>直接报出文件与行号。比 gdb 事后看崩溃现场更快。下面三组都是&quot;故意写错 → 报错 → 怎么读&quot;。</p>
+<h3 id="h4">30.2.1 ASan：AddressSanitizer（内存错误）<a class="heading-anchor" href="#h4" aria-label="锚点">#</a></h3>
+<div class="code-block"><pre><code class="language-cpp"><span class="hljs-comment">// asan_demo.cpp</span>
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span> </span>{
+    <span class="hljs-type">int</span>* p = <span class="hljs-keyword">new</span> <span class="hljs-type">int</span>[<span class="hljs-number">3</span>]{<span class="hljs-number">1</span>, <span class="hljs-number">2</span>, <span class="hljs-number">3</span>};
+    p[<span class="hljs-number">3</span>] = <span class="hljs-number">4</span>;        <span class="hljs-comment">// 堆缓冲区溢出：越界写</span>
+    <span class="hljs-keyword">delete</span>[] p;
+}
+</code></pre></div><div class="code-block"><pre><code class="language-bash">g++ -std=c++17 -g -O0 -fsanitize=address asan_demo.cpp -o asan_demo
+./asan_demo
+</code></pre></div><p>典型报错摘录：</p>
+<div class="code-block"><pre><code class="language-text">==<span class="hljs-number">12345</span>==ERROR: AddressSanitizer: heap-buffer-overflow on address <span class="hljs-number">0x602000000014</span>
+WRITE of size <span class="hljs-number">4</span> at <span class="hljs-number">0x602000000014</span> thread T0
+    #<span class="hljs-number">0</span> <span class="hljs-number">0</span>x... in main asan_demo.cpp:<span class="hljs-number">4</span>
+<span class="hljs-number">0x602000000010</span> was allocated by thread T0 here:
+    #<span class="hljs-number">0</span> <span class="hljs-number">0</span>x... in <span class="hljs-keyword">operator</span> <span class="hljs-keyword">new</span>[](<span class="hljs-type">unsigned</span> <span class="hljs-type">long</span>)
+    #<span class="hljs-number">1</span> <span class="hljs-number">0</span>x... in main asan_demo.cpp:<span class="hljs-number">3</span>
+</code></pre></div><p><strong>怎么读</strong>：① 关键词 <code>heap-buffer-overflow</code> 说明是堆越界，<code>WRITE of size 4</code> 是写 4 字节（<code>int</code>）；② 第一段栈的 <code>#0</code> 即<strong>出错行</strong>（<code>asan_demo.cpp:4</code>）；③ 第二段 <code>allocated ... here</code> 指出这块内存<strong>在哪一行分配</strong>（第 3 行），据此核对分配长度 3 与下标 3 的矛盾。同类还能抓 <code>use-after-free</code>、<code>double-free</code>、栈越界。</p>
+<h3 id="h5">30.2.2 UBSan：UndefinedBehaviorSanitizer（未定义行为）<a class="heading-anchor" href="#h5" aria-label="锚点">#</a></h3>
+<div class="code-block"><pre><code class="language-cpp"><span class="hljs-comment">// ubsan_demo.cpp</span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;limits&gt;</span></span>
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span> </span>{
+    <span class="hljs-type">int</span> x = std::numeric_limits&lt;<span class="hljs-type">int</span>&gt;::<span class="hljs-built_in">max</span>();
+    <span class="hljs-type">int</span> y = x + <span class="hljs-number">1</span>;            <span class="hljs-comment">// 有符号整数溢出：未定义行为（第 03、28 章）</span>
+    <span class="hljs-keyword">return</span> y == <span class="hljs-number">0</span>;
+}
+</code></pre></div><div class="code-block"><pre><code class="language-bash">g++ -std=c++17 -g -O0 -fsanitize=undefined ubsan_demo.cpp -o ubsan_demo
+./ubsan_demo
+</code></pre></div><p>典型报错摘录：</p>
+<div class="code-block"><pre><code class="language-text">ubsan_demo.cpp:<span class="hljs-number">5</span>:<span class="hljs-number">13</span>: runtime error: <span class="hljs-type">signed</span> integer overflow:
+<span class="hljs-number">2147483647</span> + <span class="hljs-number">1</span> cannot be represented in type <span class="hljs-string">&#x27;int&#x27;</span>
+SUMMARY: UndefinedBehaviorSanitizer: undefined-behavior ubsan_demo.cpp:<span class="hljs-number">5</span>:<span class="hljs-number">13</span>
+</code></pre></div><p><strong>怎么读</strong>：直接找 <code>runtime error:</code> 后的具体 UB 名称与 <code>文件:行:列</code>。UBSan 默认打印后<strong>继续执行</strong>（recover 模式），所以程序可能照常退出；要让它在 CI 中失败，加 <code>-fno-sanitize-recover=all</code>。它还能抓空指针解引用、越界移位、无效枚举值等。</p>
+<h3 id="h6">30.2.3 TSan：ThreadSanitizer（数据竞争）<a class="heading-anchor" href="#h6" aria-label="锚点">#</a></h3>
+<div class="code-block"><pre><code class="language-cpp"><span class="hljs-comment">// tsan_demo.cpp</span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;thread&gt;</span></span>
+<span class="hljs-type">int</span> counter = <span class="hljs-number">0</span>;                       <span class="hljs-comment">// 非原子共享变量</span>
+<span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">work</span><span class="hljs-params">()</span> </span>{ <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">0</span>; i &lt; <span class="hljs-number">100000</span>; ++i) ++counter; }
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span> </span>{
+    <span class="hljs-function">std::thread <span class="hljs-title">t1</span><span class="hljs-params">(work)</span>, <span class="hljs-title">t2</span><span class="hljs-params">(work)</span></span>;
+    t1.<span class="hljs-built_in">join</span>(); t2.<span class="hljs-built_in">join</span>();
+}
+</code></pre></div><div class="code-block"><pre><code class="language-bash">g++ -std=c++17 -g -O1 -pthread -fsanitize=thread tsan_demo.cpp -o tsan_demo
+./tsan_demo
+</code></pre></div><p>典型报错摘录：</p>
+<div class="code-block"><pre><code class="language-text">WARNING: ThreadSanitizer: <span class="hljs-function">data <span class="hljs-title">race</span> <span class="hljs-params">(pid=<span class="hljs-number">12345</span>)</span>
+  Write of size 4 at 0x... by thread T1:
+    #<span class="hljs-number">0</span> work tsan_demo.cpp:<span class="hljs-number">3</span>
+  Previous write of size <span class="hljs-number">4</span> at <span class="hljs-number">0</span>x... by thread T2:
+    #<span class="hljs-number">0</span> work tsan_demo.cpp:<span class="hljs-number">3</span>
+  Location is global <span class="hljs-string">&#x27;counter&#x27;</span> of size <span class="hljs-number">4</span> at <span class="hljs-number">0</span>x...</span>
+</code></pre></div><p><strong>怎么读</strong>：① <code>data race</code> 是结论；② 两条 <code>Write of size 4</code> 来自 <code>T1</code> / <code>T2</code>，指向<strong>同一个地址、同一行</strong>；③ <code>Location is global &#39;counter&#39;</code> 指认共享对象。修法二选一：<code>std::mutex</code> 保护，或改成 <code>std::atomic&lt;int&gt;</code>（第 25 章）。注意 TSan 与 ASan <strong>不能同时开</strong>，需分别编译运行。</p>
+<blockquote>
+<p><strong>出处</strong>：<a href="https://clang.llvm.org/docs/AddressSanitizer.html" target="_blank" rel="noopener noreferrer">Clang AddressSanitizer</a> · <a href="https://clang.llvm.org/docs/UndefinedBehaviorSanitizer.html" target="_blank" rel="noopener noreferrer">Clang UndefinedBehaviorSanitizer</a> · <a href="https://clang.llvm.org/docs/ThreadSanitizer.html" target="_blank" rel="noopener noreferrer">Clang ThreadSanitizer</a> · <a href="https://zh.cppreference.com/w/cpp/language/ub" target="_blank" rel="noopener noreferrer">未定义行为</a></p>
+</blockquote>
+<hr>
+<h2 id="h7">30.3 CMake 三档模板：复制即能用<a class="heading-anchor" href="#h7" aria-label="锚点">#</a></h2>
+<p><strong>CMake</strong> 是跨平台构建生成器：你写一份 <code>CMakeLists.txt</code>，它为你生成 Makefile / Visual Studio 工程。不要在命令行里手拼几十个 <code>-I</code> / <code>-L</code>。</p>
+<p><strong>标准构建流程</strong>（无论下面哪一档都一样）：</p>
+<div class="code-block"><pre><code class="language-bash">cmake -B build -DCMAKE_BUILD_TYPE=Debug   <span class="hljs-comment"># 配置：生成 build/ 目录</span>
+cmake --build build                        <span class="hljs-comment"># 编译（跨平台，不必管 make/msbuild）</span>
+./build/hello                              <span class="hljs-comment"># Linux/macOS 运行；Windows 在 build/Debug/ 下</span>
+</code></pre></div><h3 id="h8">档位一：单文件<a class="heading-anchor" href="#h8" aria-label="锚点">#</a></h3>
+<div class="code-block"><pre><code class="language-cmake"><span class="hljs-built_in">cmake_minimum_required</span>(VERSION <span class="hljs-number">3.16</span>)
+<span class="hljs-built_in">project</span>(Hello LANGUAGES CXX)
+
+<span class="hljs-built_in">set</span>(CMAKE_CXX_STANDARD <span class="hljs-number">17</span>)
+<span class="hljs-built_in">set</span>(CMAKE_CXX_STANDARD_REQUIRED ON)
+
+<span class="hljs-built_in">add_executable</span>(hello main.cpp)
+</code></pre></div><h3 id="h9">档位二：多文件 + 静态库<a class="heading-anchor" href="#h9" aria-label="锚点">#</a></h3>
+<p>目录结构：</p>
+<div class="code-block"><pre><code class="language-text">mylib_demo/
+├── CMakeLists.txt
+├── include/foo.h
+└── src/
+    ├── foo.cpp
+    └── main.cpp
+</code></pre></div><div class="code-block"><pre><code class="language-cmake"><span class="hljs-built_in">cmake_minimum_required</span>(VERSION <span class="hljs-number">3.16</span>)
+<span class="hljs-built_in">project</span>(Store LANGUAGES CXX)
+
+<span class="hljs-built_in">set</span>(CMAKE_CXX_STANDARD <span class="hljs-number">17</span>)
+<span class="hljs-built_in">set</span>(CMAKE_CXX_STANDARD_REQUIRED ON)
+
+<span class="hljs-built_in">add_library</span>(mylib STATIC src/foo.cpp)                       # 生成静态库
+<span class="hljs-built_in">target_include_directories</span>(mylib PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/include)
+<span class="hljs-built_in">target_compile_options</span>(mylib PRIVATE -Wall -Wextra -pedantic) # GCC/Clang；MSVC 用 /<span class="hljs-function">W4
+
+<span class="hljs-title">add_executable</span><span class="hljs-params">(store src/main.cpp)</span>
+<span class="hljs-title">target_link_libraries</span><span class="hljs-params">(store PRIVATE mylib)</span>                  # PUBLIC 的 include 路径会传给 store</span>
+</code></pre></div><p><code>PUBLIC</code> 表示&quot;自己用、依赖它的目标也用&quot;；<code>PRIVATE</code> 表示&quot;只自己用&quot;。这也是第 21 章&quot;头文件放 <code>include/</code>、实现放 <code>src/</code>&quot;的标准落地方式。</p>
+<h3 id="h10">档位三：链接第三方/系统库（<code>Threads</code> 示例）<a class="heading-anchor" href="#h10" aria-label="锚点">#</a></h3>
+<div class="code-block"><pre><code class="language-cmake"><span class="hljs-built_in">find_package</span>(Threads REQUIRED)        # 查找线程库
+<span class="hljs-built_in">add_executable</span>(server src/main.cpp)
+<span class="hljs-built_in">target_link_libraries</span>(server PRIVATE Threads::Threads)   # 等价于自动补 -pthread
+</code></pre></div><p>若要让 Debug 构建自动打开 Sanitizer，可加一行：</p>
+<div class="code-block"><pre><code class="language-cmake"><span class="hljs-built_in">set</span>(CMAKE_CXX_FLAGS_DEBUG <span class="hljs-string">&quot;${CMAKE_CXX_FLAGS_DEBUG} -fsanitize=address,undefined&quot;</span>)
+</code></pre></div><blockquote>
+<p><strong>出处</strong>：<a href="https://cmake.org/cmake/help/latest/guide/tutorial/index.html" target="_blank" rel="noopener noreferrer">CMake 官方教程</a> · <a href="https://cmake.org/cmake/help/latest/command/find_package.html" target="_blank" rel="noopener noreferrer">find_package</a> · <a href="https://zh.cppreference.com/w/cpp/thread" target="_blank" rel="noopener noreferrer">并发支持库</a></p>
+</blockquote>
+<hr>
+<h2 id="h11">30.4 gdb 常用命令与五步排查流程<a class="heading-anchor" href="#h11" aria-label="锚点">#</a></h2>
+<p><strong>gdb</strong> 是命令行调试器：让程序停在指定行，逐行执行并查看变量。先带符号编译：<code>g++ -std=c++17 -g -O0 -o crash crash.cpp</code>。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>命令</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>break 行号</code>（<code>b</code>）</td>
+<td>在指定行下断点；<code>break 函数名</code> 在函数入口下断点</td>
+</tr>
+<tr>
+<td><code>run</code>（<code>r</code>）</td>
+<td>启动程序直到断点或崩溃</td>
+</tr>
+<tr>
+<td><code>next</code>（<code>n</code>）</td>
+<td>单步执行，<strong>不进入</strong>被调函数</td>
+</tr>
+<tr>
+<td><code>step</code>（<code>s</code>）</td>
+<td>单步执行，<strong>进入</strong>被调函数</td>
+</tr>
+<tr>
+<td><code>print 表达式</code>（<code>p</code>）</td>
+<td>打印变量值；<code>p *p</code> 可解引用</td>
+</tr>
+<tr>
+<td><code>bt</code>（backtrace）</td>
+<td>打印调用栈，定位&quot;是谁调到这里&quot;</td>
+</tr>
+</tbody></table></div>
+<p>崩溃程序（10 行）：</p>
+<div class="code-block"><pre><code class="language-cpp"><span class="hljs-comment">// crash.cpp</span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;iostream&gt;</span></span>
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span> </span>{
+    <span class="hljs-type">int</span>* p = <span class="hljs-literal">nullptr</span>;
+    *p = <span class="hljs-number">42</span>;                      <span class="hljs-comment">// 解引用空指针 → SIGSEGV</span>
+    std::cout &lt;&lt; *p &lt;&lt; <span class="hljs-string">&#x27;\n&#x27;</span>;
+}
+</code></pre></div><p>五步排查演示：</p>
+<div class="code-block"><pre><code class="language-text">$ gdb ./<span class="hljs-built_in">crash</span>
+(gdb) run                       # ① 直接跑到崩溃
+Program received signal SIGSEGV, Segmentation fault.
+<span class="hljs-number">0</span>x... <span class="hljs-function">in <span class="hljs-title">main</span> <span class="hljs-params">()</span> at crash.cpp:<span class="hljs-number">4</span>
+(gdb) bt                        # ② 看调用栈：确认崩在 main，源文件第 <span class="hljs-number">4</span> 行
+#<span class="hljs-number">0</span>  main () at crash.cpp:<span class="hljs-number">4</span>
+(gdb) break <span class="hljs-number">4</span>                   # ③ 在出错行下断点
+(gdb) run                       # ④ 重新运行并停在第 <span class="hljs-number">4</span> 行
+(gdb) print p                   # ⑤ 打印变量：发现 p 是 <span class="hljs-number">0x0</span>（空指针）
+$<span class="hljs-number">1</span> =</span> (<span class="hljs-type">int</span> *) <span class="hljs-number">0x0</span>
+(gdb) next                      # 单步越过，确认程序终止于这一句
+</code></pre></div><p>退出用 <code>quit</code>。若崩溃发生在优化后的 Release 版本，先用 <code>-g -O0</code> 重编复现；栈被破坏时 <code>bt</code> 可能不完整，此时开 ASan 往往一步到位。</p>
+<blockquote>
+<p><strong>出处</strong>：<a href="https://sourceware.org/gdb/current/onlinedocs/gdb.html/" target="_blank" rel="noopener noreferrer">GDB 官方手册</a></p>
+</blockquote>
+<hr>
+<h2 id="h12">30.5 报错速查表（10 条）<a class="heading-anchor" href="#h12" aria-label="锚点">#</a></h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>报错 / 警告</th>
+<th>常见原因</th>
+<th>先查哪里</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>undefined reference to &#39;foo&#39;</code></td>
+<td>声明存在但定义没链接进来；函数签名不一致（<code>const</code>、命名空间、参数类型）</td>
+<td>对应 <code>.cpp</code> 是否加入构建；模板定义是否在头文件（第 14 章）</td>
+</tr>
+<tr>
+<td><code>multiple definition of &#39;foo&#39;</code></td>
+<td>违反 ODR：多个翻译单元各定义了一份非 <code>inline</code> 函数/变量</td>
+<td>定义只放一个 <code>.cpp</code>；头文件中的函数加 <code>inline</code>，变量用 <code>extern</code> 声明（第 21 章）</td>
+</tr>
+<tr>
+<td>模板报错几十行，反复出现 <code>required from here</code></td>
+<td>实例化链冗长，根因常在<strong>第一条</strong>错误</td>
+<td>先读第一条真实错误，再看实例化栈；检查 <code>typename</code> / <code>template</code> / <code>this-&gt;</code>（*15 15.5）</td>
+</tr>
+<tr>
+<td><code>fatal error: xxx.h: No such file or directory</code></td>
+<td>头文件不在搜索路径</td>
+<td>命令行加 <code>-I./include</code>；CMake 用 <code>target_include_directories</code></td>
+</tr>
+<tr>
+<td>静态库链接顺序导致 <code>undefined reference</code></td>
+<td>GNU <code>ld</code> 从左到右解析；被依赖库必须写在依赖者<strong>后面</strong></td>
+<td><code>-lapp -llib</code> 改为 <code>-llib -lapp</code>（或用 CMake 管理依赖）</td>
+</tr>
+<tr>
+<td><code>&#39;cout&#39; was not declared in this scope</code></td>
+<td>漏 <code>#include &lt;iostream&gt;</code> 或漏 <code>std::</code></td>
+<td>补头文件并写 <code>std::cout</code>，不要用 <code>using namespace std;</code> 掩盖（第 21 章）</td>
+</tr>
+<tr>
+<td><code>-Wunused-variable</code> / <code>-Wunused-parameter</code></td>
+<td>声明了没用的局部变量/形参</td>
+<td>删除，或形参确需保留时写 <code>(void)x;</code>（Qt 等宏也常见）</td>
+</tr>
+<tr>
+<td><code>-Wsign-compare</code>：有符号与无符号比较</td>
+<td><code>int</code> 与 <code>std::size_t</code> 混用，负值会被转成巨大无符号数</td>
+<td>统一用 <code>std::size_t</code>，或先做范围检查</td>
+</tr>
+<tr>
+<td><code>-Wpessimizing-move</code>：<code>return std::move(local);</code></td>
+<td>妨碍 NRVO（返回值优化）</td>
+<td>直接 <code>return local;</code>（第 11 章）</td>
+</tr>
+<tr>
+<td><code>invalid use of incomplete type</code></td>
+<td>只做了前置声明却需要完整定义（如 <code>unique_ptr</code> 析构点看不到被指类型）</td>
+<td>在使用处包含完整头文件（第 18、21 章）</td>
+</tr>
+</tbody></table></div>
+<blockquote>
+<p><strong>出处</strong>：<a href="https://gcc.gnu.org/onlinedocs/gcc/Diagnostic-Messages.html" target="_blank" rel="noopener noreferrer">GCC Diagnostic Messages</a> · <a href="https://zh.cppreference.com/w/cpp/language/definition" target="_blank" rel="noopener noreferrer">一处定义原则 ODR</a></p>
+</blockquote>
+<hr>
+<h2 id="h13">30.6 调试方法论三条<a class="heading-anchor" href="#h13" aria-label="锚点">#</a></h2>
+<ol>
+<li><strong>缩小复现（MRE）</strong>：把出问题的代码搬进一个最小可编译文件，逐步删掉无关逻辑，直到 bug 仍在。能稳定复现的 20 行，比 2000 行项目更容易看清；若&quot;删掉某段就不复现&quot;，那段就是线索。</li>
+<li><strong>二分定位</strong>：沿执行路径或版本历史二分——注释掉一半代码 / <code>git bisect</code> 二分提交，把搜索范围每次砍半，而不是凭直觉逐行翻。</li>
+<li><strong>先开 Sanitizer，再改代码</strong>：内存错、UB、数据竞争优先跑 ASan / UBSan / TSan（30.2），让工具给出确切行号；确认根因后再动手，避免&quot;改好了症状、留下了 bug&quot;。</li>
+</ol>
+<blockquote>
+<p>三条的顺序很重要：<strong>复现 → 定位 → 修复</strong>，不要在还没复现时就开始猜着改。</p>
+</blockquote>
+<hr>
+<h2 id="h14">语法考点 vs 工程实践<a class="heading-anchor" href="#h14" aria-label="锚点">#</a></h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>议题</th>
+<th>应考 / 本地临时</th>
+<th>工程中</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>编译命令</td>
+<td>单文件直接 <code>g++ main.cpp</code></td>
+<td>CMake / 构建系统统一管理，显式指定 <code>-std=c++17</code></td>
+</tr>
+<tr>
+<td>优化级别</td>
+<td><code>-O0</code> 方便单步</td>
+<td>Debug <code>-O0 -g</code>，Release <code>-O2</code></td>
+</tr>
+<tr>
+<td>警告处理</td>
+<td>看清即可</td>
+<td><code>-Wall -Wextra -pedantic</code>，CI 加 <code>-Werror</code></td>
+</tr>
+<tr>
+<td>找内存 bug</td>
+<td>靠打印变量猜</td>
+<td>先 ASan/UBSan/TSan，再 gdb 单步</td>
+</tr>
+</tbody></table></div>
+<hr>
+<h2 id="h15">本章小结<a class="heading-anchor" href="#h15" aria-label="锚点">#</a></h2>
+<ul>
+<li><code>-std=c++17 -Wall -Wextra -pedantic -g -O0</code> 是调试基线，发布换成 <code>-O2</code>，并发补 <code>-pthread</code>。</li>
+<li>ASan 抓越界/释放后使用，UBSan 抓未定义行为，TSan 抓数据竞争；三者报错都直接给行号，ASan 与 TSan 不能同开。</li>
+<li>CMake 用 <code>add_executable</code> / <code>add_library</code> / <code>find_package</code> 组织构建，标准流程是 <code>cmake -B build &amp;&amp; cmake --build build</code>。</li>
+<li>gdb 用 <code>break</code> / <code>run</code> / <code>next</code> / <code>step</code> / <code>print</code> / <code>bt</code> 做断点与调用栈排查；先复现、再二分定位、先跑 sanitizer 再改代码。</li>
+</ul>
+<hr>
+<blockquote>
+<p><strong>本节主要出处汇总</strong>：<a href="https://gcc.gnu.org/onlinedocs/gcc/Overall-Options.html" target="_blank" rel="noopener noreferrer">GCC Overall Options</a> · <a href="https://gcc.gnu.org/onlinedocs/gcc/Debugging-Options.html" target="_blank" rel="noopener noreferrer">GCC Debugging Options</a> · <a href="https://clang.llvm.org/docs/AddressSanitizer.html" target="_blank" rel="noopener noreferrer">AddressSanitizer</a> · <a href="https://clang.llvm.org/docs/UndefinedBehaviorSanitizer.html" target="_blank" rel="noopener noreferrer">UndefinedBehaviorSanitizer</a> · <a href="https://clang.llvm.org/docs/ThreadSanitizer.html" target="_blank" rel="noopener noreferrer">ThreadSanitizer</a> · <a href="https://cmake.org/cmake/help/latest/guide/tutorial/index.html" target="_blank" rel="noopener noreferrer">CMake Tutorial</a> · <a href="https://sourceware.org/gdb/current/onlinedocs/gdb.html/" target="_blank" rel="noopener noreferrer">GDB Manual</a> · <a href="https://zh.cppreference.com/w/cpp/language/ub" target="_blank" rel="noopener noreferrer">未定义行为</a> · <a href="https://zh.cppreference.com/w/cpp/thread" target="_blank" rel="noopener noreferrer">并发支持库</a></p>
+<p>工具命令依据各自官方文档整理；语言概念部分依据 CppReference 中文站，如需权威表述请点击链接查阅原文。</p>
+</blockquote>
+</article><nav class="chapter-nav"><a class="chapter-nav-link prev" href="29.html"><span>← 上一篇</span><strong>29 附录：C 与 C++ 差异对照</strong></a><span></span></nav></main>
+  <aside class="toc-panel"><div class="toc-title">本页目录</div><nav class="toc-list"><a href="#h2" class="toc-item toc-depth-2">30.1 编译选项总表</a><a href="#h3" class="toc-item toc-depth-2">30.2 Sanitizer 实战：把&quot;偶发崩溃&quot;变成精确行号</a><a href="#h4" class="toc-item toc-depth-3">30.2.1 ASan：AddressSanitizer（内存错误）</a><a href="#h5" class="toc-item toc-depth-3">30.2.2 UBSan：UndefinedBehaviorSanitizer（未定义行为）</a><a href="#h6" class="toc-item toc-depth-3">30.2.3 TSan：ThreadSanitizer（数据竞争）</a><a href="#h7" class="toc-item toc-depth-2">30.3 CMake 三档模板：复制即能用</a><a href="#h8" class="toc-item toc-depth-3">档位一：单文件</a><a href="#h9" class="toc-item toc-depth-3">档位二：多文件 + 静态库</a><a href="#h10" class="toc-item toc-depth-3">档位三：链接第三方/系统库（Threads 示例）</a><a href="#h11" class="toc-item toc-depth-2">30.4 gdb 常用命令与五步排查流程</a><a href="#h12" class="toc-item toc-depth-2">30.5 报错速查表（10 条）</a><a href="#h13" class="toc-item toc-depth-2">30.6 调试方法论三条</a><a href="#h14" class="toc-item toc-depth-2">语法考点 vs 工程实践</a><a href="#h15" class="toc-item toc-depth-2">本章小结</a></nav></aside>
+</div>
+<script src="assets/app.js"></script>
+</body>
+</html>

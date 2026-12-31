@@ -23,7 +23,7 @@ RAII 适用于一切需要"获取-释放配对"的资源：
 
 - 动态内存 → `std::unique_ptr` / `std::shared_ptr`（本章）
 - 文件 → `std::fstream`（第 06、20 章）
-- 互斥锁 → `std::lock_guard`（第 \*25 章）
+- 互斥锁 → `std::lock_guard`（第 25 章）
 - 容器 → `std::vector`（第 16 章）
 
 > **核心原则**：**让对象为你管理资源，不要手动管理**。这是现代 C++ 区别于 C 的最重要实践之一。
@@ -176,6 +176,42 @@ auto p = std::make_unique<T>();
 
 ---
 
+## 实战小案例：用 unique_ptr 管理资源的类
+
+场景：类成员用 `std::unique_ptr<int>` 持有动态对象，靠 RAII 自动释放，全程不出现裸 `delete`。
+
+```cpp
+#include <iostream>
+#include <memory>
+
+class Holder {
+    std::unique_ptr<int> value_;
+public:
+    explicit Holder(int n) : value_(std::make_unique<int>(n)) {}
+    int get() const { return *value_; }
+    void set(int n) { *value_ = n; }
+};
+
+int main() {
+    Holder h(42);
+    std::cout << h.get() << '\n';
+    h.set(100);
+    std::cout << h.get() << '\n';
+}
+```
+
+`std::make_unique` 是创建 `unique_ptr` 的推荐方式（异常安全）；`Holder` 离开作用域时成员自动释放，无需手写析构函数（Rule of Zero）。
+
+---
+
+## 陷阱速查：这些代码错在哪？
+
+> 1. `struct N { std::shared_ptr<N> next; }; a->next = b; b->next = a;` —— 循环引用让引用计数永不归零，内存泄漏；把其中一侧改为 `std::weak_ptr<N>`。
+> 2. `std::auto_ptr<int> p(new int(1));` —— `auto_ptr` 在 C++11 已弃用、C++17 移除，且拷贝会静默转移所有权；改用 `std::unique_ptr`。
+> 3. `T* raw = new T; std::shared_ptr<T> a(raw), b(raw);` —— 从同一裸指针构造两个 `shared_ptr`，各自独立计数且都会释放同一地址，双重释放；只构造一次然后拷贝智能指针。
+
+---
+
 ## 本章小结
 
 - RAII 把资源获取绑定到构造、释放绑定到析构，借助自动析构实现确定性、异常安全的资源管理。
@@ -183,6 +219,14 @@ auto p = std::make_unique<T>();
 - `std::shared_ptr` 共享所有权、引用计数，可拷贝；用 `std::make_shared` 创建。
 - `std::weak_ptr` 弱引用不增加计数，用于打破循环引用和非拥有观察，使用前用 `lock()` 提升。
 - 优先容器和 `unique_ptr`，只在确实需要共享时用 `shared_ptr`；不要从同一裸指针创建多个智能指针。
+
+---
+
+## 阶段项目 · 第 3 步：去掉手写 `delete`
+
+把第 16–17 章项目里所有裸 `new` / `delete` 换成 `std::make_unique`（独占对象）或容器直接存值；确实需要多 ownership 时才用 `std::shared_ptr`，并留意 `weak_ptr` 破环。
+
+**验收**：代码中不再出现手动 `delete`；用 `-fsanitize=address,undefined` 编译运行一遍增删改查与退出流程，无泄漏与越界报告（见第 30 章 30.2）。
 
 ---
 

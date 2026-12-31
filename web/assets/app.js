@@ -93,7 +93,25 @@
         setTimeout(function () { btn.textContent = '复制'; }, 1400);
       }
     });
-    pre.appendChild(btn);
+    var host = pre.closest('.code-block');
+    if (host) {
+      var bar = host.querySelector('.code-bar');
+      if (!bar) {
+        bar = document.createElement('div');
+        bar.className = 'code-bar';
+        var codeEl = pre.querySelector('code');
+        var m = /language-([a-z0-9+#.-]+)/i.exec((codeEl && codeEl.className) || '');
+        var lang = m ? m[1].toLowerCase() : 'code';
+        var label = document.createElement('span');
+        label.className = 'code-lang';
+        label.textContent = (lang === 'cpp' || lang === 'c++') ? 'C++' : (lang === 'c' ? 'C' : lang);
+        bar.appendChild(label);
+        host.insertBefore(bar, pre);
+      }
+      bar.appendChild(btn);
+    } else {
+      pre.appendChild(btn);
+    }
   });
 
   // 目录高亮

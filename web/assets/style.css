@@ -165,8 +165,11 @@ html[data-theme="dark"] mark { background: #725c14; color: #fff4cf; }
 .article pre code { font-family: "JetBrains Mono", "Cascadia Code", Consolas, "SFMono-Regular", monospace; background: none; padding: 0; border: 0; }
 .heading-anchor { opacity: 0; margin-left: 8px; font-weight: 400; font-size: .8em; color: var(--muted); }
 .article h1:hover .heading-anchor, .article h2:hover .heading-anchor, .article h3:hover .heading-anchor, .article h4:hover .heading-anchor { opacity: 1; }
-.copy-btn { position: absolute; top: 8px; right: 8px; background: var(--panel); border: 1px solid var(--border); color: var(--muted); border-radius: 6px; font-size: 11px; padding: 2px 8px; cursor: pointer; opacity: 0; transition: opacity .15s; }
-.article pre:hover .copy-btn { opacity: 1; }
+.article .code-block { position: relative; margin: 18px 0; background: var(--code-bg); border: 1px solid var(--border); border-radius: 11px; overflow: hidden; }
+.article .code-block > pre { margin: 0; border: 0; border-radius: 0; background: transparent; }
+.code-bar { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 5px 8px 5px 13px; background: color-mix(in srgb, var(--panel-2) 72%, transparent); border-bottom: 1px solid var(--border); }
+.code-lang { font-size: 10.5px; letter-spacing: .09em; text-transform: uppercase; color: var(--muted); font-family: "JetBrains Mono", "Cascadia Code", Consolas, monospace; -webkit-user-select: none; user-select: none; }
+.copy-btn { flex: none; background: var(--panel); border: 1px solid var(--border); color: var(--muted); border-radius: 6px; font-size: 11px; line-height: 1.5; padding: 1px 9px; cursor: pointer; transition: color .15s, border-color .15s; }
 .copy-btn:hover { color: var(--accent); border-color: var(--accent); }
 
 .hljs-keyword, .hljs-selector-tag, .hljs-literal { color: var(--hl-keyword); font-weight: 600; }
@@ -240,4 +243,13 @@ html[data-theme="dark"] mark { background: #725c14; color: #fff4cf; }
   .hero h1 { font-size: 29px; }
   .chapter-nav { grid-template-columns: minmax(0, 1fr); }
   .card-grid { grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); }
+  .article .code-block > pre { padding: 14px 14px 12px; font-size: 12.6px; }
+  .code-bar { padding: 4px 6px 4px 11px; }
 }
+
+/* 数学公式（KaTeX）：颜色随主题继承，块级公式可横向滚动 */
+.article .katex { font-size: 1.02em; color: inherit; }
+.article .katex-display { margin: 16px 0; padding: 2px 0; overflow-x: auto; overflow-y: hidden; }
+.article .katex-display > .katex { text-align: center; }
+.article .katex-error { color: var(--accent); }
+

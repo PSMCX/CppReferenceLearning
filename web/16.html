@@ -6,6 +6,7 @@
 <meta name="description" content="C++ 学习手册在线阅读版：按顺序整理的语言基础、面向对象、泛型编程与标准库、语言机制及进阶主题。">
 <title>16 STL 容器 · C++ 学习手册</title>
 <link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/katex/katex.min.css">
 <script>try{var t=localStorage.getItem('cpp-theme');document.documentElement.dataset.theme=t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(e){document.documentElement.dataset.theme='light'}</script>
 <script>try{if(localStorage.getItem('cpp-sidebar-hidden')==='1')document.documentElement.classList.add('sidebar-hidden')}catch(e){}</script>
 <script async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@latest/lib/analytics.global.js"></script>
@@ -28,7 +29,7 @@
 </header>
 <div class="mobile-overlay" id="mobileOverlay"></div>
 <div class="shell">
-  <aside class="sidebar" id="sidebar"><div class="sidebar-head"><a class="sidebar-home" href="index.html">📚 总览与学习路线</a><button class="sidebar-collapse" id="sidebarCollapse" title="隐藏章节目录" aria-label="隐藏章节目录">«</button></div><nav class="nav-list"><div class="nav-group"><div class="nav-group-title">导览</div><a class="nav-link" href="00.html" data-file="00.html"><span class="nav-num">00</span><span class="nav-title">00 目录与学习路线</span></a></div><div class="nav-group"><div class="nav-group-title">第一部分 · 入门基础</div><a class="nav-link" href="01.html" data-file="01.html"><span class="nav-num">01</span><span class="nav-title">01 C++ 入门：从零写出第一个程序</span></a><a class="nav-link" href="02.html" data-file="02.html"><span class="nav-num">02</span><span class="nav-title">02 基本类型、变量与常量</span></a><a class="nav-link" href="03.html" data-file="03.html"><span class="nav-num">03</span><span class="nav-title">03 运算符与表达式</span></a><a class="nav-link" href="04.html" data-file="04.html"><span class="nav-num">04</span><span class="nav-title">04 语句与控制流</span></a><a class="nav-link" href="05.html" data-file="05.html"><span class="nav-num">05</span><span class="nav-title">05 函数</span></a><a class="nav-link" href="06.html" data-file="06.html"><span class="nav-num">06</span><span class="nav-title">06 数组与 C 风格字符串</span></a><a class="nav-link" href="07.html" data-file="07.html"><span class="nav-num">07</span><span class="nav-title">07 指针与引用</span></a><a class="nav-link" href="08.html" data-file="08.html"><span class="nav-num">08</span><span class="nav-title">08 作用域、存储期与对象生命周期（含静态局部变量与内部链接、作用域枚举 enum class）</span></a></div><div class="nav-group"><div class="nav-group-title">第二部分 · 面向对象</div><a class="nav-link" href="09.html" data-file="09.html"><span class="nav-num">09</span><span class="nav-title">09 类与对象基础（含访问控制、friend 友元、静态成员 static）</span></a><a class="nav-link" href="10.html" data-file="10.html"><span class="nav-num">10</span><span class="nav-title">10 构造函数与析构函数</span></a><a class="nav-link" href="11.html" data-file="11.html"><span class="nav-num">11</span><span class="nav-title">11 拷贝控制、移动语义与 Rule of 3/5/0（含右值引用、std::move / std::forward 完美转发）</span></a><a class="nav-link" href="12.html" data-file="12.html"><span class="nav-num">12</span><span class="nav-title">12 继承与多态（含虚继承解决菱形继承、final / override）</span></a><a class="nav-link" href="13.html" data-file="13.html"><span class="nav-num">13</span><span class="nav-title">13 运算符重载与类型转换（含 explicit 防止隐式转换、转换运算符；friend 作为运算符重载配套写法回指第 09 章）</span></a></div><div class="nav-group"><div class="nav-group-title">第三部分 · 泛型编程与标准库</div><a class="nav-link" href="14.html" data-file="14.html"><span class="nav-num">14</span><span class="nav-title">14 模板基础：函数模板与类模板（static assert 编译期断言从第 02 章直接引用，用于约束模板参数）</span></a><a class="nav-link" href="15.html" data-file="15.html"><span class="nav-num">15</span><span class="nav-title">15 模板进阶：特化、SFINAE、变参模板与 Concepts</span><span class="nav-badge">了</span></a><a class="nav-link" href="16.html" data-file="16.html"><span class="nav-num">16</span><span class="nav-title">16 STL 容器</span></a><a class="nav-link" href="17.html" data-file="17.html"><span class="nav-num">17</span><span class="nav-title">17 迭代器与算法（正式引入 lambda 表达式）</span></a><a class="nav-link" href="18.html" data-file="18.html"><span class="nav-num">18</span><span class="nav-title">18 智能指针与 RAII</span></a></div><div class="nav-group"><div class="nav-group-title">第四部分 · 语言机制</div><a class="nav-link" href="19.html" data-file="19.html"><span class="nav-num">19</span><span class="nav-title">19 异常处理（exception handling）</span></a><a class="nav-link" href="20.html" data-file="20.html"><span class="nav-num">20</span><span class="nav-title">20 文件流与格式化输出（进阶 IO）</span></a><a class="nav-link" href="21.html" data-file="21.html"><span class="nav-num">21</span><span class="nav-title">21 命名空间、预处理与头文件</span></a></div><div class="nav-group"><div class="nav-group-title">第五部分 · 拓展与进阶</div><a class="nav-link" href="22.html" data-file="22.html"><span class="nav-num">22</span><span class="nav-title">22 时间与随机：chrono、random</span><span class="nav-badge">了</span></a><a class="nav-link" href="23.html" data-file="23.html"><span class="nav-num">23</span><span class="nav-title">23 现代工具类型：optional、variant、any、filesystem</span><span class="nav-badge">了</span></a><a class="nav-link" href="24.html" data-file="24.html"><span class="nav-num">24</span><span class="nav-title">24 字符编码、本地化与正则表达式</span><span class="nav-badge">了</span></a><a class="nav-link" href="25.html" data-file="25.html"><span class="nav-num">25</span><span class="nav-title">25 并发与多线程</span><span class="nav-badge">了</span></a><a class="nav-link" href="26.html" data-file="26.html"><span class="nav-num">26</span><span class="nav-title">26 C++14/17/20/23 新特性速览</span><span class="nav-badge">了</span></a><a class="nav-link" href="27.html" data-file="27.html"><span class="nav-num">27</span><span class="nav-title">27 惯用法与设计模式：CRTP、PIMPL</span><span class="nav-badge">了</span></a><a class="nav-link" href="28.html" data-file="28.html"><span class="nav-num">28</span><span class="nav-title">28 语言语义与底层主题：as-if、零开销、UB、对齐、union</span><span class="nav-badge">了</span></a></div><div class="nav-group"><div class="nav-group-title">附录</div><a class="nav-link" href="29.html" data-file="29.html"><span class="nav-num">29</span><span class="nav-title">29 附录：C 与 C++ 差异对照</span><span class="nav-badge">了</span></a></div></nav><div class="sidebar-foot">C++ 学习手册 · 离线可用</div></aside>
+  <aside class="sidebar" id="sidebar"><div class="sidebar-head"><a class="sidebar-home" href="index.html">📚 总览与学习路线</a><button class="sidebar-collapse" id="sidebarCollapse" title="隐藏章节目录" aria-label="隐藏章节目录">«</button></div><nav class="nav-list"><div class="nav-group"><div class="nav-group-title">导览</div><a class="nav-link" href="00.html" data-file="00.html"><span class="nav-num">00</span><span class="nav-title">00 目录与学习路线</span></a></div><div class="nav-group"><div class="nav-group-title">第一部分 · 入门基础</div><a class="nav-link" href="01.html" data-file="01.html"><span class="nav-num">01</span><span class="nav-title">01 C++ 入门：从零写出第一个程序</span></a><a class="nav-link" href="02.html" data-file="02.html"><span class="nav-num">02</span><span class="nav-title">02 基本类型、变量与常量</span></a><a class="nav-link" href="03.html" data-file="03.html"><span class="nav-num">03</span><span class="nav-title">03 运算符与表达式</span></a><a class="nav-link" href="04.html" data-file="04.html"><span class="nav-num">04</span><span class="nav-title">04 语句与控制流</span></a><a class="nav-link" href="05.html" data-file="05.html"><span class="nav-num">05</span><span class="nav-title">05 函数</span></a><a class="nav-link" href="06.html" data-file="06.html"><span class="nav-num">06</span><span class="nav-title">06 数组与 C 风格字符串</span></a><a class="nav-link" href="07.html" data-file="07.html"><span class="nav-num">07</span><span class="nav-title">07 指针与引用</span></a><a class="nav-link" href="08.html" data-file="08.html"><span class="nav-num">08</span><span class="nav-title">08 作用域、存储期与对象生命周期（含静态局部变量与内部链接、作用域枚举 enum class）</span></a></div><div class="nav-group"><div class="nav-group-title">第二部分 · 面向对象</div><a class="nav-link" href="09.html" data-file="09.html"><span class="nav-num">09</span><span class="nav-title">09 类与对象基础（含访问控制、friend 友元、静态成员 static）</span></a><a class="nav-link" href="10.html" data-file="10.html"><span class="nav-num">10</span><span class="nav-title">10 构造函数与析构函数</span></a><a class="nav-link" href="11.html" data-file="11.html"><span class="nav-num">11</span><span class="nav-title">11 拷贝控制、移动语义与 Rule of 3/5/0（含右值引用、std::move / std::forward 完美转发）</span></a><a class="nav-link" href="12.html" data-file="12.html"><span class="nav-num">12</span><span class="nav-title">12 继承与多态（含虚继承解决菱形继承、final / override）</span></a><a class="nav-link" href="13.html" data-file="13.html"><span class="nav-num">13</span><span class="nav-title">13 运算符重载与类型转换（含 explicit 防止隐式转换、转换运算符；friend 作为运算符重载配套写法回指第 09 章）</span></a></div><div class="nav-group"><div class="nav-group-title">第三部分 · 泛型编程与标准库</div><a class="nav-link" href="14.html" data-file="14.html"><span class="nav-num">14</span><span class="nav-title">14 模板基础：函数模板与类模板（static assert 编译期断言从第 02 章直接引用，用于约束模板参数）</span></a><a class="nav-link" href="15.html" data-file="15.html"><span class="nav-num">15</span><span class="nav-title">15 模板进阶：特化、SFINAE、变参模板与 Concepts</span><span class="nav-badge">了</span></a><a class="nav-link" href="16.html" data-file="16.html"><span class="nav-num">16</span><span class="nav-title">16 STL 容器</span></a><a class="nav-link" href="17.html" data-file="17.html"><span class="nav-num">17</span><span class="nav-title">17 迭代器与算法（正式引入 lambda 表达式）</span></a><a class="nav-link" href="18.html" data-file="18.html"><span class="nav-num">18</span><span class="nav-title">18 智能指针与 RAII</span></a></div><div class="nav-group"><div class="nav-group-title">第四部分 · 语言机制</div><a class="nav-link" href="19.html" data-file="19.html"><span class="nav-num">19</span><span class="nav-title">19 异常处理（exception handling）</span></a><a class="nav-link" href="20.html" data-file="20.html"><span class="nav-num">20</span><span class="nav-title">20 文件流与格式化输出（进阶 IO）</span></a><a class="nav-link" href="21.html" data-file="21.html"><span class="nav-num">21</span><span class="nav-title">21 命名空间、预处理与头文件</span></a></div><div class="nav-group"><div class="nav-group-title">第五部分 · 拓展与进阶</div><a class="nav-link" href="22.html" data-file="22.html"><span class="nav-num">22</span><span class="nav-title">22 时间与随机：chrono、random</span><span class="nav-badge">了</span></a><a class="nav-link" href="23.html" data-file="23.html"><span class="nav-num">23</span><span class="nav-title">23 现代工具类型：optional、variant、any、filesystem</span><span class="nav-badge">了</span></a><a class="nav-link" href="24.html" data-file="24.html"><span class="nav-num">24</span><span class="nav-title">24 字符编码、本地化与正则表达式</span><span class="nav-badge">了</span></a><a class="nav-link" href="25.html" data-file="25.html"><span class="nav-num">25</span><span class="nav-title">25 并发与多线程</span></a><a class="nav-link" href="26.html" data-file="26.html"><span class="nav-num">26</span><span class="nav-title">26 C++14/17/20/23 新特性速览</span><span class="nav-badge">了</span></a><a class="nav-link" href="27.html" data-file="27.html"><span class="nav-num">27</span><span class="nav-title">27 惯用法与设计模式：CRTP、PIMPL</span><span class="nav-badge">了</span></a><a class="nav-link" href="28.html" data-file="28.html"><span class="nav-num">28</span><span class="nav-title">28 语言语义与底层主题：as-if、零开销、UB、对齐、union</span><span class="nav-badge">了</span></a></div><div class="nav-group"><div class="nav-group-title">附录</div><a class="nav-link" href="29.html" data-file="29.html"><span class="nav-num">29</span><span class="nav-title">29 附录：C 与 C++ 差异对照</span></a><a class="nav-link" href="30.html" data-file="30.html"><span class="nav-num">30</span><span class="nav-title">30 附录 B：工程工具链速查</span></a></div></nav><div class="sidebar-foot">C++ 学习手册 · 离线可用</div></aside>
   <main class="content"><article class="article"><div class="article-meta"><a href="index.html">全部章节</a><span>/</span><span>16</span><span class="meta-badge core">核心章节</span></div><h1 id="h1">16 STL 容器<a class="heading-anchor" href="#h1" aria-label="锚点">#</a></h1>
 <blockquote>
 <p><strong>学习目标</strong></p>
@@ -48,7 +49,7 @@
 </blockquote>
 <hr>
 <h2 id="h2">16.1 什么是 STL 容器<a class="heading-anchor" href="#h2" aria-label="锚点">#</a></h2>
-<p>**容器（container）**是存放一组对象的数据结构。C++ 标准库提供多种容器，都在 <code>&lt;容器名&gt;</code> 头文件中、位于 <code>std</code> 命名空间：</p>
+<p><strong>容器（container）</strong>是存放一组对象的数据结构。C++ 标准库提供多种容器，都在 <code>&lt;容器名&gt;</code> 头文件中、位于 <code>std</code> 命名空间：</p>
 <div class="table-wrap"><table>
 <thead>
 <tr>
@@ -88,9 +89,39 @@
 <td>有序不重复集合</td>
 </tr>
 <tr>
+<td><code>std::multimap&lt;K,V&gt;</code> / <code>std::multiset&lt;T&gt;</code></td>
+<td><code>&lt;map&gt;</code> / <code>&lt;set&gt;</code></td>
+<td>允许重复键的有序映射 / 允许重复元素的有序集合</td>
+</tr>
+<tr>
+<td><code>std::string_view</code></td>
+<td><code>&lt;string_view&gt;</code></td>
+<td>C++17：非拥有的只读字符串视图（零拷贝）</td>
+</tr>
+<tr>
+<td><code>std::span&lt;T&gt;</code></td>
+<td><code>&lt;span&gt;</code></td>
+<td>C++20：非拥有的连续区间视图（了解）</td>
+</tr>
+<tr>
 <td><code>std::list&lt;T&gt;</code> / <code>std::deque&lt;T&gt;</code></td>
 <td><code>&lt;list&gt;</code> / <code>&lt;deque&gt;</code></td>
 <td>链表 / 双端队列</td>
+</tr>
+<tr>
+<td><code>std::forward_list&lt;T&gt;</code></td>
+<td><code>&lt;forward_list&gt;</code></td>
+<td>单向链表，最省空间的链表</td>
+</tr>
+<tr>
+<td><code>std::stack&lt;T&gt;</code></td>
+<td><code>&lt;stack&gt;</code></td>
+<td>容器适配器：后进先出（LIFO）</td>
+</tr>
+<tr>
+<td><code>std::queue&lt;T&gt;</code> / <code>std::priority_queue&lt;T&gt;</code></td>
+<td><code>&lt;queue&gt;</code></td>
+<td>容器适配器：先进先出（FIFO）/ 优先队列（堆）</td>
 </tr>
 </tbody></table></div>
 <p>STL（Standard Template Library，标准模板库）的核心思想：<strong>容器、算法、迭代器分离</strong>——算法（第 17 章）通过迭代器（第 17 章）操作容器，因此一个算法能作用于多种容器。</p>
@@ -100,7 +131,7 @@
 <hr>
 <h2 id="h3">16.2 <code>std::vector</code>：最常用的容器<a class="heading-anchor" href="#h3" aria-label="锚点">#</a></h2>
 <p><code>std::vector&lt;T&gt;</code> 是<strong>动态数组</strong>：元素连续存储，大小可运行时改变。</p>
-<pre><code class="language-cpp"><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;vector&gt;</span></span>
+<div class="code-block"><pre><code class="language-cpp"><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;vector&gt;</span></span>
 <span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;iostream&gt;</span></span>
 
 <span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span> </span>{
@@ -111,7 +142,7 @@
 
     <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> x : v) std::cout &lt;&lt; x &lt;&lt; <span class="hljs-string">&#x27; &#x27;</span>;   <span class="hljs-comment">// 范围 for（第 06 章）</span>
 }
-</code></pre><p>常用操作：</p>
+</code></pre></div><p>常用操作：</p>
 <ul>
 <li><code>v.size()</code> / <code>v.empty()</code>：大小 / 是否为空；</li>
 <li><code>v[i]</code> / <code>v.at(i)</code>：下标访问（<code>at</code> 做边界检查，越界抛异常）；</li>
@@ -126,7 +157,7 @@
 <hr>
 <h2 id="h4">16.3 <code>std::string</code>：作为容器正式引入 ⭐<a class="heading-anchor" href="#h4" aria-label="锚点">#</a></h2>
 <p>第 06 章讲的是 C 风格字符串（<code>char[]</code> + <code>&#39;\0&#39;</code>），那是 C 遗留 + 内存布局话题。<strong><code>std::string</code> 本质是标准库容器</strong>——动态长度的 <code>char</code> 序列，负责自己的内存管理，不需要手动算缓冲区、不用担心 <code>&#39;\0&#39;</code> 越界。</p>
-<pre><code class="language-cpp"><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;string&gt;</span></span>
+<div class="code-block"><pre><code class="language-cpp"><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;string&gt;</span></span>
 <span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;iostream&gt;</span></span>
 
 <span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span> </span>{
@@ -136,7 +167,7 @@
     std::cout &lt;&lt; s.<span class="hljs-built_in">size</span>() &lt;&lt; <span class="hljs-string">&#x27;\n&#x27;</span>;    <span class="hljs-comment">// 11（不含 &#x27;\0&#x27;）</span>
     std::cout &lt;&lt; s[<span class="hljs-number">0</span>] &lt;&lt; <span class="hljs-string">&#x27;\n&#x27;</span>;        <span class="hljs-comment">// &#x27;h&#x27;</span>
 }
-</code></pre><p>常用操作：<code>size()</code>、<code>empty()</code>、<code>s[i]</code> / <code>s.at(i)</code>、<code>+=</code>、<code>substr(pos, len)</code>、<code>find()</code>、<code>compare()</code>、与 C 字符串互转（<code>s.c_str()</code>）。</p>
+</code></pre></div><p>常用操作：<code>size()</code>、<code>empty()</code>、<code>s[i]</code> / <code>s.at(i)</code>、<code>+=</code>、<code>substr(pos, len)</code>、<code>find()</code>、<code>compare()</code>、与 C 字符串互转（<code>s.c_str()</code>）。</p>
 <p><strong>两章分工回顾</strong>：</p>
 <div class="table-wrap"><table>
 <thead>
@@ -163,60 +194,88 @@
 </tr>
 </tbody></table></div>
 <p><strong>工程结论</strong>：现代 C++ 中<strong>一律优先用 <code>std::string</code></strong>，不要自己用 <code>char[]</code> 和 <code>strcpy</code>/<code>strcat</code>。第 06 章的 C 风格字符串是为理解内存与指针，不是推荐写法。</p>
+<p><strong>只读视图 <code>std::string_view</code>（C++17）</strong>：它只保存&quot;指针 + 长度&quot;，<strong>不拥有字符内存、零拷贝</strong>，最适合作只读函数参数（<code>substr</code> 也只返回视图）：</p>
+<div class="code-block"><pre><code class="language-cpp"><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;iostream&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;string&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;string_view&gt;</span></span>
+
+<span class="hljs-function">std::string_view <span class="hljs-title">prefix</span><span class="hljs-params">(std::string_view sv)</span> </span>{ <span class="hljs-keyword">return</span> sv.<span class="hljs-built_in">substr</span>(<span class="hljs-number">0</span>, <span class="hljs-number">3</span>); }
+
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span> </span>{
+    std::string s = <span class="hljs-string">&quot;hello world&quot;</span>;
+    std::cout &lt;&lt; <span class="hljs-built_in">prefix</span>(s) &lt;&lt; <span class="hljs-string">&#x27;\n&#x27;</span>;     <span class="hljs-comment">// hel（未复制 s）</span>
+}
+</code></pre></div><p><strong>关键陷阱</strong>：<code>std::string_view sv = std::string(&quot;tmp&quot;).c_str();</code> —— 临时 <code>std::string</code> 在语句结束即销毁，<code>sv</code> 立刻悬垂。只有底层字符内存确定比视图活得更久时才用 <code>string_view</code>。</p>
+<p><strong>连续区间视图 <code>std::span&lt;T&gt;</code>（C++20，了解即可）</strong>：同样不拥有内存，把&quot;指针 + 长度&quot;泛化到任意连续区间，<code>void sum(std::span&lt;const int&gt; a);</code> 可同时接收 <code>std::vector&lt;int&gt;</code>、<code>std::array&lt;int, N&gt;</code> 与 C 数组。</p>
 <blockquote>
-<p><strong>出处</strong>：<a href="https://zh.cppreference.com/w/cpp/string/basic_string" target="_blank" rel="noopener noreferrer">std::string</a>、<a href="https://zh.cppreference.com/w/cpp/string/basic_string" target="_blank" rel="noopener noreferrer">std::basic_string</a></p>
+<p><strong>出处</strong>：<a href="https://zh.cppreference.com/w/cpp/string/basic_string" target="_blank" rel="noopener noreferrer">std::string</a>、<a href="https://zh.cppreference.com/w/cpp/string/basic_string_view" target="_blank" rel="noopener noreferrer">std::string_view</a>、<a href="https://zh.cppreference.com/w/cpp/container/span" target="_blank" rel="noopener noreferrer">std::span</a></p>
 </blockquote>
 <hr>
 <h2 id="h5">16.4 <code>std::array</code> 与固定大小容器<a class="heading-anchor" href="#h5" aria-label="锚点">#</a></h2>
 <p><code>std::array&lt;T, N&gt;</code> 包装 C 数组，保留固定大小与栈上存储，但提供容器接口与边界检查（<code>at()</code>）：</p>
-<pre><code class="language-cpp"><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;array&gt;</span></span>
+<div class="code-block"><pre><code class="language-cpp"><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;array&gt;</span></span>
 std::array&lt;<span class="hljs-type">int</span>, 3&gt; a{<span class="hljs-number">1</span>, <span class="hljs-number">2</span>, <span class="hljs-number">3</span>};
 std::cout &lt;&lt; a.<span class="hljs-built_in">size</span>() &lt;&lt; <span class="hljs-string">&#x27;\n&#x27;</span>;       <span class="hljs-comment">// 3</span>
 <span class="hljs-comment">// a.at(5);                          // 抛 std::out_of_range</span>
-</code></pre><p>它不会像 <code>std::vector</code> 那样动态扩容，大小是编译期的一部分。适合大小固定、追求零额外开销的场景。</p>
+</code></pre></div><p>它不会像 <code>std::vector</code> 那样动态扩容，大小是编译期的一部分。适合大小固定、追求零额外开销的场景。</p>
 <blockquote>
 <p><strong>出处</strong>：<a href="https://zh.cppreference.com/w/cpp/container/array" target="_blank" rel="noopener noreferrer">std::array</a></p>
 </blockquote>
 <hr>
 <h2 id="h6">16.5 关联容器：<code>map</code> / <code>unordered_map</code> / <code>set</code><a class="heading-anchor" href="#h6" aria-label="锚点">#</a></h2>
 <p><strong><code>std::map&lt;K,V&gt;</code></strong>：有序键值对（按 key 排序），底层红黑树，查找 O(log n)：</p>
-<pre><code class="language-cpp"><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;map&gt;</span></span>
+<div class="code-block"><pre><code class="language-cpp"><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;map&gt;</span></span>
 std::map&lt;std::string, <span class="hljs-type">int</span>&gt; scores;
 scores[<span class="hljs-string">&quot;Alice&quot;</span>] = <span class="hljs-number">90</span>;                <span class="hljs-comment">// 插入 / 修改</span>
 scores[<span class="hljs-string">&quot;Bob&quot;</span>] = <span class="hljs-number">85</span>;
 std::cout &lt;&lt; scores[<span class="hljs-string">&quot;Alice&quot;</span>] &lt;&lt; <span class="hljs-string">&#x27;\n&#x27;</span>; <span class="hljs-comment">// 90</span>
-</code></pre><p>注意 <code>scores[&quot;不存在的键&quot;]</code> 会<strong>默认插入</strong>该键（值初始化，对 <code>int</code> 就是 <code>0</code>），这在只读查询时可能是意外行为——只读查询用 <code>scores.find(key)</code>。</p>
+</code></pre></div><p>注意 <code>scores[&quot;不存在的键&quot;]</code> 会<strong>默认插入</strong>该键（值初始化，对 <code>int</code> 就是 <code>0</code>），这在只读查询时可能是意外行为——只读查询用 <code>scores.find(key)</code>。</p>
 <p><strong><code>std::unordered_map&lt;K,V&gt;</code></strong>：哈希表，平均 O(1) 查找，但不保证顺序，键需可哈希。</p>
 <p><strong><code>std::set&lt;T&gt;</code></strong>：有序、不重复的元素集合，底层红黑树，自动去重。</p>
+<p><strong>重复键版本 <code>std::multimap&lt;K,V&gt;</code> / <code>std::multiset&lt;T&gt;</code></strong>：允许同一键出现多次；用 <code>equal_range(key)</code> 取回该键对应的整个区间（<code>lower_bound</code> / <code>upper_bound</code> 界定）。例如一个键存多条成绩、一个姓名对应多条记录时就需要它们，而非 <code>map</code>。</p>
 <blockquote>
-<p><strong>出处</strong>：<a href="https://zh.cppreference.com/w/cpp/container/map" target="_blank" rel="noopener noreferrer">std::map</a>、<a href="https://zh.cppreference.com/w/cpp/container/unordered_map" target="_blank" rel="noopener noreferrer">std::unordered_map</a>、<a href="https://zh.cppreference.com/w/cpp/container/set" target="_blank" rel="noopener noreferrer">std::set</a></p>
+<p><strong>出处</strong>：<a href="https://zh.cppreference.com/w/cpp/container/map" target="_blank" rel="noopener noreferrer">std::map</a>、<a href="https://zh.cppreference.com/w/cpp/container/unordered_map" target="_blank" rel="noopener noreferrer">std::unordered_map</a>、<a href="https://zh.cppreference.com/w/cpp/container/set" target="_blank" rel="noopener noreferrer">std::set</a>、<a href="https://zh.cppreference.com/w/cpp/container/multimap" target="_blank" rel="noopener noreferrer">std::multimap</a>、<a href="https://zh.cppreference.com/w/cpp/container/multiset" target="_blank" rel="noopener noreferrer">std::multiset</a></p>
 </blockquote>
 <hr>
 <h2 id="h7">16.6 结构化绑定 <code>auto [a, b]</code> ⭐<a class="heading-anchor" href="#h7" aria-label="锚点">#</a></h2>
 <p>C++17 的结构化绑定让&quot;解包&quot;复合类型变得简洁。第 02 章只给了一行预告，本节正式讲透。</p>
 <p>解包 <code>pair</code> / <code>tuple</code>：</p>
-<pre><code class="language-cpp"><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;utility&gt;</span></span>
+<div class="code-block"><pre><code class="language-cpp"><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;utility&gt;</span></span>
 std::pair&lt;<span class="hljs-type">int</span>, std::string&gt; p{<span class="hljs-number">1</span>, <span class="hljs-string">&quot;one&quot;</span>};
 <span class="hljs-keyword">auto</span> [n, word] = p;                  <span class="hljs-comment">// n=1, word=&quot;one&quot;</span>
-</code></pre><p>解包 <code>map</code> 的键值对（遍历 <code>map</code> 时极常用）：</p>
-<pre><code class="language-cpp"><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;map&gt;</span></span>
+</code></pre></div><p>解包 <code>map</code> 的键值对（遍历 <code>map</code> 时极常用）：</p>
+<div class="code-block"><pre><code class="language-cpp"><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;map&gt;</span></span>
 std::map&lt;std::string, <span class="hljs-type">int</span>&gt; scores{{<span class="hljs-string">&quot;Alice&quot;</span>, <span class="hljs-number">90</span>}, {<span class="hljs-string">&quot;Bob&quot;</span>, <span class="hljs-number">85</span>}};
 <span class="hljs-keyword">for</span> (<span class="hljs-type">const</span> <span class="hljs-keyword">auto</span>&amp; [name, score] : scores) {
     std::cout &lt;&lt; name &lt;&lt; <span class="hljs-string">&quot;: &quot;</span> &lt;&lt; score &lt;&lt; <span class="hljs-string">&#x27;\n&#x27;</span>;
 }
-</code></pre><p>解包结构体：</p>
-<pre><code class="language-cpp"><span class="hljs-keyword">struct</span> <span class="hljs-title class_">Point</span> { <span class="hljs-type">int</span> x, y; };
+</code></pre></div><p>解包结构体：</p>
+<div class="code-block"><pre><code class="language-cpp"><span class="hljs-keyword">struct</span> <span class="hljs-title class_">Point</span> { <span class="hljs-type">int</span> x, y; };
 Point p{<span class="hljs-number">3</span>, <span class="hljs-number">4</span>};
 <span class="hljs-keyword">auto</span> [x, y] = p;                     <span class="hljs-comment">// x=3, y=4</span>
-</code></pre><p>要点：</p>
+</code></pre></div><p>要点：</p>
 <ul>
 <li><code>auto [a, b]</code> 中的名字数量必须等于被解包对象的&quot;元素&quot;个数（pair 是 2、结构体是非静态成员个数）；</li>
 <li>默认复制（<code>auto [...] = obj</code>），要修改原对象用 <code>auto&amp; [...] = obj</code>，只读引用用 <code>const auto&amp; [...]</code>；</li>
 <li>遍历 <code>map</code> 时用 <code>auto&amp; [k, v]</code>，<code>k</code> 是 <code>const</code> 键（不能改，否则破坏有序结构），<code>v</code> 可改。</li>
 </ul>
 <p>结构化绑定让原本冗长的 <code>it-&gt;first</code> / <code>it-&gt;second</code> 变得清晰易懂，是遍历 map 的默认写法。</p>
+<p><code>std::tuple</code>（<code>&lt;tuple&gt;</code>）是 <code>std::pair</code> 推广到任意个元素的定长异构容器：</p>
+<div class="code-block"><pre><code class="language-cpp"><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;tuple&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;string&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;iostream&gt;</span></span>
+
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span> </span>{
+    <span class="hljs-keyword">auto</span> t = std::<span class="hljs-built_in">make_tuple</span>(<span class="hljs-number">42</span>, std::<span class="hljs-built_in">string</span>(<span class="hljs-string">&quot;one&quot;</span>), <span class="hljs-number">3.5</span>);
+    std::cout &lt;&lt; std::<span class="hljs-built_in">get</span>&lt;<span class="hljs-number">0</span>&gt;(t) &lt;&lt; <span class="hljs-string">&#x27; &#x27;</span> &lt;&lt; std::<span class="hljs-built_in">get</span>&lt;<span class="hljs-number">1</span>&gt;(t) &lt;&lt; <span class="hljs-string">&#x27;\n&#x27;</span>;  <span class="hljs-comment">// 下标须是编译期常量</span>
+
+    <span class="hljs-type">int</span> id; std::string name;
+    std::<span class="hljs-built_in">tie</span>(id, name, std::ignore) = t;      <span class="hljs-comment">// 批量赋值，std::ignore 跳过第三项</span>
+    std::cout &lt;&lt; id &lt;&lt; <span class="hljs-string">&#x27; &#x27;</span> &lt;&lt; name &lt;&lt; <span class="hljs-string">&#x27;\n&#x27;</span>;   <span class="hljs-comment">// 42 one</span>
+}
+</code></pre></div><p><code>std::get&lt;i&gt;</code> 的下标必须是编译期常量；<code>std::tie</code> 常用于一次接收函数返回的多个值，配合 C++17 结构化绑定 <code>auto [id, name, score] = t;</code> 更简洁（第 05 章提到的&quot;多返回值&quot;即由此实现）。</p>
 <blockquote>
-<p><strong>出处</strong>：<a href="https://zh.cppreference.com/w/cpp/language/structured_binding" target="_blank" rel="noopener noreferrer">Structured binding declaration</a></p>
+<p><strong>出处</strong>：<a href="https://zh.cppreference.com/w/cpp/language/structured_binding" target="_blank" rel="noopener noreferrer">Structured binding declaration</a> · <a href="https://zh.cppreference.com/w/cpp/utility/tuple" target="_blank" rel="noopener noreferrer">std::tuple</a> · <a href="https://zh.cppreference.com/w/cpp/utility/tuple/tie" target="_blank" rel="noopener noreferrer">std::tie</a></p>
 </blockquote>
 <hr>
 <h2 id="h8">16.7 容器选用原则与陷阱<a class="heading-anchor" href="#h8" aria-label="锚点">#</a></h2>
@@ -248,12 +307,40 @@ Point p{<span class="hljs-number">3</span>, <span class="hljs-number">4</span>};
 <td><code>std::unordered_map</code></td>
 </tr>
 <tr>
+<td>一个键对应多条记录（允许重复键）</td>
+<td><code>std::multimap</code>（集合则 <code>std::multiset</code>）</td>
+</tr>
+<tr>
+<td>只读遍历字符串、避免拷贝</td>
+<td><code>std::string_view</code>（须保证底层内存活得更久）</td>
+</tr>
+<tr>
+<td>只读遍历任意连续区间（C++20）</td>
+<td><code>std::span&lt;const T&gt;</code>（了解）</td>
+</tr>
+<tr>
 <td>去重、需要有序</td>
 <td><code>std::set</code></td>
 </tr>
 <tr>
 <td>频繁中间插入/删除</td>
 <td><code>std::list</code>（但随机访问慢，优先考虑 vector）</td>
+</tr>
+<tr>
+<td>头尾都要高效插删、又要随机访问</td>
+<td><code>std::deque</code>（是 <code>queue</code> 的默认底层）</td>
+</tr>
+<tr>
+<td>后进先出（撤销栈、表达式求值、DFS）</td>
+<td><code>std::stack</code></td>
+</tr>
+<tr>
+<td>先进先出（BFS、任务排队）</td>
+<td><code>std::queue</code></td>
+</tr>
+<tr>
+<td>每次取优先级最高元素（堆、Top-K）</td>
+<td><code>std::priority_queue</code></td>
 </tr>
 </tbody></table></div>
 <p>常见陷阱：</p>
@@ -266,7 +353,142 @@ Point p{<span class="hljs-number">3</span>, <span class="hljs-number">4</span>};
 <p><strong>出处</strong>：<a href="https://zh.cppreference.com/w/cpp/container" target="_blank" rel="noopener noreferrer">Container library</a></p>
 </blockquote>
 <hr>
-<h2 id="h9">语法考点 vs 工程实践<a class="heading-anchor" href="#h9" aria-label="锚点">#</a></h2>
+<h2 id="h9">16.8 <code>vector</code> 内存模型与扩容机制 ⭐<a class="heading-anchor" href="#h9" aria-label="锚点">#</a></h2>
+<p><code>vector</code> 内部是一块<strong>连续分配</strong>的原始内存，需要区分两个概念：</p>
+<ul>
+<li><code>size()</code>：已构造的元素个数；</li>
+<li><code>capacity()</code>：这块内存当前能容纳的元素总数（已分配但未必已构造）。</li>
+</ul>
+<p>当 <code>size() == capacity()</code> 还要 <code>push_back</code> 时，触发<strong>扩容</strong>：分配一块更大的连续内存 → 把旧元素逐个移动（无法移动时拷贝）过去 → 销毁旧内存 → 追加新元素。由于标准库通常按 <strong>1.5～2 倍</strong>增长（具体倍数由实现决定，标准未规定），连续 <code>push_back</code> 的均摊复杂度是 O(1)，但<strong>单次扩容可能很慢</strong>。</p>
+<div class="code-block"><pre><code class="language-cpp"><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;iostream&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;vector&gt;</span></span>
+
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span> </span>{
+    std::vector&lt;<span class="hljs-type">int</span>&gt; v;
+    std::cout &lt;&lt; v.<span class="hljs-built_in">size</span>() &lt;&lt; <span class="hljs-string">&#x27; &#x27;</span> &lt;&lt; v.<span class="hljs-built_in">capacity</span>() &lt;&lt; <span class="hljs-string">&#x27;\n&#x27;</span>;  <span class="hljs-comment">// 0 0</span>
+    v.<span class="hljs-built_in">reserve</span>(<span class="hljs-number">8</span>);                       <span class="hljs-comment">// 预留 8 个槽位，size 不变</span>
+    std::cout &lt;&lt; v.<span class="hljs-built_in">size</span>() &lt;&lt; <span class="hljs-string">&#x27; &#x27;</span> &lt;&lt; v.<span class="hljs-built_in">capacity</span>() &lt;&lt; <span class="hljs-string">&#x27;\n&#x27;</span>;  <span class="hljs-comment">// 0 8</span>
+    <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">0</span>; i &lt; <span class="hljs-number">5</span>; ++i) v.<span class="hljs-built_in">push_back</span>(i);
+    std::cout &lt;&lt; v.<span class="hljs-built_in">size</span>() &lt;&lt; <span class="hljs-string">&#x27; &#x27;</span> &lt;&lt; v.<span class="hljs-built_in">capacity</span>() &lt;&lt; <span class="hljs-string">&#x27;\n&#x27;</span>;  <span class="hljs-comment">// 5 8，未扩容</span>
+    v.<span class="hljs-built_in">shrink_to_fit</span>();                  <span class="hljs-comment">// 请求收缩到 size（非强制）</span>
+    std::cout &lt;&lt; v.<span class="hljs-built_in">size</span>() &lt;&lt; <span class="hljs-string">&#x27; &#x27;</span> &lt;&lt; v.<span class="hljs-built_in">capacity</span>() &lt;&lt; <span class="hljs-string">&#x27;\n&#x27;</span>;  <span class="hljs-comment">// 通常 5 5</span>
+}
+</code></pre></div><p>工程要点：</p>
+<ol>
+<li><strong><code>reserve(n)</code></strong>：已知大致元素数量时先预留，避免反复扩容；它只改 <code>capacity()</code>，不构造元素，也不改变 <code>size()</code>。</li>
+<li><strong>扩容使迭代器/指针/引用全部失效</strong>：旧内存被释放，原因见第 17 章迭代器失效规则。</li>
+<li><strong><code>shrink_to_fit()</code> 是非绑定请求</strong>：实现可以忽略，不要依赖它保证释放内存；确需彻底释放可用 <code>std::vector&lt;T&gt;(v).swap(v)</code>。</li>
+<li><strong><code>emplace_back(args...)</code> vs <code>push_back(x)</code></strong>：<code>emplace_back</code> 在尾部<strong>原地构造</strong>元素，省一次临时对象的构造与移动；<code>push_back</code> 需要先有现成对象。两者在触发扩容时具有相同的失效规则。</li>
+</ol>
+<blockquote>
+<p><strong>出处</strong>：<a href="https://zh.cppreference.com/w/cpp/container/vector/capacity" target="_blank" rel="noopener noreferrer">std::vector::capacity</a> · <a href="https://zh.cppreference.com/w/cpp/container/vector/reserve" target="_blank" rel="noopener noreferrer">reserve</a> · <a href="https://zh.cppreference.com/w/cpp/container/vector/shrink_to_fit" target="_blank" rel="noopener noreferrer">shrink_to_fit</a> · <a href="https://zh.cppreference.com/w/cpp/container/vector/emplace_back" target="_blank" rel="noopener noreferrer">emplace_back</a></p>
+</blockquote>
+<hr>
+<h2 id="h10">16.9 序列容器补充与容器适配器（<code>&lt;stack&gt;</code> / <code>&lt;queue&gt;</code>）⭐<a class="heading-anchor" href="#h10" aria-label="锚点">#</a></h2>
+<p><strong>补充三个序列容器</strong>：</p>
+<ul>
+<li><code>std::list&lt;T&gt;</code>：双向链表，节点分散分配。已持有迭代器时任意位置插删 O(1)，但随机访问 O(n)，且每个节点多两个指针的开销。</li>
+<li><code>std::forward_list&lt;T&gt;</code>：单向链表，比 <code>list</code> 更省内存，只支持从头部或给定迭代器之后插入（<code>push_front</code> / <code>insert_after</code>）。</li>
+<li><code>std::deque&lt;T&gt;</code>：<strong>分段连续</strong>（多块定长数组 + 一张索引表），头尾插删 O(1)、随机访问 O(1)、中间插删 O(n)。它比 <code>vector</code> 不那么紧凑，却是 <code>stack</code> 和 <code>queue</code> 的默认底层。</li>
+</ul>
+<p><strong>容器适配器（container adaptor）</strong>不是独立数据结构，而是<strong>封装已有容器、限制其接口</strong>以实现特定访问规则：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>适配器</th>
+<th>头文件</th>
+<th>访问规则</th>
+<th>默认底层容器</th>
+<th>常用操作</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>std::stack&lt;T&gt;</code></td>
+<td><code>&lt;stack&gt;</code></td>
+<td>LIFO（后进先出）</td>
+<td><code>std::deque&lt;T&gt;</code></td>
+<td><code>push</code> / <code>top</code> / <code>pop</code></td>
+</tr>
+<tr>
+<td><code>std::queue&lt;T&gt;</code></td>
+<td><code>&lt;queue&gt;</code></td>
+<td>FIFO（先进先出）</td>
+<td><code>std::deque&lt;T&gt;</code></td>
+<td><code>push</code> / <code>front</code> / <code>back</code> / <code>pop</code></td>
+</tr>
+<tr>
+<td><code>std::priority_queue&lt;T&gt;</code></td>
+<td><code>&lt;queue&gt;</code></td>
+<td>每次取最大（最大堆）</td>
+<td><code>std::vector&lt;T&gt;</code></td>
+<td><code>push</code> / <code>top</code> / <code>pop</code></td>
+</tr>
+</tbody></table></div>
+<div class="code-block"><pre><code class="language-cpp"><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;iostream&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;queue&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;stack&gt;</span></span>
+
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span> </span>{
+    std::stack&lt;<span class="hljs-type">int</span>&gt; st;                 <span class="hljs-comment">// 后进先出</span>
+    st.<span class="hljs-built_in">push</span>(<span class="hljs-number">1</span>); st.<span class="hljs-built_in">push</span>(<span class="hljs-number">2</span>);
+    std::cout &lt;&lt; st.<span class="hljs-built_in">top</span>() &lt;&lt; <span class="hljs-string">&#x27;\n&#x27;</span>;      <span class="hljs-comment">// 2</span>
+    st.<span class="hljs-built_in">pop</span>();
+
+    std::queue&lt;<span class="hljs-type">int</span>&gt; q;                  <span class="hljs-comment">// 先进先出</span>
+    q.<span class="hljs-built_in">push</span>(<span class="hljs-number">1</span>); q.<span class="hljs-built_in">push</span>(<span class="hljs-number">2</span>);
+    std::cout &lt;&lt; q.<span class="hljs-built_in">front</span>() &lt;&lt; <span class="hljs-string">&#x27; &#x27;</span> &lt;&lt; q.<span class="hljs-built_in">back</span>() &lt;&lt; <span class="hljs-string">&#x27;\n&#x27;</span>;  <span class="hljs-comment">// 1 2</span>
+    q.<span class="hljs-built_in">pop</span>();
+
+    std::priority_queue&lt;<span class="hljs-type">int</span>&gt; pq;        <span class="hljs-comment">// 默认最大堆</span>
+    <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> x : {<span class="hljs-number">3</span>, <span class="hljs-number">1</span>, <span class="hljs-number">5</span>, <span class="hljs-number">2</span>}) pq.<span class="hljs-built_in">push</span>(x);
+    std::cout &lt;&lt; pq.<span class="hljs-built_in">top</span>() &lt;&lt; <span class="hljs-string">&#x27;\n&#x27;</span>;      <span class="hljs-comment">// 5</span>
+    pq.<span class="hljs-built_in">pop</span>();
+    std::cout &lt;&lt; pq.<span class="hljs-built_in">top</span>() &lt;&lt; <span class="hljs-string">&#x27;\n&#x27;</span>;      <span class="hljs-comment">// 3</span>
+}
+</code></pre></div><p>要点：</p>
+<ol>
+<li><strong>适配器不提供迭代器，不能遍历</strong>——只能按规定的入口/出口取元素；需要遍历时说明该用底层容器而非适配器。</li>
+<li><strong>底层容器可替换</strong>：如 <code>std::stack&lt;int, std::vector&lt;int&gt;&gt;</code>、<code>std::priority_queue&lt;int, std::vector&lt;int&gt;, std::greater&lt;int&gt;&gt;</code>（最小堆，需 <code>&lt;functional&gt;</code>）。</li>
+<li><code>pop()</code> 只删除元素、<strong>不返回</strong>它；要取值须先 <code>top()</code>（或 <code>front()</code>）再 <code>pop()</code>。</li>
+<li>BFS 用 <code>std::queue</code>，堆与 Top-K 问题用 <code>std::priority_queue</code>，撤销/回溯用 <code>std::stack</code>——都是算法题与工程里的高频工具。</li>
+</ol>
+<blockquote>
+<p><strong>出处</strong>：<a href="https://zh.cppreference.com/w/cpp/container/list" target="_blank" rel="noopener noreferrer">std::list</a> · <a href="https://zh.cppreference.com/w/cpp/container/deque" target="_blank" rel="noopener noreferrer">std::deque</a> · <a href="https://zh.cppreference.com/w/cpp/container/forward_list" target="_blank" rel="noopener noreferrer">std::forward_list</a> · <a href="https://zh.cppreference.com/w/cpp/container/stack" target="_blank" rel="noopener noreferrer">std::stack</a> · <a href="https://zh.cppreference.com/w/cpp/container/queue" target="_blank" rel="noopener noreferrer">std::queue</a> · <a href="https://zh.cppreference.com/w/cpp/container/priority_queue" target="_blank" rel="noopener noreferrer">std::priority_queue</a></p>
+</blockquote>
+<hr>
+<h2 id="h11">16.10 字符串与数字互转、读整行输入的陷阱 ⭐<a class="heading-anchor" href="#h11" aria-label="锚点">#</a></h2>
+<p><strong>数字 ↔ 字符串</strong>（都在 <code>&lt;string&gt;</code>）：</p>
+<ul>
+<li><code>std::to_string(x)</code>：把 <code>int</code> / <code>long</code> / <code>double</code> 等转成 <code>std::string</code>，常用于拼接输出；注意 <code>double</code> 默认生成 6 位小数，需要精确格式用 <code>std::ostringstream</code> 或 C++20 <code>std::format</code>（第 20 章）。</li>
+<li><code>std::stoi(s)</code> / <code>std::stol(s)</code> / <code>std::stod(s)</code>：把字符串转成数值；格式非法抛 <code>std::invalid_argument</code>，超出范围抛 <code>std::out_of_range</code>（第 19 章）。<strong>它只解析前缀、不校验整串</strong>：<code>std::stoi(&quot;12abc&quot;)</code> 返回 <code>12</code> 且不抛异常。要判断是否整串合法，传第二个参数 <code>size_t* pos</code> 并检查 <code>pos == s.size()</code>，同时也能据此继续解析后半段。</li>
+</ul>
+<p><strong>读整行 <code>std::getline(std::cin, s)</code> 与换行陷阱</strong>（初学者第一大坑）：</p>
+<p><code>&gt;&gt;</code> 读到空白就停，但<strong>不会消费结尾的换行符 <code>&#39;\n&#39;</code></strong>；而 <code>std::getline</code> 一遇到换行就结束。所以 <code>cin &gt;&gt; x;</code> 之后直接 <code>getline(cin, s);</code>，会立刻读到一个空字符串。</p>
+<div class="code-block"><pre><code class="language-cpp"><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;iostream&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;limits&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;string&gt;</span></span>
+
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span> </span>{
+    <span class="hljs-type">int</span> n = std::<span class="hljs-built_in">stoi</span>(<span class="hljs-string">&quot;42&quot;</span>);                       <span class="hljs-comment">// 字符串 -&gt; 整数</span>
+    std::string out = <span class="hljs-string">&quot;count=&quot;</span> + std::<span class="hljs-built_in">to_string</span>(n + <span class="hljs-number">1</span>);  <span class="hljs-comment">// 数字 -&gt; 字符串</span>
+    std::cout &lt;&lt; out &lt;&lt; <span class="hljs-string">&#x27;\n&#x27;</span>;                      <span class="hljs-comment">// count=43</span>
+
+    <span class="hljs-type">int</span> age = <span class="hljs-number">0</span>;
+    std::cout &lt;&lt; <span class="hljs-string">&quot;请输入年龄：&quot;</span>;
+    std::cin &gt;&gt; age;
+    <span class="hljs-comment">// 关键：丢弃 &gt;&gt; 留在缓冲区里的换行符，否则下一句 getline 读到空行</span>
+    std::cin.<span class="hljs-built_in">ignore</span>(std::numeric_limits&lt;std::streamsize&gt;::<span class="hljs-built_in">max</span>(), <span class="hljs-string">&#x27;\n&#x27;</span>);
+
+    std::string name;
+    std::<span class="hljs-built_in">getline</span>(std::cin, name);                  <span class="hljs-comment">// 读整行，允许含空格</span>
+    std::cout &lt;&lt; age &lt;&lt; <span class="hljs-string">&#x27; &#x27;</span> &lt;&lt; name &lt;&lt; <span class="hljs-string">&#x27;\n&#x27;</span>;
+}
+</code></pre></div><p>两种稳妥写法：<strong>混用 <code>&gt;&gt;</code> 与 <code>getline</code> 时，中间必须 <code>cin.ignore(...)</code> 清掉残留换行</strong>；或者干脆全用 <code>getline</code> 读整行，再用 <code>std::stoi</code> / <code>std::stod</code> 解析数字。文件输入中的 <code>getline</code> 见第 06、20 章，规则一致。</p>
+<blockquote>
+<p><strong>出处</strong>：<a href="https://zh.cppreference.com/w/cpp/string/basic_string/to_string" target="_blank" rel="noopener noreferrer">std::to_string</a> · <a href="https://zh.cppreference.com/w/cpp/string/basic_string/stol" target="_blank" rel="noopener noreferrer">std::stoi / std::stod</a> · <a href="https://zh.cppreference.com/w/cpp/string/basic_string/getline" target="_blank" rel="noopener noreferrer">std::getline</a> · <a href="https://zh.cppreference.com/w/cpp/io/basic_istream/ignore" target="_blank" rel="noopener noreferrer">std::basic_istream::ignore</a></p>
+</blockquote>
+<hr>
+<h2 id="h12">语法考点 vs 工程实践<a class="heading-anchor" href="#h12" aria-label="锚点">#</a></h2>
 <div class="table-wrap"><table>
 <thead>
 <tr>
@@ -307,7 +529,36 @@ Point p{<span class="hljs-number">3</span>, <span class="hljs-number">4</span>};
 </tr>
 </tbody></table></div>
 <hr>
-<h2 id="h10">本章小结<a class="heading-anchor" href="#h10" aria-label="锚点">#</a></h2>
+<h2 id="h13">实战小案例：成绩管理（vector + map + 结构化绑定）<a class="heading-anchor" href="#h13" aria-label="锚点">#</a></h2>
+<p>场景：用 <code>map</code> 按姓名存成绩、用 <code>vector</code> 指定输出顺序，并用结构化绑定遍历 <code>map</code>。</p>
+<div class="code-block"><pre><code class="language-cpp"><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;iostream&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;map&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;string&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;vector&gt;</span></span>
+
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span> </span>{
+    std::map&lt;std::string, <span class="hljs-type">int</span>&gt; scores;
+    scores[<span class="hljs-string">&quot;Alice&quot;</span>] = <span class="hljs-number">90</span>;
+    scores[<span class="hljs-string">&quot;Bob&quot;</span>] = <span class="hljs-number">85</span>;
+    std::vector&lt;std::string&gt; order{<span class="hljs-string">&quot;Bob&quot;</span>, <span class="hljs-string">&quot;Alice&quot;</span>};
+    <span class="hljs-keyword">for</span> (<span class="hljs-type">const</span> <span class="hljs-keyword">auto</span>&amp; name : order)
+        std::cout &lt;&lt; name &lt;&lt; <span class="hljs-string">&quot;: &quot;</span> &lt;&lt; scores.<span class="hljs-built_in">at</span>(name) &lt;&lt; <span class="hljs-string">&#x27;\n&#x27;</span>;
+    <span class="hljs-keyword">for</span> (<span class="hljs-type">const</span> <span class="hljs-keyword">auto</span>&amp; [name, score] : scores)
+        std::cout &lt;&lt; <span class="hljs-string">&quot;[&quot;</span> &lt;&lt; name &lt;&lt; <span class="hljs-string">&quot;]=&quot;</span> &lt;&lt; score &lt;&lt; <span class="hljs-string">&#x27;\n&#x27;</span>;
+}
+</code></pre></div><p>查询用 <code>at()</code> 而非 <code>[]</code>，避免拼错姓名时悄悄插入一条 0 分记录；<code>const auto&amp; [name, score]</code> 是遍历 <code>map</code> 时既高效又可读的写法。</p>
+<hr>
+<h2 id="h14">陷阱速查：这些代码错在哪？<a class="heading-anchor" href="#h14" aria-label="锚点">#</a></h2>
+<blockquote>
+<ol>
+<li><code>for (auto it = v.begin(); it != v.end(); ++it) if (*it &lt; 0) v.erase(it);</code> —— <code>vector::erase</code> 使 <code>it</code> 及之后迭代器失效，<code>++it</code> 是 UB；应写 <code>it = v.erase(it)</code>。</li>
+<li><code>if (scores[&quot;Alice&quot;] &gt; 90) ...</code> —— <code>map::operator[]</code> 在键不存在时会默认插入（对 <code>int</code> 是 <code>0</code>）；只读查询用 <code>find()</code> 或 <code>at()</code>。</li>
+<li><code>std::vector&lt;int&gt; v(3); std::cout &lt;&lt; v[3];</code> —— 越界访问 <code>v[3]</code> 是 UB；不确定下标时使用 <code>v.at(3)</code>（越界抛异常）。</li>
+<li><code>auto [k, v] = *m.begin(); v = 99;</code> —— 结构化绑定不带 <code>&amp;</code> 时解包的是副本，改 <code>v</code> 不会改 <code>map</code>；要修改元素须 <code>auto&amp; [k, v]</code>。</li>
+</ol>
+</blockquote>
+<hr>
+<h2 id="h15">本章小结<a class="heading-anchor" href="#h15" aria-label="锚点">#</a></h2>
 <ul>
 <li>STL 容器是存放一组对象的类模板；容器/算法/迭代器分离是 STL 的核心设计。</li>
 <li><code>std::vector</code> 是最常用的动态数组，随机访问快、尾部增删快，中间增删慢。</li>
@@ -317,7 +568,60 @@ Point p{<span class="hljs-number">3</span>, <span class="hljs-number">4</span>};
 <li>注意迭代器失效、<code>map[]</code> 默认插入等陷阱；按需求选容器，不一律用 <code>vector</code>。</li>
 </ul>
 <hr>
-<h2 id="h11">练习<a class="heading-anchor" href="#h11" aria-label="锚点">#</a></h2>
+<h2 id="h16">阶段项目：从本章起做一个中型项目<a class="heading-anchor" href="#h16" aria-label="锚点">#</a></h2>
+<p>你已经掌握了 STL 容器和算法，具备了写一个「真正能用」的程序的能力。从本章开始，请<strong>自选一个主题</strong>，做一个<strong>中型项目</strong>并持续做下去，边学后面的章节边往里加功能。</p>
+<p><strong>什么样的项目算「中型」？</strong> 参考下面这类规模：功能完整（能增删改查）、数据量非玩具级、需要用类来组织、最终能拆成多个源文件/头文件并用 CMake 构建。</p>
+<ul>
+<li><strong>选题方向示例</strong>（仅作启发，请自定）：图书管理、座位预约、通讯录、学生成绩、记账本、待办事项……</li>
+<li><strong>建议起步</strong>：先用控制台 + <code>std::vector</code> / <code>std::map</code> 实现核心功能（数据的增删改查），界面与持久化留到后面章节逐步补。</li>
+</ul>
+<p><strong>贯穿路线（每章前进一步，最终交付一个分文件 + 持久化 + 异常安全 + CMake 构建的程序）</strong>：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>步骤</th>
+<th>章节</th>
+<th>增加的能力</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>第 1 步</td>
+<td>16（本章）</td>
+<td>控制台增删改查、列出全部</td>
+</tr>
+<tr>
+<td>第 2 步</td>
+<td>17</td>
+<td>按条件筛选 + 排序</td>
+</tr>
+<tr>
+<td>第 3 步</td>
+<td>18</td>
+<td>裸 <code>new</code> 换成 <code>unique_ptr</code> / <code>shared_ptr</code>，去掉手动 <code>delete</code></td>
+</tr>
+<tr>
+<td>第 4 步</td>
+<td>19</td>
+<td>非法输入走异常路径并捕获</td>
+</tr>
+<tr>
+<td>第 5 步</td>
+<td>20</td>
+<td>文件持久化（启动读、退出写）</td>
+</tr>
+<tr>
+<td>第 6 步</td>
+<td>21</td>
+<td>拆 <code>include/</code> + <code>src/</code>，CMake 构建</td>
+</tr>
+<tr>
+<td>可选</td>
+<td>25</td>
+<td>后台线程定时保存或统计（TSan 无报告）</td>
+</tr>
+</tbody></table></div>
+<hr>
+<h2 id="h17">练习<a class="heading-anchor" href="#h17" aria-label="锚点">#</a></h2>
 <ol>
 <li>用 <code>std::vector&lt;int&gt;</code> 存 1~10，用范围 <code>for</code> 求和，再用 <code>push_back</code> 增加元素后打印 <code>size()</code>。</li>
 <li>用 <code>std::string</code> 实现：输入一句话，统计其中的空格数（提示：范围 <code>for</code> 遍历字符）。</li>
@@ -327,11 +631,11 @@ Point p{<span class="hljs-number">3</span>, <span class="hljs-number">4</span>};
 </ol>
 <hr>
 <blockquote>
-<p><strong>本节主要出处汇总</strong>：<a href="https://zh.cppreference.com/w/cpp/container" target="_blank" rel="noopener noreferrer">Containers library</a> · <a href="https://zh.cppreference.com/w/cpp/container/vector" target="_blank" rel="noopener noreferrer">std::vector</a> · <a href="https://zh.cppreference.com/w/cpp/string/basic_string" target="_blank" rel="noopener noreferrer">std::string</a> · <a href="https://zh.cppreference.com/w/cpp/container/array" target="_blank" rel="noopener noreferrer">std::array</a> · <a href="https://zh.cppreference.com/w/cpp/container/map" target="_blank" rel="noopener noreferrer">std::map</a> · <a href="https://zh.cppreference.com/w/cpp/container/unordered_map" target="_blank" rel="noopener noreferrer">std::unordered_map</a> · <a href="https://zh.cppreference.com/w/cpp/container/set" target="_blank" rel="noopener noreferrer">std::set</a> · <a href="https://zh.cppreference.com/w/cpp/language/structured_binding" target="_blank" rel="noopener noreferrer">Structured binding</a></p>
+<p><strong>本节主要出处汇总</strong>：<a href="https://zh.cppreference.com/w/cpp/container" target="_blank" rel="noopener noreferrer">Containers library</a> · <a href="https://zh.cppreference.com/w/cpp/container/vector" target="_blank" rel="noopener noreferrer">std::vector</a> · <a href="https://zh.cppreference.com/w/cpp/string/basic_string" target="_blank" rel="noopener noreferrer">std::string</a> · <a href="https://zh.cppreference.com/w/cpp/container/array" target="_blank" rel="noopener noreferrer">std::array</a> · <a href="https://zh.cppreference.com/w/cpp/container/map" target="_blank" rel="noopener noreferrer">std::map</a> · <a href="https://zh.cppreference.com/w/cpp/container/unordered_map" target="_blank" rel="noopener noreferrer">std::unordered_map</a> · <a href="https://zh.cppreference.com/w/cpp/container/set" target="_blank" rel="noopener noreferrer">std::set</a> · <a href="https://zh.cppreference.com/w/cpp/container/multimap" target="_blank" rel="noopener noreferrer">std::multimap</a> · <a href="https://zh.cppreference.com/w/cpp/container/multiset" target="_blank" rel="noopener noreferrer">std::multiset</a> · <a href="https://zh.cppreference.com/w/cpp/string/basic_string_view" target="_blank" rel="noopener noreferrer">std::string_view</a> · <a href="https://zh.cppreference.com/w/cpp/container/span" target="_blank" rel="noopener noreferrer">std::span</a> · <a href="https://zh.cppreference.com/w/cpp/language/structured_binding" target="_blank" rel="noopener noreferrer">Structured binding</a></p>
 <p>内容依据 CppReference 整理，为便于学习做了顺序重排、删减与中文解释；如需权威完整表述请点击上述链接查阅原文。</p>
 </blockquote>
 </article><nav class="chapter-nav"><a class="chapter-nav-link prev" href="15.html"><span>← 上一篇</span><strong>15 模板进阶：特化、SFINAE、变参模板与 Concepts</strong></a><a class="chapter-nav-link next" href="17.html"><span>下一篇 →</span><strong>17 迭代器与算法（正式引入 lambda 表达式）</strong></a></nav></main>
-  <aside class="toc-panel"><div class="toc-title">本页目录</div><nav class="toc-list"><a href="#h2" class="toc-item toc-depth-2">16.1 什么是 STL 容器</a><a href="#h3" class="toc-item toc-depth-2">16.2 std::vector：最常用的容器</a><a href="#h4" class="toc-item toc-depth-2">16.3 std::string：作为容器正式引入 ⭐</a><a href="#h5" class="toc-item toc-depth-2">16.4 std::array 与固定大小容器</a><a href="#h6" class="toc-item toc-depth-2">16.5 关联容器：map / unordered map / set</a><a href="#h7" class="toc-item toc-depth-2">16.6 结构化绑定 auto [a, b] ⭐</a><a href="#h8" class="toc-item toc-depth-2">16.7 容器选用原则与陷阱</a><a href="#h9" class="toc-item toc-depth-2">语法考点 vs 工程实践</a><a href="#h10" class="toc-item toc-depth-2">本章小结</a><a href="#h11" class="toc-item toc-depth-2">练习</a></nav></aside>
+  <aside class="toc-panel"><div class="toc-title">本页目录</div><nav class="toc-list"><a href="#h2" class="toc-item toc-depth-2">16.1 什么是 STL 容器</a><a href="#h3" class="toc-item toc-depth-2">16.2 std::vector：最常用的容器</a><a href="#h4" class="toc-item toc-depth-2">16.3 std::string：作为容器正式引入 ⭐</a><a href="#h5" class="toc-item toc-depth-2">16.4 std::array 与固定大小容器</a><a href="#h6" class="toc-item toc-depth-2">16.5 关联容器：map / unordered map / set</a><a href="#h7" class="toc-item toc-depth-2">16.6 结构化绑定 auto [a, b] ⭐</a><a href="#h8" class="toc-item toc-depth-2">16.7 容器选用原则与陷阱</a><a href="#h9" class="toc-item toc-depth-2">16.8 vector 内存模型与扩容机制 ⭐</a><a href="#h10" class="toc-item toc-depth-2">16.9 序列容器补充与容器适配器（ / ）⭐</a><a href="#h11" class="toc-item toc-depth-2">16.10 字符串与数字互转、读整行输入的陷阱 ⭐</a><a href="#h12" class="toc-item toc-depth-2">语法考点 vs 工程实践</a><a href="#h13" class="toc-item toc-depth-2">实战小案例：成绩管理（vector + map + 结构化绑定）</a><a href="#h14" class="toc-item toc-depth-2">陷阱速查：这些代码错在哪？</a><a href="#h15" class="toc-item toc-depth-2">本章小结</a><a href="#h16" class="toc-item toc-depth-2">阶段项目：从本章起做一个中型项目</a><a href="#h17" class="toc-item toc-depth-2">练习</a></nav></aside>
 </div>
 <script src="assets/app.js"></script>
 </body>
